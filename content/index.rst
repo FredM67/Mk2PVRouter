@@ -136,6 +136,14 @@ Bienvenue dans la documentation du Mk2PVRouter !
    firmware/logiciel-etalonnage-triphase
 
 .. toctree::
+   :maxdepth: 2
+   :caption: 🔬 Outils avancés
+   :hidden:
+
+   experts/index
+   experts/enregistreur-ct
+
+.. toctree::
    :caption: 🏠 Installation Finale
    :hidden:
 
