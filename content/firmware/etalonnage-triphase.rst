@@ -133,7 +133,7 @@ Un signe contraire signale un défaut de montage :
 Pour aller plus loin
 --------------------
 
-Le configurateur applique une formule simple, que vous pouvez appliquer à la main : sans lui, ou pour comprendre ce qu’il fait. Les méthodes ci-dessous donnent la référence autrement (compteur, appareil annexe) et se terminent par la recherche de la bonne valeur du premier coup.
+Le configurateur applique une formule simple, que vous pouvez appliquer à la main : sans lui, ou pour comprendre ce qu’il fait. Les méthodes ci-dessous donnent la référence autrement (compteur, appareil annexe) et se terminent par la recherche de la bonne valeur du premier coup. Le filtre de sonde de ``calibration.h`` (``lpf_gain`` et ``alpha``) ne fait pas partie de l’étalonnage : pour savoir si votre sonde en a besoin, voir :ref:`enregistreur-ct`.
 
 La formule de correction
 ~~~~~~~~~~~~~~~~~~~~~~~~

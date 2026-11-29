@@ -159,7 +159,7 @@ Où l’ancienne valeur est celle du ``calibration.h`` téléversé, :math:`P_{\
 
    f_{powerCalOldBoard} = 0.05000 * {2250 \over 2000} = 0.05625
 
-Avec la carte universelle, le calcul est le même à partir de ``f_powerCalPerAmp`` (0,00286405 par défaut) pour CT1, ou de ``f_ctRatingDiverted`` (50 par défaut) pour CT2.
+Avec la carte universelle, le calcul est le même à partir de ``f_powerCalPerAmp`` (0,00286405 par défaut) pour CT1, ou de ``f_ctRatingDiverted`` (20 par défaut) pour CT2.
 
 .. note::
    La valeur ``0.05000`` de l’exemple est celle du ``calibration.h`` fourni. Si le vôtre contient une autre valeur, partez de celle-là.
@@ -167,4 +167,4 @@ Avec la carte universelle, le calcul est le même à partir de ``f_powerCalPerAm
 Le filtre de CT1 (anciennes cartes)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Sur les anciennes cartes, un filtre passe-bas du courant de CT1 compense le comportement de la sonde, réglé par ``lpf_gainOldBoard`` et ``alphaOldBoard`` : laissez les valeurs fournies, qui sont provisoires.
+Sur les anciennes cartes, un filtre passe-bas du courant de CT1 compense le comportement de la sonde, réglé par ``lpf_gainOldBoard`` et ``alphaOldBoard`` : laissez les valeurs fournies, qui sont provisoires. Pour mesurer votre sonde et trouver ses propres valeurs, voir :ref:`enregistreur-ct`.
