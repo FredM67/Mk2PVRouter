@@ -14,7 +14,7 @@ L’enregistreur est un croquis autonome qui enregistre la chaîne de mesure du 
 
 Une sonde à sortie courant se comporte comme un filtre passe-haut : quand une charge s’allume d’un coup, ce qui arrive à chaque commutation par trains d’ondes, son signal s’affaisse un peu puis se rétablit. Le firmware peut compenser cet effet avec un filtre, réglé par deux valeurs de ``calibration.h`` : un gain et un coefficient ``alpha``. Un gain de 0 désactive le filtre.
 
-Les valeurs fournies viennent des réglages de Robin Emley pour la sonde YHDC SCT-013-000 sur les anciennes cartes. Elles ne conviennent pas forcément à une autre sonde ou à une autre carte : la nouvelle carte utilise des sondes à sortie tension, qui n’ont peut-être besoin d’aucun filtre. L’enregistreur mesure votre sonde, sur votre carte.
+Les valeurs fournies diffèrent selon le routeur : en monophasé, les anciennes cartes ont des valeurs provisoires (gain 9, ``alpha`` 0,0011), réglées pour la sonde YHDC SCT-013-000 ; la nouvelle carte et le triphasé ont le filtre désactivé (gain 0). La nouvelle carte utilise des sondes à sortie tension, qui n’ont peut-être besoin d’aucun filtre. L’enregistreur mesure votre sonde, sur votre carte. Les valeurs trouvées ne valent que pour ce routeur : le monophasé et le triphasé n’échantillonnent pas au même rythme (312 et 624 µs entre deux mesures).
 
 Sans filtre, le routeur ne perd pas d’énergie sur la durée : l’affaissement à l’allumage est rendu à l’extinction. Le filtre remet l’énergie dans les bonnes périodes secteur, ce qui compte pour les décisions que le routeur prend période par période.
 
@@ -22,7 +22,8 @@ Ce qu’il vous faut
 ------------------
 
 - Le routeur, avec une seule charge branchée : un chauffe-eau (charge résistive), qui sert de référence. Les autres charges sont éteintes.
-- La sonde enregistrée ne doit voir que le courant du chauffe-eau. Une sonde réseau voit toute la maison et l’export du PV : passez-la autour du seul câble d’alimentation du chauffe-eau, ou enregistrez la nuit, tout le reste éteint. La sonde CT2 du monophasé ne voit normalement que les charges routées.
+- En triphasé, la paire enregistrée est V1/I1 : le chauffe-eau doit être sur la phase 1, celle de la sonde I1.
+- La sonde enregistrée ne doit voir que le courant du chauffe-eau. Une sonde réseau voit toute la maison et l’export du PV : passez-la autour du seul câble d’alimentation du chauffe-eau, ou enregistrez la nuit, tout le reste éteint. Remettez-la à sa place ensuite. La sonde CT2 du monophasé ne voit normalement que les charges routées.
 - Un PC avec PlatformIO et Python 3, et le dépôt du firmware de votre routeur.
 
 Choisir l’environnement
@@ -81,7 +82,7 @@ Sur la carte à afficheur 7 segments, l’afficheur utilise les broches D5 à D9
 Pas à pas
 ---------
 
-Toutes les commandes partent de la racine du dépôt du firmware.
+Les commandes partent de la racine du dépôt du firmware, puis du dossier ``analysis`` à partir de l’étape 3.
 
 1. Installez l’outil Python (une fois) :
 
@@ -116,11 +117,11 @@ Toutes les commandes partent de la racine du dépôt du firmware.
 
    Le rapport donne le filtre trouvé et le verdict. Le dossier ``courbes`` reçoit les courbes d’un allumage et d’une extinction.
 
-5. Si un filtre est conseillé, vérifiez-le : enregistrez avec les valeurs du verdict, puis comparez les deux enregistrements.
+5. Si un filtre est conseillé, vérifiez-le : enregistrez avec les valeurs du verdict, puis comparez les deux enregistrements. ``--filter`` prend d’abord ``alpha``, puis le gain ; les valeurs ci-dessous sont un exemple.
 
    .. code-block:: bash
 
-      python -m ct_recorder.capture COM3 --seconds 180 --filter ALPHA GAIN -o avec_filtre.ctr
+      python -m ct_recorder.capture COM3 --seconds 180 --filter 0.004626 9.344 -o avec_filtre.ctr
       python -m ct_recorder.analyse sans_filtre.ctr --compare avec_filtre.ctr
 
 Lire le résultat
@@ -128,7 +129,7 @@ Lire le résultat
 
 Le rapport est en anglais.
 
-- **« no filter needed »** : le filtre n’améliore pas la mesure au-delà de ce qui varie d’un enregistrement à l’autre. Laissez le gain à 0.
+- **« no filter needed »** : le filtre n’améliore pas la mesure au-delà de ce qui varie d’une impulsion à l’autre dans l’enregistrement. Laissez le gain à 0.
 - **« filter needed »** : le verdict imprime les deux lignes à recopier dans ``calibration.h``, avec les noms de votre firmware et de votre carte (voir le tableau ci-dessus). Par exemple, pour une ancienne carte monophasée :
 
   .. code-block:: cpp
@@ -139,7 +140,7 @@ Le rapport est en anglais.
   Ces valeurs sont un exemple : utilisez celles qu’affiche votre analyse.
 - **CT2** : le firmware n’a pas de filtre pour CT2. « a filter would help » donne le filtre trouvé pour information, sans ligne pour ``calibration.h``.
 
-Si l’analyse refuse (courant non proportionnel à la tension, trop peu d’impulsions avec du courant parce que le thermostat du chauffe-eau a coupé…), le message dit pourquoi.
+Si l’analyse refuse (charge sur une autre phase que la sonde, courant non proportionnel à la tension, trop peu d’impulsions avec du courant parce que le thermostat du chauffe-eau a coupé…), le message dit pourquoi.
 
 Pour en savoir plus
 -------------------
