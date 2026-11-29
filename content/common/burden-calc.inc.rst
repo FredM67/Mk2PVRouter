@@ -5,7 +5,7 @@
 
    Dans ces formules :
 
-   - :math:`V_{REF}` = tension de référence interne de l’ATmega328P = **1,1 V**
+   - :math:`V_{REF}` = tension de référence interne de l’ATmega328P = **1,1 V**, celle de la carte universelle (ces formules ne valent pas pour les anciennes cartes, qui mesurent par rapport au 5 V)
    - :math:`N` = rapport de transformation du :term:`CT` (nombre de tours)
    - :math:`I_{max}` = intensité efficace maximale côté **primaire**, c’est-à-dire le calibre du disjoncteur qui protège le câble mesuré
    - :math:`R_{burden}` = résistance de charge en ohms
