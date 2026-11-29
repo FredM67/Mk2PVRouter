@@ -343,12 +343,16 @@ La carte universelle est conçue pour fonctionner avec deux types de capteurs de
       - vérifiez la résistance à l’ohmmètre avant de la souder (les anneaux de couleur se confondent facilement) ;
       - soudez le burden **avant** de brancher le CT ; branchez le CT sur la carte avant de le refermer sur le câble, et ouvrez-le avant de le débrancher.
 
+.. important::
+   **Calculateur et formules ci-dessous : carte universelle uniquement** (nouvelle carte, rév. 6.0 et suivantes). Ils supposent sa référence interne de 1,1 V. Les anciennes cartes mesurent par rapport au 5 V (AVcc) : le résultat serait faux, ne les utilisez pas pour elles.
+
 .. raw:: html
 
    <details style="margin: 1em 0; border: 1px solid #ccc; border-radius: 4px; padding: 0;">
-   <summary style="cursor: pointer; padding: 0.75em 1em; background: #f8f8f8; font-weight: bold;">🧮 Calculateur de résistance de burden</summary>
+   <summary style="cursor: pointer; padding: 0.75em 1em; background: #f8f8f8; font-weight: bold;">🧮 Calculateur de résistance de burden (carte universelle uniquement)</summary>
    <div style="padding: 1em;">
-   <p>Entrez les caractéristiques de votre CT pour calculer la résistance de burden adaptée.</p>
+   <p><b style="color: #c0392b;">Carte universelle uniquement (rév. 6.0 et suivantes) :</b> le calcul suppose sa référence interne de 1,1 V. Pour les anciennes cartes, qui mesurent par rapport au 5 V, le résultat serait faux.</p>
+   <p>Entrez les caractéristiques de votre CT pour calculer la résistance de burden adaptée. Les valeurs par défaut (100 A / 50 mA) sont celles des CT YHDC (SCT-013-000) : remplacez-les par celles de votre CT.</p>
    <table style="border-collapse: collapse; width: 100%;">
    <tr>
      <td style="padding: 6px 8px;"><label for="ct_ratio_primary">Courant primaire nominal du CT (A) :</label></td>
