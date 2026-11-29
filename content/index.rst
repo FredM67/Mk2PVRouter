@@ -142,6 +142,9 @@ Bienvenue dans la documentation du Mk2PVRouter !
 
    experts/index
    experts/enregistreur-ct
+   experts/routeur-interieur
+   experts/simulateur
+   experts/temps-reel
 
 .. toctree::
    :caption: 🏠 Installation Finale
