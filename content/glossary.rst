@@ -430,3 +430,20 @@ Termes Techniques Avancés
    Home Assistant
       | Plateforme domotique open source, installée chez soi (mini-PC, Raspberry Pi…).
       | Elle reçoit les mesures du routeur par le module :term:`mk2Wifi` (via :term:`ESPHome`) et peut piloter certaines de ses entrées.
+
+   Interruption (ISR)
+      | *Interrupt Service Routine* : fonction que le microcontrôleur exécute aussitôt qu’un événement matériel survient, en suspendant le programme principal.
+      | Dans le routeur, l’interruption de l’:term:`ADC` est appelée à la fin de chaque conversion, toutes les 104 µs. Voir :ref:`temps-reel`.
+
+   ADMUX
+      | Registre de l’:term:`ATmega328P` qui choisit l’entrée analogique et la référence de tension des conversions de l’:term:`ADC`.
+
+   Réservoir d’énergie
+      | *Energy bucket* : cumul, cycle secteur après cycle, de l’énergie exportée moins l’énergie importée.
+      | Le routeur met ses charges en marche ou à l’arrêt selon son niveau. Voir :ref:`routeur-interieur`.
+
+   simavr
+      | Émulateur libre du microcontrôleur :term:`ATmega328P`, au cycle près. Le simulateur de réseau y fait tourner le firmware du routeur. Voir :ref:`simulateur-reseau`.
+
+   WSL
+      | *Windows Subsystem for Linux* : fait tourner une distribution Linux (Ubuntu…) sous Windows, sans machine virtuelle séparée.

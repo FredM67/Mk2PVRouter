@@ -121,3 +121,8 @@ Le Mk2PVRouter offre également des fonctionnalités avancées :
 
   .. note::
      Pour le routeur triphasé, le :ref:`configurateur <configurateur-triphase>` génère un fichier YAML ESPHome prêt à l’emploi, cohérent avec la configuration du routeur. Pour plus de détails sur l’intégration avec Home Assistant, consultez aussi ce `Gist <https://gist.github.com/FredM67/986e1cb0fc020fa6324ccc151006af99>`_.
+
+Pour aller plus loin
+--------------------
+
+Pour savoir comment le routeur mesure et décide, période par période, voir :ref:`routeur-interieur`.
