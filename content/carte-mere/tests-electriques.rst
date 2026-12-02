@@ -115,6 +115,9 @@ Insertion de l’ATmega328P
 #. Les broches peuvent nécessiter un léger pliage vers l’intérieur pour entrer dans le support. Utilisez une surface plane et anti-statique pour les ajuster délicatement.
 #. Insérez le microcontrôleur dans le support en vérifiant qu’aucune broche ne se plie sous le composant
 
+.. hint::
+   **Pour retirer l’ATmega328P** (remplacement, essai d’une autre puce) : coupez l’alimentation secteur et retirez le module :term:`mk2Wifi` s’il est en place. Glissez un petit tournevis plat sous une extrémité du microcontrôleur, entre la puce et le support, et soulevez-la de un ou deux millimètres. Faites de même à l’autre extrémité, puis alternez jusqu’à ce que la puce sorte. Soulever un seul côté plie les broches de l’autre. Les barrettes mâles TRIG_EXT et UART_EXT laissent la place de passer le tournevis. Au remontage, l’encoche de la puce doit être du même côté que celle du support.
+
 .. admonition:: ✅ Point de Contrôle — Tests Électriques
 
    Avant de passer au firmware, vérifiez :

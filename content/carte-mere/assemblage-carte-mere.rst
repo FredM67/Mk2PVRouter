@@ -140,6 +140,8 @@ Soudez les connecteurs suivants :
 .. tip::
    TRIG_EXT et UART_EXT ne servent qu’au module :term:`mk2Wifi`. Soudez-les quand même : vous pourrez ajouter un mk2Wifi plus tard sans sortir la carte-mère du boîtier.
 
+   Utilisez bien des barrettes **mâles** sur la carte principale (le module mk2Wifi reçoit les femelles). Électriquement, l’inverse fonctionnerait aussi, mais une barrette mâle laisse assez de place pour glisser un petit tournevis plat sous l’ATmega328P et le sortir de son support. Avec une barrette femelle sur la carte principale, c’est très difficile.
+
 .. todo:: Photo à fournir — connecteurs signaux soudés et perpendiculaires au PCB.
 
 .. hint::
