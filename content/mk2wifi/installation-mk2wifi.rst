@@ -23,7 +23,7 @@ Installation du module mk2Wifi
 Soudure des barrettes
 ---------------------
 
-Le module mk2Wifi est livré avec ses composants :term:`CMS` assemblés. Les deux **barrettes femelles** TRIG_EXT et UART_EXT (1×06, 2,54 mm) doivent être soudées par l’utilisateur ; la carte principale porte les barrettes mâles correspondantes.
+Le module mk2Wifi est livré avec ses composants :term:`CMS` assemblés. Les deux **barrettes femelles** TRIG_EXT et UART_EXT (1×06, 2,54 mm) doivent être soudées par l’utilisateur ; la carte principale porte les barrettes mâles correspondantes. Gardez cette répartition : électriquement, l’inverse fonctionnerait aussi, mais une barrette mâle laisse assez de place pour glisser un petit tournevis plat sous l’ATmega328P et le sortir de son support. Avec une barrette femelle sur la carte principale, c’est très difficile.
 
 #. Insérez chaque barrette femelle **par la face arrière** du module (face sans composants, où sont sérigraphiés les cadres TRIG_EXT et UART_EXT) ; les soudures se font côté composants. Une barrette soudée sur la mauvaise face obligerait à brancher le module à l’envers
 #. Soudez une broche, vérifiez que la barrette est perpendiculaire au :term:`PCB`
