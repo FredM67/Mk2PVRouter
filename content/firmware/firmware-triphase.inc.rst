@@ -114,7 +114,7 @@ Définir le nombre de sorties et la broche de chacune :
    };
 
 .. note::
-   Le `config.h` fourni a trois sorties (D5, D6, D7) et une entrée de marche forcée sur D4. Pour changer le nombre de sorties, modifier ensemble `NO_OF_DUMPLOADS`, `physicalLoadPin` et `loadPrioritiesAtStartup`. Une charge pilotée par radio par une unité distante s’écrit `Load::remote(1)` (unité 1, de 1 à 3) au lieu de `Load::local(…)`.
+   Le `config.h` fourni a trois sorties (D5, D6, D7) et une entrée de marche forcée sur D4. Pour changer le nombre de sorties, modifier ensemble `NO_OF_DUMPLOADS`, `physicalLoadPin` et `loadPrioritiesAtStartup`. Une charge pilotée par radio par une unité distante s’écrit `Load::remote(1)` (unité 1, de 1 à 3) au lieu de `Load::local(…)`. Le firmware accepte 9 sorties au plus, et de même 9 relais et 9 sondes de température : la compilation refuse davantage (message « 9 dump loads at most », « 9 relays at most » ou « 9 temperature sensors at most »). Le configurateur applique les mêmes limites.
 
 Ordre de Démarrage
 ##################
