@@ -1,0 +1,453 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="fr" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <meta property="article:modified_time" content="2026-11-29T15:44:25+01:00" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mesurer le temps réel &mdash; Documentation Documentation du Mk2PVRouter </title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=9c3e77be" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinx_lesson.css?v=0c089442" />
+      <link rel="stylesheet" type="text/css" href="../../_static/term_role_formatting.css?v=4194e21c" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinx_rtd_theme_ext_color_contrast.css?v=01954304" />
+      <link rel="stylesheet" type="text/css" href="../../_static/drawio.css" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-new-tab-link.css?v=d87cb1ac" />
+      <link rel="stylesheet" type="text/css" href="../../_static/version-banner.css?v=9755ad97" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=0d32a3b3"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../_static/minipres.js?v=a0d29692"></script>
+      <script>let toggleHintShow = '';</script>
+      <script>let toggleHintHide = '';</script>
+      <script>let toggleOpenOnPrint = 'true';</script>
+      <script src="../../_static/togglebutton.js?v=b8b12719"></script>
+      <script src="../../_static/translations.js?v=e6b791cb"></script>
+      <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+      <script src="../../_static/clickable-graphviz.js?v=b703d362"></script>
+      <script src="../../_static/clickable-images.js?v=cb5602a2"></script>
+      <script src="../../_static/version-switch.js?v=a2dfe005"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex/" />
+    <link rel="search" title="Recherche" href="../../search/" />
+    <link rel="next" title="Installation Finale dans le Système Électrique" href="../../installation-finale/" />
+    <link rel="prev" title="Le simulateur de réseau" href="../simulateur/" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../" class="icon icon-home">
+            Documentation du Mk2PVRouter
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search/" method="get">
+    <input type="text" name="q" placeholder="Rechercher docs" aria-label="Rechercher docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">⚠️ Sécurité (À LIRE EN PREMIER!)</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../safety-overview/">⚠️ Sécurité — À Lire Absolument Avant de Commencer</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">📖 Théorie &amp; Concepts</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../introduction/">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../principe-fonctionnement/">Principe de fonctionnement</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../burst-fire-control/">Burst Fire Control</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">🚀 Démarrage (soudure, logiciel)</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../soldering-tutorial/">Guide de Soudure pour Débutants</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../installation-logiciel/">Installation des Logiciels</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">🔨 Carte-mère</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../carte-mere/presentation/">Présentation de la carte universelle</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../carte-mere/choix-configuration/">Choix de la configuration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../carte-mere/assemblage-carte-mere/">Assemblage de la carte-mère universelle</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../carte-mere/assemblage-monophase/">Assemblage — Composants monophasé</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../carte-mere/assemblage-triphase/">Assemblage — Composants triphasé</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../carte-mere/cavaliers/">Configuration des cavaliers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../carte-mere/tests-electriques/">Tests électriques</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">⚡ Étages de sortie</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../etage-sortie/carte-sortie/">Étage de sortie</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../etage-sortie/carte-sortie-tests/">Tests de la Carte de Sortie</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../etage-sortie/carte-sortie-validation/">Validation et Dépannage — Carte de Sortie</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../etage-sortie/carte-sortie-relais/">Sortie relais tout-ou-rien</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../etage-sortie/carte-indicateur/">Carte indicateur LED</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">📡 Module mk2Wifi</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../mk2wifi/presentation-mk2wifi/">Module mk2Wifi</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../mk2wifi/installation-mk2wifi/">Installation du module mk2Wifi</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">📦 Boîtier &amp; Montage</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../boitier/percages/">Perçages</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../boitier/confection-cables/">Confection des câbles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../boitier/assemblage/">Assemblage</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">💻 Logiciel &amp; Étalonnage</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../firmware/logiciel-etalonnage-monophase/">Monophasé</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../firmware/logiciel-etalonnage-triphase/">Triphasé</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">🔬 Outils avancés</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../">Outils avancés</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../enregistreur-ct/">L’enregistreur de sonde de courant</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../routeur-interieur/">Le routeur de l’intérieur</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../simulateur/">Le simulateur de réseau</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Mesurer le temps réel</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#le-budget-104-s-par-conversion">Le budget : 104 µs par conversion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#le-choix-du-canal-admux-une-conversion-davance">Le choix du canal : ADMUX, une conversion d’avance</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#une-fenetre-entre-128-et-1664-cycles">Une fenêtre entre 128 et 1664 cycles</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#quand-linterruption-est-trop-longue">Quand l’interruption est trop longue</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ce-que-mesure-le-simulateur">Ce que mesure le simulateur</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#les-limites-verifiees">Les limites vérifiées</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#les-appels-les-plus-lourds">Les appels les plus lourds</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#comparer-deux-versions-du-firmware">Comparer deux versions du firmware</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#les-deux-routeurs-en-bref">Les deux routeurs en bref</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">🏠 Installation Finale</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../installation-finale/">Installation Finale dans le Système Électrique</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../installation-finale-connexions/">Capteurs de Courant et Connexions Électriques</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../installation-finale-mise-en-service/">Mise en Service et Maintenance</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">🔧 Dépannage</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/">Guide de Dépannage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting-electrique/">⚡ Problèmes Électriques — Tests et Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting-mk2wifi/">📡 Problèmes du Module mk2Wifi</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">📚 Glossaire</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../glossary/">Glossaire</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../">Documentation du Mk2PVRouter</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content style-external-links">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Mesurer le temps réel</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/FredM67/Mk2PVRouter/blob/dev/content/experts/temps-reel.rst" class="fa fa-github"> Éditer sur GitHub</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+<div class="version-banner admonition warning" role="note">
+  <p>Version de développement : pour le firmware publié, voir la <a href="/Mk2PVRouter/" data-base="/Mk2PVRouter/">documentation stable</a>.</p>
+</div>
+
+           <div itemprop="articleBody">
+             
+  <section id="mesurer-le-temps-reel">
+<span id="temps-reel"></span><h1>Mesurer le temps réel<a class="headerlink" href="#mesurer-le-temps-reel" title="Lien vers cette rubrique"></a></h1>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Cette page s’adresse à ceux qui modifient le firmware, ou qui veulent comprendre pourquoi ses délais sont serrés et comment on les vérifie. Pour utiliser le routeur, elle n’est pas nécessaire.</p>
+</div>
+<p>Le routeur mesure en continu : le convertisseur analogique-numérique (<a class="reference internal" href="../../glossary/#term-ADC"><span class="xref std std-term">ADC</span></a>) de l’<a class="reference internal" href="../../glossary/#term-ATmega328P"><span class="xref std std-term">ATmega328P</span></a> enchaîne les conversions sans pause, et chaque conversion terminée déclenche une <a class="reference internal" href="../../glossary/#term-Interruption-ISR"><span class="xref std std-term">interruption</span></a> qui traite l’échantillon. Ce travail a une échéance fixe. Si le firmware la manque, rien ne plante : le routeur continue de tourner, mais avec des mesures fausses. Cette page explique ce budget de temps, ce qui se passe quand on le dépasse, et comment le simulateur de réseau le mesure.</p>
+<p>Elle suppose connue la séquence des canaux de l’ADC, décrite dans <a class="reference internal" href="../routeur-interieur/#routeur-interieur"><span class="std std-ref">Le routeur de l’intérieur</span></a>. Pour installer et lancer le simulateur, voir <a class="reference internal" href="../simulateur/#simulateur-reseau"><span class="std std-ref">Le simulateur de réseau</span></a>.</p>
+<section id="le-budget-104-s-par-conversion">
+<h2>Le budget : 104 µs par conversion<a class="headerlink" href="#le-budget-104-s-par-conversion" title="Lien vers cette rubrique"></a></h2>
+<p>L’ADC tourne en mode libre (<em>free-running</em>) : chaque conversion qui se termine lance aussitôt la suivante, et lève l’interruption de fin de conversion (<code class="docutils literal notranslate"><span class="pre">ISR(ADC_vect)</span></code> dans <code class="docutils literal notranslate"><span class="pre">processing.cpp</span></code>). Il y a donc <strong>une interruption par conversion</strong>, à un rythme que rien ne vient ralentir.</p>
+<p>Ce rythme est fixé par le matériel :</p>
+<ul class="simple">
+<li><p>le processeur tourne à 16 MHz ;</p></li>
+<li><p>l’horloge de l’ADC est divisée par 128, soit 125 kHz ;</p></li>
+<li><p>une conversion dure 13 horloges de l’ADC, soit 13 × 128 = <strong>1664 cycles du processeur</strong>, ou <strong>104 µs</strong>.</p></li>
+</ul>
+<p>Entre deux interruptions, il y a donc 1664 cycles, à partager entre l’interruption elle-même, les autres interruptions (port série, horloge) et la boucle principale <code class="docutils literal notranslate"><span class="pre">loop()</span></code>.</p>
+<p>Les deux routeurs n’enchaînent pas le même nombre de canaux :</p>
+<ul class="simple">
+<li><p>le <strong>triphasé</strong> convertit six canaux, V1, I1, V2, I2, V3, I3 : un jeu complet d’échantillons toutes les 6 × 104 = 624 µs, soit environ 32 jeux par période secteur à 50 Hz ;</p></li>
+<li><p>le <strong>monophasé</strong> convertit trois canaux, V, I1 (CT1, réseau) et I2 (CT2, courant routé) : un jeu toutes les 3 × 104 = 312 µs, soit environ 64 jeux par période à 50 Hz.</p></li>
+</ul>
+<p>Le budget de 1664 cycles par appel est le même pour les deux : seul le nombre d’appels par jeu change.</p>
+</section>
+<section id="le-choix-du-canal-admux-une-conversion-davance">
+<h2>Le choix du canal : ADMUX, une conversion d’avance<a class="headerlink" href="#le-choix-du-canal-admux-une-conversion-davance" title="Lien vers cette rubrique"></a></h2>
+<p>Le canal à convertir se choisit dans le registre <code class="docutils literal notranslate"><span class="pre">ADMUX</span></code>. En mode libre, une conversion prend le canal présent dans <code class="docutils literal notranslate"><span class="pre">ADMUX</span></code> au moment où elle démarre. Or, quand l’interruption d’une conversion N s’exécute, la conversion N+1 a <strong>déjà démarré</strong>, avec l’ancien contenu d’<code class="docutils literal notranslate"><span class="pre">ADMUX</span></code>. La valeur que l’interruption écrit ne sert donc pas à la conversion suivante, mais à <strong>celle d’après</strong>, N+2.</p>
+<p>C’est pourquoi, après chaque conversion, le firmware écrit le canal situé deux pas plus loin dans la séquence (<code class="docutils literal notranslate"><span class="pre">channelAfterNext()</span></code> dans <code class="docutils literal notranslate"><span class="pre">adc_chain.h</span></code>) :</p>
+<ul class="simple">
+<li><p>en triphasé, après V1 il écrit V2, après I1 il écrit I2, … après V3 il écrit V1 ;</p></li>
+<li><p>en monophasé, la séquence n’a que trois canaux : deux pas plus loin, c’est un pas en arrière. Après V il écrit I2, après I1 il écrit V, après I2 il écrit I1.</p></li>
+</ul>
+<section id="une-fenetre-entre-128-et-1664-cycles">
+<h3>Une fenêtre entre 128 et 1664 cycles<a class="headerlink" href="#une-fenetre-entre-128-et-1664-cycles" title="Lien vers cette rubrique"></a></h3>
+<p>L’écriture d’<code class="docutils literal notranslate"><span class="pre">ADMUX</span></code> doit tomber dans une fenêtre précise, comptée depuis le <strong>début de la conversion en cours</strong> (l’instant où l’interruption est levée) :</p>
+<ul class="simple">
+<li><p><strong>pas avant 128 cycles.</strong> La fiche technique de l’ATmega328P n’autorise un changement de canal qu’une horloge de l’ADC (128 cycles) ou plus après le début d’une conversion. Plus tôt, la conversion qui vient de démarrer risque de prendre déjà le nouveau canal ;</p></li>
+<li><p><strong>pas après 1664 cycles.</strong> À 1664 cycles, la conversion suivante démarre. Une écriture plus tardive la manque : cette conversion garde l’ancien canal.</p></li>
+</ul>
+<p>Le firmware écrit donc <code class="docutils literal notranslate"><span class="pre">ADMUX</span></code> à la <strong>fin</strong> de l’interruption, pour être sûr que 128 cycles se sont écoulés. Les deux routeurs ont la même ligne, dans <code class="docutils literal notranslate"><span class="pre">processing.cpp</span></code> :</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="c1">// Set ADMUX at the end of the interrupt to ensure at least 128 CPU cycles</span>
+<span class="c1">// have passed since the trigger event (ATmega328p datasheet requirement)</span>
+<span class="n">ADMUX</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_ctx</span><span class="o">-&gt;</span><span class="n">admux</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>La fenêtre est comptée depuis le début de la conversion, pas depuis l’entrée dans l’interruption. Quand les interruptions sont coupées un moment, par exemple pendant un créneau d’un échange avec une sonde <a class="reference internal" href="../../glossary/#term-DS18B20"><span class="xref std std-term">DS18B20</span></a> sur le bus <a class="reference internal" href="../../glossary/#term-1-Wire"><span class="xref std std-term">1-Wire</span></a>, l’interruption de l’ADC démarre en retard et dispose d’autant moins de temps pour atteindre son écriture.</p>
+<figure class="align-center" id="id1">
+<div class="graphviz"><object data="../../_images/graphviz-a49b15ac94a70c0d14bc129a65af704933d3012e.svg" type="image/svg+xml" class="graphviz">
+<p class="warning">Chronologie de trois conversions de l’ADC, de l’interruption et de l’écriture d’ADMUX</p></object></div>
+<figcaption>
+<p><span class="caption-text">Trois conversions successives : l’interruption de la conversion N choisit le canal de N+2</span><a class="headerlink" href="#id1" title="Lien vers cette image"></a></p>
+</figcaption>
+</figure>
+</section>
+</section>
+<section id="quand-linterruption-est-trop-longue">
+<h2>Quand l’interruption est trop longue<a class="headerlink" href="#quand-linterruption-est-trop-longue" title="Lien vers cette rubrique"></a></h2>
+<p>Un appel de l’interruption qui dure plus d’une conversion (plus de 1664 cycles) est un <strong>dépassement</strong>. L’interruption suivante attend, et si l’écriture d’<code class="docutils literal notranslate"><span class="pre">ADMUX</span></code> elle-même tombe après le début de la conversion suivante, une conversion garde le canal précédent.</p>
+<p>Le firmware n’a aucun moyen de s’en apercevoir. Le résultat de l’ADC est un simple nombre, sans indication du canal converti : le firmware le range sous le canal qu’il attendait. Un échantillon de tension peut ainsi être traité comme un courant, ou l’inverse. C’est un <strong>échantillon mal classé</strong>. Il ne provoque ni erreur, ni redémarrage, ni plantage. Il fausse les calculs qui en dépendent : puissance de la période, détection du passage par zéro, niveau du réservoir d’énergie, et donc les décisions sur les charges. Le routeur a l’air de fonctionner, il route simplement moins bien, ou de travers.</p>
+<p>Une écriture trop précoce (moins de 128 cycles après le début de la conversion) a le même effet possible, dans l’autre sens : la conversion qui vient de démarrer peut prendre le nouveau canal, et son échantillon est mal classé.</p>
+<p>Ces défauts ne se voient pas en regardant le routeur. Il faut les mesurer, et c’est ce que fait le simulateur.</p>
+</section>
+<section id="ce-que-mesure-le-simulateur">
+<h2>Ce que mesure le simulateur<a class="headerlink" href="#ce-que-mesure-le-simulateur" title="Lien vers cette rubrique"></a></h2>
+<p>Le simulateur de réseau (<code class="docutils literal notranslate"><span class="pre">grid_sim</span></code>) exécute le firmware non modifié dans simavr, qui exécute chaque instruction avec le nombre de cycles que donne la fiche technique. Il chronomètre chaque appel de l’interruption et chaque écriture d’<code class="docutils literal notranslate"><span class="pre">ADMUX</span></code> au cycle près. En fin de scénario, son rapport contient notamment ces lignes (format du triphasé ; les valeurs sont remplacées par des noms) :</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ADC       conversion period &lt;min&gt;-&lt;max&gt; cycles (expected 1664), &lt;n&gt; conversions
+ADC       &lt;n&gt; samples filed under the wrong channel
+ADC       ADMUX written &lt;min&gt;-&lt;max&gt; cycles after its conversion started (at least 128), min at &lt;t&gt; s
+ADC ISR   average &lt;moyenne&gt; cycles, max &lt;max&gt; cycles (&lt;µs&gt; us) at &lt;t&gt; s, &lt;n&gt; of &lt;total&gt; calls over 1664 cycles
+Datalog   &lt;n&gt; lines, min sample sets per mains cycle &lt;min&gt;-&lt;max&gt;
+1-Wire    &lt;n&gt; slots with interrupts off for long (resets, 0s written), in the mains cycle at &lt;a&gt;-&lt;b&gt; deg
+</pre></div>
+</div>
+<p>Comment les lire :</p>
+<dl>
+<dt>Période de conversion (<em>conversion period</em>)</dt><dd><p>Elle doit valoir 1664 cycles. Le simulateur s’arrête en échec sinon : c’est une garde sur le modèle d’ADC lui-même, pas sur le firmware.</p>
+</dd>
+<dt>Durée de l’interruption (<em>ADC ISR average / max</em>)</dt><dd><p>La durée exacte de <code class="docutils literal notranslate"><span class="pre">ISR(ADC_vect)</span></code>, en moyenne et au pire. Le <strong>maximum</strong> est le chiffre qui compte face à l’échéance : c’est l’appel le plus lent qui risque de la manquer. La moyenne dit surtout combien de temps processeur reste à <code class="docutils literal notranslate"><span class="pre">loop()</span></code>, qui n’en manque pas. Le monophasé donne en plus le canal et la position dans la période secteur (en degrés) de l’appel le plus long, et le maximum par canal et par demi-période.</p>
+</dd>
+<dt>Dépassements (<em>ISR overruns</em>, <code class="docutils literal notranslate"><span class="pre">&lt;n&gt;</span> <span class="pre">of</span> <span class="pre">&lt;total&gt;</span> <span class="pre">calls</span> <span class="pre">over</span> <span class="pre">1664</span> <span class="pre">cycles</span></code>)</dt><dd><p>Le nombre d’appels plus longs qu’une conversion. C’est un signal d’alarme : la marge est consommée.</p>
+</dd>
+<dt>Échantillons mal classés (<em>samples filed under the wrong channel</em>)</dt><dd><p>Le simulateur sait quel canal chaque conversion a réellement converti, et le compare à la séquence attendue. Les deux premiers tours après le démarrage de l’ADC sont ignorés : ils remplissent le décalage de deux conversions d’<code class="docutils literal notranslate"><span class="pre">ADMUX</span></code>. Ce nombre doit être <strong>zéro</strong>. Un seul échantillon mal classé est une mesure fausse.</p>
+</dd>
+<dt>Délai d’<a class="reference internal" href="../../glossary/#term-ADMUX"><span class="xref std std-term">ADMUX</span></a> (<em>ADMUX written … cycles after its conversion started</em>)</dt><dd><p>Le temps entre le début d’une conversion et l’écriture d’<code class="docutils literal notranslate"><span class="pre">ADMUX</span></code> qui suit, au plus court et au plus long. Le minimum doit rester à 128 cycles ou plus (le rapport ajoute <code class="docutils literal notranslate"><span class="pre">TOO</span> <span class="pre">EARLY</span></code> sinon). Le maximum doit rester sous 1664 : l’écart entre ce maximum et 1664 est la marge réelle. C’est ce chiffre qui révèle une écriture trop précoce : l’ADC simulé verrouille le canal dès le début de la conversion, donc une écriture précoce n’y produit jamais d’échantillon mal classé.</p>
+<p>Une écriture trop tardive ne se lit pas de la même façon dans les deux simulateurs. En triphasé, une écriture après 1664 cycles se compte depuis la conversion <em>suivante</em> : elle apparaît comme un délai minuscule, marqué <code class="docutils literal notranslate"><span class="pre">TOO</span> <span class="pre">EARLY</span></code>, et s’accompagne d’échantillons mal classés. Un <code class="docutils literal notranslate"><span class="pre">TOO</span> <span class="pre">EARLY</span></code> avec des échantillons mal classés signale donc une écriture <strong>tardive</strong>. Le monophasé compte à part les écritures tardives (<code class="docutils literal notranslate"><span class="pre">ADMUX</span> <span class="pre">written</span> <span class="pre">…</span> <span class="pre">times</span> <span class="pre">past</span> <span class="pre">the</span> <span class="pre">start</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">next</span> <span class="pre">conversion</span></code>), avec le canal de l’appel fautif, et les liste dans le fichier d’événements.</p>
+</dd>
+<dt>Nombre minimal de jeux d’échantillons (<em>min sample sets per mains cycle</em>)</dt><dd><p>La valeur que le firmware publie lui-même dans son datalog : le plus petit nombre de jeux d’échantillons vus sur une période secteur. En théorie, environ 32 en triphasé et 64 en monophasé à 50 Hz. Les scénarios exigent une valeur à peine inférieure ; un nombre plus bas indique que des échantillons manquent dans la période.</p>
+</dd>
+<dt>Bus 1-Wire</dt><dd><p>Pour lire une sonde de température, la bibliothèque OneWire coupe les interruptions pendant certains créneaux : une réinitialisation (70 µs) et chaque 0 écrit (65 µs), soit environ 1100 cycles. Pendant ce temps, l’interruption de l’ADC attend, et sa fenêtre pour écrire <code class="docutils literal notranslate"><span class="pre">ADMUX</span></code> rétrécit d’autant. Le rapport compte ces créneaux et donne les angles de la période secteur (phase L1 en triphasé) où ils tombent. Le firmware lance au plus un échange par période, juste après le travail du passage par zéro (<code class="docutils literal notranslate"><span class="pre">temp_schedule.h</span></code>), pour que ces créneaux tombent parmi les appels ordinaires, les plus courts. À la lecture, on vérifie que les angles restent à l’écart des appels lourds de la période.</p>
+</dd>
+</dl>
+<section id="les-limites-verifiees">
+<h3>Les limites vérifiées<a class="headerlink" href="#les-limites-verifiees" title="Lien vers cette rubrique"></a></h3>
+<p>Les scénarios du simulateur transforment ces chiffres en conditions (<code class="docutils literal notranslate"><span class="pre">expect</span></code>), et un scénario échoue si l’une d’elles n’est pas tenue :</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">expect</span> <span class="pre">admux_delay_min</span> <span class="pre">128</span></code> : dans le <code class="docutils literal notranslate"><span class="pre">scenarios/common.scn</span></code> des deux dépôts, la règle de la fiche technique ;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">expect</span> <span class="pre">misfiled_samples</span></code> et <code class="docutils literal notranslate"><span class="pre">expect</span> <span class="pre">isr_overruns</span></code> : le nombre maximal d’échantillons mal classés et de dépassements. Aucun échantillon mal classé n’est toléré. Le monophasé n’accepte aucun dépassement ; certains scénarios du triphasé en tolèrent quelques-uns ;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">expect</span> <span class="pre">isr_max</span></code> et <code class="docutils literal notranslate"><span class="pre">expect</span> <span class="pre">admux_delay_max</span></code> : des plafonds, placés un peu au-dessus du pire mesuré, sous l’échéance de 1664 cycles. Une modification qui grignote la marge échoue ainsi avant de perdre un échantillon. Le monophasé met les deux dans tous ses <code class="docutils literal notranslate"><span class="pre">common.scn</span></code>, et un plafond <code class="docutils literal notranslate"><span class="pre">admux_delay_max</span></code> plus bas dans les fichiers de carte des builds avec sondes de température ; le triphasé fixe un plafond <code class="docutils literal notranslate"><span class="pre">admux_delay_max</span></code> dans le scénario combiné (<code class="docutils literal notranslate"><span class="pre">scenarios/combo</span></code>). Un plafond ne se relève pas pour faire passer une modification : le besoin d’un plafond plus haut est un résultat à signaler.</p></li>
+</ul>
+<p>Les valeurs mesurées (pire durée d’interruption, pire délai d’<code class="docutils literal notranslate"><span class="pre">ADMUX</span></code> selon le build) changent à chaque modification de l’interruption ; elles ne sont pas recopiées ici. Le <code class="docutils literal notranslate"><span class="pre">sim/README.md</span></code> de chaque dépôt les donne, build par build, avec leur explication :</p>
+<ul class="simple">
+<li><p>triphasé : <a class="reference external" href="https://github.com/FredM67/PVRouter-3-phase/blob/dev/sim/README.md" rel="noreferrer" target="_blank">PVRouter-3-phase, sim/README.md</a> ;</p></li>
+<li><p>monophasé : <a class="reference external" href="https://github.com/FredM67/PVRouter-1-phase/blob/dev/sim/README.md" rel="noreferrer" target="_blank">PVRouter-1-phase, sim/README.md</a>.</p></li>
+</ul>
+<p>Le fichier <code class="docutils literal notranslate"><span class="pre">docs/performance.md</span></code> du dossier du firmware rassemble aussi les chiffres de l’interruption (<a class="reference external" href="https://github.com/FredM67/PVRouter-3-phase/blob/dev/Mk2_3phase_RFdatalog_temp/docs/performance.md" rel="noreferrer" target="_blank">triphasé</a>, <a class="reference external" href="https://github.com/FredM67/PVRouter-1-phase/blob/dev/Mk2_1phase_RFdatalog_temp/docs/performance.md" rel="noreferrer" target="_blank">monophasé</a>).</p>
+</section>
+<section id="les-appels-les-plus-lourds">
+<h3>Les appels les plus lourds<a class="headerlink" href="#les-appels-les-plus-lourds" title="Lien vers cette rubrique"></a></h3>
+<p>La plupart des appels se contentent de filtrer et d’accumuler un échantillon. Quelques-uns font davantage, et ce sont eux qui fixent le maximum :</p>
+<ul class="simple">
+<li><p>en <strong>triphasé</strong>, deux sortes d’appels : ceux des passages par zéro (la contribution de la phase au réservoir et, une fois par période de datalog, la copie des valeurs à publier), et l’appel de V1 deux jeux d’échantillons après le passage par zéro montant de V1, qui fait le travail de la période (<code class="docutils literal notranslate"><span class="pre">processStartNewCycle()</span></code> : décision sur les charges, mise à jour des sorties, bornes du réservoir d’énergie) ;</p></li>
+<li><p>en <strong>monophasé</strong>, ce travail de la période est découpé en petites tâches (<code class="docutils literal notranslate"><span class="pre">CycleTask</span></code> dans <code class="docutils literal notranslate"><span class="pre">processing.cpp</span></code>), exécutées une par une par les appels du canal CT2 qui suivent le passage par zéro, pour que chaque appel reste court. Sur la carte à afficheur 7 segments, l’appel du canal CT1 rafraîchit aussi l’afficheur.</p></li>
+</ul>
+<p>La marge la plus mince se trouve dans les builds avec sondes de température, quand un créneau 1-Wire retarde un appel : <code class="docutils literal notranslate"><span class="pre">check-temp</span></code>, <code class="docutils literal notranslate"><span class="pre">check-new-temp</span></code> et <code class="docutils literal notranslate"><span class="pre">check-combo</span></code> (et leurs variantes) en triphasé ; <code class="docutils literal notranslate"><span class="pre">check-seg-temp</span></code> et <code class="docutils literal notranslate"><span class="pre">check-new-temp</span></code> en monophasé.</p>
+</section>
+</section>
+<section id="comparer-deux-versions-du-firmware">
+<h2>Comparer deux versions du firmware<a class="headerlink" href="#comparer-deux-versions-du-firmware" title="Lien vers cette rubrique"></a></h2>
+<p>Pour juger une modification de l’interruption, on compare la version modifiée à la version de référence (la branche <code class="docutils literal notranslate"><span class="pre">dev</span></code>), mesurées exactement de la même façon. La méthode que suivent les contributeurs est décrite dans le dépôt (en anglais) : <a class="reference external" href="https://github.com/FredM67/PVRouter-3-phase/blob/dev/.claude/skills/isr-change/SKILL.md" rel="noreferrer" target="_blank">isr-change, triphasé</a>, <a class="reference external" href="https://github.com/FredM67/PVRouter-1-phase/blob/dev/.claude/skills/isr-change/SKILL.md" rel="noreferrer" target="_blank">isr-change, monophasé</a>. Son principe :</p>
+<ol class="arabic simple">
+<li><p><strong>Deux arbres de travail</strong>, l’un sur <code class="docutils literal notranslate"><span class="pre">dev</span></code>, l’autre avec la modification, construits par la même procédure.</p></li>
+<li><p><strong>La même construction.</strong> <code class="docutils literal notranslate"><span class="pre">PVR_SIM_BUILD=1</span></code> d’abord : le firmware affiche une bannière avant de commencer à échantillonner, et la longueur de cette bannière (qui contient le nom de la branche) décale toute la simulation. Puis <code class="docutils literal notranslate"><span class="pre">sim/configs/sim_config.sh</span></code> avant <em>chaque</em> construction, sans quoi les scénarios échouent pour une raison qui n’a rien à voir avec la modification.</p></li>
+<li><p><strong>La référence deux fois.</strong> simavr est déterministe : deux exécutions du même firmware doivent donner les mêmes chiffres. Si ce n’est pas le cas, rien n’est comparable.</p></li>
+<li><p><strong>Les mêmes cibles</strong>, choisies pour couvrir les cas difficiles : toutes les cartes, les relais et les charges distantes (des appels plus longs à chaque période), et les builds avec sondes de température (la marge d’<code class="docutils literal notranslate"><span class="pre">ADMUX</span></code> la plus mince).</p></li>
+<li><p><strong>Un tableau par cible</strong>, référence contre modification : durée moyenne et maximale de l’interruption, délai d’<code class="docutils literal notranslate"><span class="pre">ADMUX</span></code> minimal et maximal, échantillons mal classés, dépassements, occupation mémoire (flash et RAM), résultat des scénarios.</p></li>
+</ol>
+<p>En triphasé, la construction et la série de base ressemblent à ceci (dans WSL ou sous Linux, depuis la racine du dépôt) :</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">PVR_SIM_BUILD</span><span class="o">=</span><span class="m">1</span>
+sh<span class="w"> </span>sim/configs/sim_config.sh
+<span class="o">(</span><span class="nb">cd</span><span class="w"> </span>Mk2_3phase_RFdatalog_temp<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>pio<span class="w"> </span>run<span class="w"> </span>-e<span class="w"> </span>basic<span class="o">)</span>
+make<span class="w"> </span>-C<span class="w"> </span>sim<span class="w"> </span>-j<span class="s2">"</span><span class="k">$(</span>nproc<span class="k">)</span><span class="s2">"</span><span class="w"> </span>check
+git<span class="w"> </span>checkout<span class="w"> </span>Mk2_3phase_RFdatalog_temp/config.h<span class="w"> </span>Mk2_3phase_RFdatalog_temp/version.h
+</pre></div>
+</div>
+<p>Dans les deux dépôts, <code class="docutils literal notranslate"><span class="pre">sim_config.sh</span></code> prend la carte en argument (<code class="docutils literal notranslate"><span class="pre">OLD</span></code> ou <code class="docutils literal notranslate"><span class="pre">NEW</span></code> en triphasé, <code class="docutils literal notranslate"><span class="pre">OLD_SEG</span></code>, <code class="docutils literal notranslate"><span class="pre">OLD_OLED</span></code> ou <code class="docutils literal notranslate"><span class="pre">NEW</span></code> en monophasé) ; le monophasé remet ses fichiers de configuration en place après chaque construction. Le <code class="docutils literal notranslate"><span class="pre">sim/README.md</span></code> de chaque dépôt donne les commandes de chaque cible, et <a class="reference internal" href="../simulateur/#simulateur-reseau"><span class="std std-ref">Le simulateur de réseau</span></a> les explique.</p>
+<p>La règle de décision est stricte. Une modification est écartée si elle :</p>
+<ul class="simple">
+<li><p>ajoute de la flash ;</p></li>
+<li><p>allonge l’appel <strong>le plus lent</strong> (le maximum, pas la moyenne) ;</p></li>
+<li><p>rapproche l’écriture d’<code class="docutils literal notranslate"><span class="pre">ADMUX</span></code> de 128 cycles ou de l’échéance de 1664 cycles ;</p></li>
+<li><p>fait échouer un scénario qui passait, ou fait apparaître un avertissement de compilation.</p></li>
+</ul>
+<p>Un gain sur la durée moyenne seule n’est pas recherché : <code class="docutils literal notranslate"><span class="pre">loop()</span></code> ne manque pas de temps processeur, alors que c’est l’appel le plus lent qui risque l’échéance. Plusieurs accélérations ont déjà été mesurées puis refusées pour cette raison. Enfin, les deux interruptions sont différentes : une modification mesurée sur un routeur se mesure à nouveau sur l’autre avant d’y être portée.</p>
+</section>
+<section id="les-deux-routeurs-en-bref">
+<h2>Les deux routeurs en bref<a class="headerlink" href="#les-deux-routeurs-en-bref" title="Lien vers cette rubrique"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"></th>
+<th class="head"><p>Triphasé</p></th>
+<th class="head"><p>Monophasé</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Canaux de l’ADC</p></td>
+<td><p>6 : V1, I1, V2, I2, V3, I3</p></td>
+<td><p>3 : V, I1 (CT1), I2 (CT2)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Durée d’un jeu d’échantillons</p></td>
+<td><p>624 µs</p></td>
+<td><p>312 µs</p></td>
+</tr>
+<tr class="row-even"><td><p>Jeux par période à 50 Hz (théorie)</p></td>
+<td><p>environ 32</p></td>
+<td><p>environ 64</p></td>
+</tr>
+<tr class="row-odd"><td><p>Canal écrit après la tension (deux pas plus loin)</p></td>
+<td><p>V2 (après V1)</p></td>
+<td><p>I2 (après V)</p></td>
+</tr>
+<tr class="row-even"><td><p>Travail de la période secteur</p></td>
+<td><p>dans les appels des passages par zéro et dans celui de la décision, deux jeux plus tard</p></td>
+<td><p>réparti sur les appels CT2 suivants</p></td>
+</tr>
+<tr class="row-odd"><td><p>Écriture d’<code class="docutils literal notranslate"><span class="pre">ADMUX</span></code> tardive dans le rapport</p></td>
+<td><p>délai minuscule <code class="docutils literal notranslate"><span class="pre">TOO</span> <span class="pre">EARLY</span></code> et échantillons mal classés</p></td>
+<td><p>comptée à part</p></td>
+</tr>
+<tr class="row-even"><td><p>Plafonds <code class="docutils literal notranslate"><span class="pre">isr_max</span></code> / <code class="docutils literal notranslate"><span class="pre">admux_delay_max</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">admux_delay_max</span></code> dans le scénario combiné</p></td>
+<td><p>les deux, dans tous les scénarios</p></td>
+</tr>
+<tr class="row-odd"><td><p>Builds à la marge la plus mince</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">check-temp</span></code>, <code class="docutils literal notranslate"><span class="pre">check-new-temp</span></code>, <code class="docutils literal notranslate"><span class="pre">check-combo</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">check-seg-temp</span></code>, <code class="docutils literal notranslate"><span class="pre">check-new-temp</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>Dans les deux, chaque conversion dure 1664 cycles (104 µs), et <code class="docutils literal notranslate"><span class="pre">ADMUX</span></code> s’écrit au moins 128 cycles après le début de la conversion en cours, pour la conversion d’après.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Pied de page">
+        <a href="../simulateur/" class="btn btn-neutral float-left" title="Le simulateur de réseau" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Précédent</a>
+        <a href="../../installation-finale/" class="btn btn-neutral float-right" title="Installation Finale dans le Système Électrique" accesskey="n" rel="next">Suivant <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Droits d'auteur 2026, ENERGIE ROUTER &amp; F. Metrich (aka github:FredM67).
+      <span class="lastupdated">Mis à jour le 29 novembre 2026.
+      </span></p>
+  </div>
+
+  Compilé avec <a href="https://www.sphinx-doc.org/">Sphinx</a> en utilisant un
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">thème</a>
+    fourni par <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+
+<div class="rst-versions" data-current-base="/Mk2PVRouter/branch/dev/" data-toggle="rst-versions" role="note" aria-label="Versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-book"> Documentation</span>
+      v (dev)
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      <dl>
+        <dt>Versions</dt>
+        
+          <dd><a href="/Mk2PVRouter/" data-base="/Mk2PVRouter/">stable</a></dd>
+        
+          <dd><a href="/Mk2PVRouter/branch/dev/" data-base="/Mk2PVRouter/branch/dev/">dev</a></dd>
+        
+          <dd><a href="/Mk2PVRouter/branch/legacy/" data-base="/Mk2PVRouter/branch/legacy/">legacy</a></dd>
+        
+      </dl>
+      <dl>
+        <dt>Téléchargements</dt>
+        
+          <dd><a href="/Mk2PVRouter/branch/dev/_static/Mk2PVRouter.pdf">PDF</a></dd>
+        
+      </dl>
+      <dl>
+        <dt>On Github</dt>
+          <dd><a href="https://github.com/FredM67/Mk2PVRouter/blob/dev/content/experts/temps-reel.rst"> View</a></dd>
+          <dd><a href="https://github.com/FredM67/Mk2PVRouter/edit/dev/content/experts/temps-reel.rst"> Edit</a></dd>
+      </dl>
+      <dl>
+        <dt>Recherche</dt>
+          <dd>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search/" method="get">
+    <input type="text" name="q" placeholder="Rechercher docs" aria-label="Rechercher docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div></dd>
+      </dl>
+    </div>
+  </div><script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

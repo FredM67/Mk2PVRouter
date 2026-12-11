@@ -1,0 +1,515 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="fr" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <meta property="article:modified_time" content="2026-11-29T15:44:25+01:00" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Le routeur de l’intérieur &mdash; Documentation Documentation du Mk2PVRouter </title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=9c3e77be" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinx_lesson.css?v=0c089442" />
+      <link rel="stylesheet" type="text/css" href="../../_static/term_role_formatting.css?v=4194e21c" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinx_rtd_theme_ext_color_contrast.css?v=01954304" />
+      <link rel="stylesheet" type="text/css" href="../../_static/drawio.css" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-new-tab-link.css?v=d87cb1ac" />
+      <link rel="stylesheet" type="text/css" href="../../_static/version-banner.css?v=9755ad97" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=0d32a3b3"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../_static/minipres.js?v=a0d29692"></script>
+      <script>let toggleHintShow = '';</script>
+      <script>let toggleHintHide = '';</script>
+      <script>let toggleOpenOnPrint = 'true';</script>
+      <script src="../../_static/togglebutton.js?v=b8b12719"></script>
+      <script src="../../_static/translations.js?v=e6b791cb"></script>
+      <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+      <script src="../../_static/clickable-graphviz.js?v=b703d362"></script>
+      <script src="../../_static/clickable-images.js?v=cb5602a2"></script>
+      <script src="../../_static/version-switch.js?v=a2dfe005"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex/" />
+    <link rel="search" title="Recherche" href="../../search/" />
+    <link rel="next" title="Le simulateur de réseau" href="../simulateur/" />
+    <link rel="prev" title="L’enregistreur de sonde de courant" href="../enregistreur-ct/" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../" class="icon icon-home">
+            Documentation du Mk2PVRouter
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search/" method="get">
+    <input type="text" name="q" placeholder="Rechercher docs" aria-label="Rechercher docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">⚠️ Sécurité (À LIRE EN PREMIER!)</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../safety-overview/">⚠️ Sécurité — À Lire Absolument Avant de Commencer</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">📖 Théorie &amp; Concepts</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../introduction/">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../principe-fonctionnement/">Principe de fonctionnement</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../burst-fire-control/">Burst Fire Control</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">🚀 Démarrage (soudure, logiciel)</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../soldering-tutorial/">Guide de Soudure pour Débutants</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../installation-logiciel/">Installation des Logiciels</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">🔨 Carte-mère</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../carte-mere/presentation/">Présentation de la carte universelle</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../carte-mere/choix-configuration/">Choix de la configuration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../carte-mere/assemblage-carte-mere/">Assemblage de la carte-mère universelle</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../carte-mere/assemblage-monophase/">Assemblage — Composants monophasé</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../carte-mere/assemblage-triphase/">Assemblage — Composants triphasé</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../carte-mere/cavaliers/">Configuration des cavaliers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../carte-mere/tests-electriques/">Tests électriques</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">⚡ Étages de sortie</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../etage-sortie/carte-sortie/">Étage de sortie</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../etage-sortie/carte-sortie-tests/">Tests de la Carte de Sortie</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../etage-sortie/carte-sortie-validation/">Validation et Dépannage — Carte de Sortie</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../etage-sortie/carte-sortie-relais/">Sortie relais tout-ou-rien</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../etage-sortie/carte-indicateur/">Carte indicateur LED</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">📡 Module mk2Wifi</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../mk2wifi/presentation-mk2wifi/">Module mk2Wifi</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../mk2wifi/installation-mk2wifi/">Installation du module mk2Wifi</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">📦 Boîtier &amp; Montage</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../boitier/percages/">Perçages</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../boitier/confection-cables/">Confection des câbles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../boitier/assemblage/">Assemblage</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">💻 Logiciel &amp; Étalonnage</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../firmware/logiciel-etalonnage-monophase/">Monophasé</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../firmware/logiciel-etalonnage-triphase/">Triphasé</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">🔬 Outils avancés</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../">Outils avancés</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../enregistreur-ct/">L’enregistreur de sonde de courant</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Le routeur de l’intérieur</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#vue-densemble">Vue d’ensemble</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#la-chaine-de-mesure">La chaîne de mesure</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#les-capteurs">Les capteurs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#la-reference-de-ladc">La référence de l’ADC</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#une-conversion-toutes-les-104-s">Une conversion toutes les 104 µs</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#des-echantillons-a-la-puissance">Des échantillons à la puissance</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#retirer-la-composante-continue">Retirer la composante continue</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#la-fenetre-dun-cycle-secteur">La fenêtre d’un cycle secteur</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#le-demarrage">Le démarrage</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#le-reservoir-denergie">Le réservoir d’énergie</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#ce-quil-represente">Ce qu’il représente</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#les-seuils-et-comment-ils-bougent">Les seuils, et comment ils bougent</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#pourquoi-un-petit-export-voulu">Pourquoi un petit export voulu</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#decider-des-charges">Décider des charges</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#une-fois-par-cycle-dans-lordre-des-priorites">Une fois par cycle, dans l’ordre des priorités</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#le-passage-par-zero-et-le-triac">Le passage par zéro et le triac</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#les-relais-plus-lents">Les relais, plus lents</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#interruption-et-boucle-principale">Interruption et boucle principale</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#les-differences-entre-les-routeurs">Les différences entre les routeurs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#en-3-230-v-sans-neutre">En 3 × 230 V sans neutre</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#pour-aller-plus-loin">Pour aller plus loin</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../simulateur/">Le simulateur de réseau</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../temps-reel/">Mesurer le temps réel</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">🏠 Installation Finale</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../installation-finale/">Installation Finale dans le Système Électrique</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../installation-finale-connexions/">Capteurs de Courant et Connexions Électriques</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../installation-finale-mise-en-service/">Mise en Service et Maintenance</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">🔧 Dépannage</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/">Guide de Dépannage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting-electrique/">⚡ Problèmes Électriques — Tests et Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting-mk2wifi/">📡 Problèmes du Module mk2Wifi</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">📚 Glossaire</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../glossary/">Glossaire</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../">Documentation du Mk2PVRouter</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content style-external-links">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Le routeur de l’intérieur</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/FredM67/Mk2PVRouter/blob/dev/content/experts/routeur-interieur.rst" class="fa fa-github"> Éditer sur GitHub</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+<div class="version-banner admonition warning" role="note">
+  <p>Version de développement : pour le firmware publié, voir la <a href="/Mk2PVRouter/" data-base="/Mk2PVRouter/">documentation stable</a>.</p>
+</div>
+
+           <div itemprop="articleBody">
+             
+  <section id="le-routeur-de-linterieur">
+<span id="routeur-interieur"></span><h1>Le routeur de l’intérieur<a class="headerlink" href="#le-routeur-de-linterieur" title="Lien vers cette rubrique"></a></h1>
+<p>Cette page décrit ce que fait le firmware entre la mesure et la commande des charges. Elle prend la suite de <a class="reference internal" href="../../principe-fonctionnement/#principe-fonctionnement"><span class="std std-ref">Principe de fonctionnement</span></a> et de <a class="reference internal" href="../../burst-fire-control/#burst-fire-control"><span class="std std-ref">Burst Fire Control</span></a>, qui expliquent le principe sans entrer dans le détail. Elle vaut pour les deux routeurs : le monophasé (dépôt PVRouter-1-phase, firmware <code class="docutils literal notranslate"><span class="pre">Mk2_1phase_RFdatalog_temp</span></code>) et le triphasé (dépôt PVRouter-3-phase, firmware <code class="docutils literal notranslate"><span class="pre">Mk2_3phase_RFdatalog_temp</span></code>). Là où ils diffèrent, c’est dit à l’endroit concerné.</p>
+<p>Il suffit de savoir à peu près ce que sont un convertisseur analogique-numérique (<a class="reference internal" href="../../glossary/#term-ADC"><span class="xref std std-term">ADC</span></a>), une interruption et une valeur efficace (<a class="reference internal" href="../../glossary/#term-RMS"><span class="xref std std-term">RMS</span></a>). Rien à installer : la page s’appuie sur des schémas, et nomme les fichiers du firmware où vivent les mécanismes décrits.</p>
+<section id="vue-densemble">
+<h2>Vue d’ensemble<a class="headerlink" href="#vue-densemble" title="Lien vers cette rubrique"></a></h2>
+<p>Le routeur fait deux choses à des rythmes très différents. Une partie travaille au rythme de l’ADC, des milliers de fois par seconde : c’est l’<strong>interruption</strong> de l’ADC (ISR, <em>Interrupt Service Routine</em>). Elle mesure, calcule la puissance, remplit le <a class="reference internal" href="../../glossary/#term-Reservoir-denergie"><span class="xref std std-term">réservoir d’énergie</span></a> et décide des charges. Le reste, sans urgence, tourne dans la boucle principale <code class="docutils literal notranslate"><span class="pre">loop()</span></code> : affichage des mesures, liaison série, radio, températures, relais.</p>
+<figure class="align-center" id="id1">
+<div class="graphviz"><object data="../../_images/graphviz-935859807d057f0323d842bb44c84f544bc9f672.svg" type="image/svg+xml" class="graphviz">
+<p class="warning">Chaîne capteurs, ADC, interruption, puissance par cycle, réservoir d’énergie, décision, triac ou relais</p></object></div>
+<figcaption>
+<p><span class="caption-text">De la mesure à la commande des charges. En bleu, l’interruption de l’ADC ; en vert, la boucle principale.</span><a class="headerlink" href="#id1" title="Lien vers cette image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="la-chaine-de-mesure">
+<h2>La chaîne de mesure<a class="headerlink" href="#la-chaine-de-mesure" title="Lien vers cette rubrique"></a></h2>
+<section id="les-capteurs">
+<h3>Les capteurs<a class="headerlink" href="#les-capteurs" title="Lien vers cette rubrique"></a></h3>
+<p>Chaque phase mesurée a un capteur de tension, un petit transformateur (<a class="reference internal" href="../../glossary/#term-ZMPT101K"><span class="xref std std-term">ZMPT101K</span></a> sur la carte universelle), et un capteur de courant, une pince ampèremétrique (<a class="reference internal" href="../../glossary/#term-CT"><span class="xref std std-term">CT</span></a>). Leurs signaux sont ramenés autour d’une tension de polarisation : l’ADC du microcontrôleur ne mesure que des tensions positives, et la sinusoïde oscille autour de ce point milieu.</p>
+<ul class="simple">
+<li><p><strong>Triphasé</strong> : trois paires tension/courant, une par phase. Six canaux en tout, sur les entrées analogiques A0 à A5.</p></li>
+<li><p><strong>Monophasé</strong> : une tension, le courant au point de raccordement (CT1) et, en option, le courant envoyé vers les charges (CT2). Trois canaux en tout. CT2 ne sert qu’à compter l’énergie routée ; la régulation n’utilise que CT1.</p></li>
+</ul>
+</section>
+<section id="la-reference-de-ladc">
+<h3>La référence de l’ADC<a class="headerlink" href="#la-reference-de-ladc" title="Lien vers cette rubrique"></a></h3>
+<p>L’ADC compare chaque tension à une référence. Elle dépend de la carte, choisie par le réglage <code class="docutils literal notranslate"><span class="pre">PCB_VERSION</span></code> de <code class="docutils literal notranslate"><span class="pre">config.h</span></code> :</p>
+<ul class="simple">
+<li><p><strong>anciennes cartes</strong> : la tension d’alimentation du microcontrôleur (AVcc), 5 V ou 3,3 V selon la carte ;</p></li>
+<li><p><strong>carte universelle</strong> (rév. 6.0 et suivantes) : la référence interne de 1,1 V de l’ATmega328P, présente sur la broche AREF, où la carte la tamponne.</p></li>
+</ul>
+<p>En monophasé, les deux anciennes cartes (afficheur 7 segments ou OLED) n’ont pas non plus les mêmes entrées : la carte à afficheur 7 segments mesure la tension sur A3, CT1 sur A5 et CT2 sur A4 ; la carte OLED et la carte universelle, la tension sur A0, CT1 sur A1 et CT2 sur A3.</p>
+</section>
+<section id="une-conversion-toutes-les-104-s">
+<h3>Une conversion toutes les 104 µs<a class="headerlink" href="#une-conversion-toutes-les-104-s" title="Lien vers cette rubrique"></a></h3>
+<p>L’ADC tourne en <strong>mode libre</strong> (<em>free-running</em>) : chaque conversion lance la suivante, sans attendre le programme. Une conversion dure 13 cycles d’horloge de l’ADC, cadencée à 16 MHz / 128 = 125 kHz : 104 µs, soit 1664 cycles du processeur. À la fin de chaque conversion, l’interruption de l’ADC lit le résultat et le traite. Elle se déclenche donc environ 9600 fois par seconde.</p>
+<p>Les canaux sont convertis l’un après l’autre, toujours dans le même ordre. Un tour complet donne un <strong>jeu d’échantillons</strong> :</p>
+<ul class="simple">
+<li><p><strong>triphasé</strong> : V1, I1, V2, I2, V3, I3, soit six conversions, un jeu toutes les 624 µs, environ 32 jeux par cycle secteur à 50 Hz ;</p></li>
+<li><p><strong>monophasé</strong> : V, CT1, CT2, soit trois conversions, un jeu toutes les 312 µs, environ 64 jeux par cycle à 50 Hz. CT2 est converti même sans capteur CT2 (l’échantillon est alors ignoré), pour que le rythme ne dépende pas des réglages.</p></li>
+</ul>
+<figure class="align-center" id="id2">
+<div class="graphviz"><object data="../../_images/graphviz-956f6e77bfa756825329781b1ee32904a5a0b5f7.svg" type="image/svg+xml" class="graphviz">
+<p class="warning">Chronogramme des conversions V1 I1 V2 I2 V3 I3 en triphasé et V CT1 CT2 en monophasé, une toutes les 104 µs</p></object></div>
+<figcaption>
+<p><span class="caption-text">Ordre des conversions de l’ADC au début d’un cycle secteur triphasé, et la même durée en monophasé (schéma).</span><a class="headerlink" href="#id2" title="Lien vers cette image"></a></p>
+</figcaption>
+</figure>
+<p>En triphasé, la décision tombe deux jeux après le passage par zéro de V1 confirmé, soit environ 1,25 ms plus tard (voir plus bas). En monophasé, elle se prend au milieu du cycle, après le passage par zéro descendant ; le chronogramme ne la montre pas.</p>
+<p>Le courant d’une phase est mesuré 104 µs après sa tension (208 µs pour CT2 en monophasé). À 50 Hz, ce décalage vaut environ 2° : négligeable pour la puissance d’une charge résistive.</p>
+<p>L’ADC ne peut pas recevoir le choix du canal suivant au dernier moment. Quand l’interruption s’exécute, la conversion suivante a déjà démarré : l’interruption prépare donc le canal d’après (registre <a class="reference internal" href="../../glossary/#term-ADMUX"><span class="xref std std-term">ADMUX</span></a>). Les conséquences de ce fonctionnement sur le temps disponible font l’objet de <a class="reference internal" href="../temps-reel/#temps-reel"><span class="std std-ref">Mesurer le temps réel</span></a>.</p>
+</section>
+</section>
+<section id="des-echantillons-a-la-puissance">
+<h2>Des échantillons à la puissance<a class="headerlink" href="#des-echantillons-a-la-puissance" title="Lien vers cette rubrique"></a></h2>
+<section id="retirer-la-composante-continue">
+<h3>Retirer la composante continue<a class="headerlink" href="#retirer-la-composante-continue" title="Lien vers cette rubrique"></a></h3>
+<p>Chaque échantillon brut contient la tension de polarisation, qu’il faut retirer pour retrouver la sinusoïde. Le firmware l’estime en continu sur la tension : un filtre passe-bas très lent (un intégrateur) suit sa valeur moyenne, et la valeur retirée est remise à jour à chaque passage par zéro descendant. Le courant utilise la même estimation que la tension de sa phase : les deux signaux partagent la même polarisation, et l’estimation de la tension est plus sûre qu’une valeur théorique de milieu d’échelle.</p>
+<p>Il reste toujours un petit écart. Il ne gêne pas : multiplié par une tension sinusoïdale, un décalage constant du courant s’annule sur un cycle entier. C’est une des raisons pour lesquelles la puissance est calculée cycle par cycle, d’un passage par zéro au suivant.</p>
+<p>Pour les sondes qui se comportent comme un filtre passe-haut, un filtre optionnel peut encore corriger le courant (réglages <code class="docutils literal notranslate"><span class="pre">lpf_gain</span></code> et <code class="docutils literal notranslate"><span class="pre">alpha</span></code> de <code class="docutils literal notranslate"><span class="pre">calibration.h</span></code> en triphasé ; en monophasé, <code class="docutils literal notranslate"><span class="pre">lpf_gainOldBoard</span></code>/<code class="docutils literal notranslate"><span class="pre">alphaOldBoard</span></code> et <code class="docutils literal notranslate"><span class="pre">lpf_gainNewBoard</span></code>/<code class="docutils literal notranslate"><span class="pre">alphaNewBoard</span></code>, un jeu par type de carte) : voir <a class="reference internal" href="../enregistreur-ct/#enregistreur-ct"><span class="std std-ref">L’enregistreur de sonde de courant</span></a>.</p>
+</section>
+<section id="la-fenetre-dun-cycle-secteur">
+<h3>La fenêtre d’un cycle secteur<a class="headerlink" href="#la-fenetre-dun-cycle-secteur" title="Lien vers cette rubrique"></a></h3>
+<p>Le signe de la tension, une fois la composante continue retirée, donne les passages par zéro. Pour qu’un parasite ne suffise pas à déclarer un passage, le changement de signe doit tenir deux échantillons de suite.</p>
+<p>Le firmware additionne, pour chaque échantillon, le produit tension × courant, et compte les jeux d’échantillons. Au passage par zéro montant suivant, le cycle est complet : la somme divisée par le nombre de jeux donne la <strong>puissance réelle moyenne</strong> du cycle, en unités de l’ADC. Le coefficient d’étalonnage <code class="docutils literal notranslate"><span class="pre">f_powerCal</span></code> (voir <a class="reference internal" href="../../firmware/etalonnage-triphase/#etalonnage-triphase"><span class="std std-ref">Étalonnage — Triphasé</span></a> ou <a class="reference internal" href="../../firmware/etalonnage-monophase/#etalonnage-monophase"><span class="std std-ref">Étalonnage — Monophasé</span></a>) la convertit en watts. Une puissance moyenne sur un cycle de 20 ms, c’est aussi une énergie : celle que le cycle a échangée avec le réseau.</p>
+<p>Pour éviter une division, coûteuse, dans l’interruption à chaque cycle, une table calculée à la compilation donne <code class="docutils literal notranslate"><span class="pre">f_powerCal</span> <span class="pre">/</span> <span class="pre">n</span></code> pour chaque nombre de jeux <code class="docutils literal notranslate"><span class="pre">n</span></code> attendu (32 ± 4 en triphasé, 64 ± 4 en monophasé, à 50 Hz). Un cycle de longueur inattendue, au démarrage ou si une phase manque, est ramené à la plus petite longueur de la table.</p>
+<p>Le signe compte : dans l’interruption, la somme est positive quand le foyer exporte. Les données affichées suivent la convention inverse, un import est positif.</p>
+<p><strong>Triphasé.</strong> Chaque phase a sa propre fenêtre, du passage par zéro montant de <em>sa</em> tension au suivant, sa propre somme et son propre compte. À chaque fin de cycle d’une phase, sa contribution entre dans le réservoir : avec neutre, cela arrive tous les tiers de cycle environ, une phase après l’autre. Il n’y a qu’un réservoir pour les trois phases : le routeur équilibre leur <strong>somme</strong>, comme le compteur.</p>
+</section>
+<section id="le-demarrage">
+<h3>Le démarrage<a class="headerlink" href="#le-demarrage" title="Lien vers cette rubrique"></a></h3>
+<p>Après une mise sous tension, le firmware attend 3 s (le temps d’ouvrir le moniteur série), puis encore 3 s pour que les filtres de composante continue se stabilisent. Pendant ce temps, il mesure mais ne commande aucune charge.</p>
+</section>
+</section>
+<section id="le-reservoir-denergie">
+<h2>Le réservoir d’énergie<a class="headerlink" href="#le-reservoir-denergie" title="Lien vers cette rubrique"></a></h2>
+<section id="ce-quil-represente">
+<h3>Ce qu’il représente<a class="headerlink" href="#ce-quil-represente" title="Lien vers cette rubrique"></a></h3>
+<p>Le réservoir d’énergie (<em>energy bucket</em> dans le code) cumule, cycle après cycle, l’énergie échangée avec le réseau : l’export le remplit, l’import le vide. Son niveau ne dit pas « combien de surplus il y a maintenant », mais « de combien l’export a dépassé l’import ces derniers cycles ». C’est ce cumul qui permet de router une puissance qui n’est pas celle d’une charge entière : la charge est mise en marche quand le réservoir est haut, arrêtée quand il est bas, et la moyenne sur plusieurs cycles colle au surplus.</p>
+<p>Sa contenance est la <strong>zone de travail</strong>, réglée par <code class="docutils literal notranslate"><span class="pre">WORKING_ZONE_IN_JOULES</span></code> dans <code class="docutils literal notranslate"><span class="pre">config_system.h</span></code> :</p>
+<ul class="simple">
+<li><p><strong>triphasé</strong> : 3600 J, soit 1 Wh ;</p></li>
+<li><p><strong>monophasé</strong> : 360 J, soit 0,1 Wh, comme dans les croquis <em>fasterControl</em> de Robin Emley dont il dérive.</p></li>
+</ul>
+<p>Le niveau est borné entre 0 et cette contenance, une fois par cycle : un long export ou un long import ne fait pas déborder le réservoir, et le routeur réagit tout de suite quand la situation s’inverse.</p>
+</section>
+<section id="les-seuils-et-comment-ils-bougent">
+<h3>Les seuils, et comment ils bougent<a class="headerlink" href="#les-seuils-et-comment-ils-bougent" title="Lien vers cette rubrique"></a></h3>
+<p>Une fois par cycle, le niveau est comparé à deux seuils (<code class="docutils literal notranslate"><span class="pre">load_priorities.h</span></code>, identique dans les deux firmwares) :</p>
+<ul class="simple">
+<li><p>au-dessus du <strong>seuil haut</strong>, la première charge à l’arrêt, dans l’ordre des priorités, passe en marche ;</p></li>
+<li><p>au-dessous du <strong>seuil bas</strong>, la dernière charge en marche passe à l’arrêt.</p></li>
+</ul>
+<p>Une seule charge change à chaque cycle. Par défaut, les deux seuils sont au milieu du réservoir. Un mode « anti-flicker », choisi par une constante de <code class="docutils literal notranslate"><span class="pre">processing.cpp</span></code> (<code class="docutils literal notranslate"><span class="pre">outputMode</span></code>) et non par <code class="docutils literal notranslate"><span class="pre">config.h</span></code>, les écarte à 40 % et 60 % de la contenance.</p>
+<p>Après chaque changement, une <strong>période de transition</strong> laisse au changement le temps de se voir dans le réservoir. Pendant les 2 cycles qui suivent, seule la charge qui vient de changer peut changer de nouveau, et le seuil suit le niveau : s’il continue de monter, le seuil haut monte avec lui. Le seuil garde ensuite cette valeur tant que le réservoir reste dans sa moitié haute, et ne revient à sa valeur par défaut que quand le niveau passe dans l’autre moitié (de même, en miroir, pour le seuil bas).</p>
+<p>L’effet est simple. Avec plusieurs charges, la deuxième ne démarre que si le réservoir continue de monter au-delà du niveau atteint après le démarrage de la première, c’est-à-dire si la première ne suffit pas à absorber le surplus.</p>
+<figure class="align-center" id="id3">
+<div class="graphviz"><object data="../../_images/graphviz-9df7de100231446db039963383f1d5b24c039e5f.svg" type="image/svg+xml" class="graphviz">
+<p class="warning">Jauge du réservoir d’énergie avec ses seuils, et suite de cycles où une charge de 3 kW absorbe un surplus de 1 kW</p></object></div>
+<figcaption>
+<p><span class="caption-text">Le niveau du réservoir, ses seuils, et un exemple de commutation (schéma, pas une mesure).</span><a class="headerlink" href="#id3" title="Lien vers cette image"></a></p>
+</figcaption>
+</figure>
+<p>L’exemple de droite suit une seule charge de 3 kW avec un surplus de 1 kW. Chaque cycle ajoute 20 J au réservoir ; un cycle avec la charge en marche en retire 60. Au-dessus du milieu, la charge démarre ; le cycle suivant, le niveau est passé dessous, elle s’arrête ; il faut ensuite deux cycles pour remonter. La charge marche donc un cycle sur trois : 1 kW en moyenne, le surplus. C’est la commande par trains d’ondes (<em>burst fire</em>). Le schéma ignore le petit export voulu et le délai du triac, décrits ci-dessous.</p>
+</section>
+<section id="pourquoi-un-petit-export-voulu">
+<h3>Pourquoi un petit export voulu<a class="headerlink" href="#pourquoi-un-petit-export-voulu" title="Lien vers cette rubrique"></a></h3>
+<p>Le routeur ne vise pas exactement zéro. À chaque cycle, il retire du réservoir l’énergie d’une puissance fixe, <code class="docutils literal notranslate"><span class="pre">REQUIRED_EXPORT_IN_WATTS</span></code> de <code class="docutils literal notranslate"><span class="pre">config_system.h</span></code> (20 W par défaut). Pour le réservoir, tout se passe comme si le foyer exportait 20 W de moins : l’équilibre s’établit donc autour de 20 W d’export. Comme la puissance au point de raccordement oscille d’un cycle à l’autre (la charge est en marche ou à l’arrêt), cette marge fait pencher les écarts du côté de l’export plutôt que de l’import facturé.</p>
+<p>Une valeur négative fait l’inverse : le routeur importe en permanence cette puissance, ce qui peut être utile à une installation en zéro injection pour amorcer la production solaire.</p>
+<p>Un second réglage, <code class="docutils literal notranslate"><span class="pre">DIVERSION_START_THRESHOLD_WATTS</span></code> (0 W par défaut), retarde le début du routage : tant que le routage n’a pas commencé, c’est cette puissance qui est retirée à chaque cycle, à la place de la première. Le routage commence quand le réservoir dépasse le seuil haut par défaut ; il retombe à l’arrêt quand la charge prioritaire est restée à l’arrêt plus d’une seconde. Il sert surtout aux installations avec batteries, qui doivent se charger d’abord.</p>
+</section>
+</section>
+<section id="decider-des-charges">
+<h2>Décider des charges<a class="headerlink" href="#decider-des-charges" title="Lien vers cette rubrique"></a></h2>
+<section id="une-fois-par-cycle-dans-lordre-des-priorites">
+<h3>Une fois par cycle, dans l’ordre des priorités<a class="headerlink" href="#une-fois-par-cycle-dans-lordre-des-priorites" title="Lien vers cette rubrique"></a></h3>
+<p>La décision se prend dans l’interruption, une fois par cycle secteur. Les charges sont rangées par priorité ; la première charge à l’arrêt est la prochaine à démarrer, la dernière en marche la prochaine à s’arrêter. La rotation des priorités, si elle est activée, réordonne cette liste entre deux cycles.</p>
+<p>Ensuite, les états logiques deviennent des états physiques : une charge est en marche si elle est forcée (marche forcée, heures creuses), ou si le routage est autorisé et que sa décision est « en marche ». Les broches des triacs sont écrites dans la foulée (en monophasé, deux appels CT2 plus tard, environ 0,6 ms) ; pour les charges distantes, la trame radio est préparée, et envoyée plus tard par la boucle principale.</p>
+<p><strong>Triphasé.</strong> La décision se prend deux jeux d’échantillons après le passage par zéro montant de V1 confirmé, environ 1,25 ms plus tard, sur le réservoir tel qu’il est à ce moment-là.</p>
+<p><strong>Monophasé.</strong> La décision se prend au milieu du cycle, sur une <strong>prévision</strong> (<code class="docutils literal notranslate"><span class="pre">fast_control.h</span></code>, d’après le <em>fasterControl</em> de Robin Emley). Au passage par zéro descendant, la puissance moyenne de la première demi-période est connue : le firmware en déduit le niveau qu’aura le réservoir à la fin du cycle, comme si la seconde moitié ressemblait à la première. Quelques jeux plus tard (le quatrième de la demi-période négative, environ 1 ms après le passage par zéro confirmé), il décide sur ce niveau prévu.</p>
+</section>
+<section id="le-passage-par-zero-et-le-triac">
+<h3>Le passage par zéro et le triac<a class="headerlink" href="#le-passage-par-zero-et-le-triac" title="Lien vers cette rubrique"></a></h3>
+<p>Le microcontrôleur ne commande pas le triac directement. L’étage de sortie contient un optocoupleur à détection de passage par zéro (MOC3043M), qui n’amorce le triac qu’au prochain passage par zéro de la tension qu’il voit. À l’arrêt, le triac conduit jusqu’à la fin de l’alternance en cours. Une charge démarre et s’arrête donc toujours au passage par zéro, quel que soit le moment où la broche change.</p>
+<p>C’est pourquoi la décision n’est pas prise sur l’échantillon même du passage par zéro, mais quelques échantillons plus tard : la tension est alors assez loin du zéro pour que l’optocoupleur attende sûrement le passage suivant.</p>
+<ul class="simple">
+<li><p><strong>Triphasé</strong> : la broche change environ 1,25 ms après le passage par zéro montant de V1 confirmé. Une charge sur L1 change d’état au passage par zéro descendant qui suit, une demi-période après le passage montant ; une charge sur L2 ou L3, au prochain passage par zéro de sa propre phase.</p></li>
+<li><p><strong>Monophasé</strong> : la broche change au milieu du cycle ; la charge change d’état au passage par zéro montant suivant, c’est-à-dire au début du cycle suivant. C’est une demi-période plus tôt qu’avec une décision prise après ce passage par zéro, et c’est tout l’intérêt de la prévision.</p></li>
+</ul>
+</section>
+<section id="les-relais-plus-lents">
+<h3>Les relais, plus lents<a class="headerlink" href="#les-relais-plus-lents" title="Lien vers cette rubrique"></a></h3>
+<p>Un relais ne supporte pas d’être commuté à chaque cycle. Les relais de routage (<code class="docutils literal notranslate"><span class="pre">RELAY_DIVERSION</span></code>) ont donc leur propre logique, dans la boucle principale (<code class="docutils literal notranslate"><span class="pre">relay_engine.h</span></code>) :</p>
+<ul class="simple">
+<li><p>ils ne regardent pas le réservoir, mais une <strong>moyenne glissante</strong> de la puissance totale (une moyenne exponentielle, mise à jour à chaque période de datalog ; sa durée est <code class="docutils literal notranslate"><span class="pre">RELAY_FILTER_DELAY</span></code>, 2 minutes par défaut), qui lisse le passage des nuages ;</p></li>
+<li><p>chaque relais a un seuil de surplus pour démarrer et un seuil d’import pour s’arrêter, en watts, et des durées minimales de marche et d’arrêt, en minutes ;</p></li>
+<li><p>la décision se prend une fois par seconde ; les relais démarrent dans l’ordre de la liste et s’arrêtent dans l’ordre inverse ; après tout changement, aucun relais ne change pendant 60 secondes.</p></li>
+</ul>
+<p>Un triac peut ainsi régler finement le surplus pendant qu’un relais prend une grosse charge par paliers.</p>
+</section>
+</section>
+<section id="interruption-et-boucle-principale">
+<h2>Interruption et boucle principale<a class="headerlink" href="#interruption-et-boucle-principale" title="Lien vers cette rubrique"></a></h2>
+<p>Le partage est strict : tout ce qui doit suivre le rythme du réseau est dans l’interruption, tout ce qui peut attendre est dans <code class="docutils literal notranslate"><span class="pre">loop()</span></code>. La boucle principale ne fait jamais attendre l’interruption ; l’inverse non plus : la boucle n’écrit sur la liaison série que ce que le tampon accepte, sans attendre.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Où, à quel rythme</p></th>
+<th class="head"><p>Quoi</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Interruption, à chaque conversion (104 µs)</p></td>
+<td><p>Lecture de l’échantillon, retrait de la composante continue, sommes V × I et V², passages par zéro. En monophasé avec afficheur 7 segments, le rafraîchissement de l’afficheur, une fois par jeu.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Interruption, une fois par cycle</p></td>
+<td><p>Contribution du cycle au réservoir, décision, écriture des broches des triacs, préparation des trames des charges distantes.</p></td>
+</tr>
+<tr class="row-even"><td><p>Interruption, toutes les 5 s</p></td>
+<td><p>Copie des sommes de la période de datalog (<code class="docutils literal notranslate"><span class="pre">DATALOG_PERIOD_IN_SECONDS</span></code>, 5 s par défaut, 30 s au plus) pour la boucle principale.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">loop()</span></code>, à chaque passage</p></td>
+<td><p>Écriture progressive de la sortie série, envoi des trames radio des charges distantes.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">loop()</span></code>, au plus une fois par cycle</p></td>
+<td><p>Pendant le tour de lecture de chaque période de datalog, une transaction avec les sondes de température <a class="reference internal" href="../../glossary/#term-DS18B20"><span class="xref std std-term">DS18B20</span></a> (bus <a class="reference internal" href="../../glossary/#term-1-Wire"><span class="xref std std-term">1-Wire</span></a>), juste après le travail de l’interruption pour ce cycle.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">loop()</span></code>, chaque seconde</p></td>
+<td><p>Heures creuses, marches forcées, entrées de routage et d’arrêt du routeur, relais, rotation des priorités, LED de vie.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">loop()</span></code>, toutes les 5 s</p></td>
+<td><p>Puissance et tension de la période en watts et en volts, moyenne des relais, températures, envoi du datalog par radio et sur la liaison série.</p></td>
+</tr>
+</tbody>
+</table>
+<p>Les deux parties communiquent par quelques variables partagées et des drapeaux : un « nouveau cycle » levé par l’interruption à chaque cycle, un « datalog prêt » à la fin de chaque période. Dans l’autre sens, la boucle donne chaque seconde à l’interruption l’autorisation de routage et les charges forcées.</p>
+</section>
+<section id="les-differences-entre-les-routeurs">
+<h2>Les différences entre les routeurs<a class="headerlink" href="#les-differences-entre-les-routeurs" title="Lien vers cette rubrique"></a></h2>
+<p>Les deux firmwares partagent leurs fichiers, leurs réglages et leur logique de décision (<code class="docutils literal notranslate"><span class="pre">load_priorities.h</span></code> et <code class="docutils literal notranslate"><span class="pre">energy_bucket.h</span></code> sont les mêmes). Les différences :</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 28.0%" />
+<col style="width: 36.0%" />
+<col style="width: 36.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"></th>
+<th class="head"><p>Monophasé</p></th>
+<th class="head"><p>Triphasé</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Voies de l’ADC</p></td>
+<td><p>V, CT1, CT2 : un jeu toutes les 312 µs</p></td>
+<td><p>V1, I1, V2, I2, V3, I3 : un jeu toutes les 624 µs</p></td>
+</tr>
+<tr class="row-odd"><td><p>Réservoir d’énergie</p></td>
+<td><p>360 J (0,1 Wh)</p></td>
+<td><p>3600 J (1 Wh), un seul pour les trois phases</p></td>
+</tr>
+<tr class="row-even"><td><p>Puissance par cycle</p></td>
+<td><p>une somme, celle de CT1</p></td>
+<td><p>une somme par phase, chacune sur sa propre fenêtre</p></td>
+</tr>
+<tr class="row-odd"><td><p>Moment de la décision</p></td>
+<td><p>au milieu du cycle, sur le niveau prévu en fin de cycle (<code class="docutils literal notranslate"><span class="pre">fast_control.h</span></code>)</p></td>
+<td><p>environ 1,25 ms après le passage par zéro montant de V1 confirmé, sur le niveau mesuré</p></td>
+</tr>
+<tr class="row-even"><td><p>Travail de l’interruption à chaque cycle</p></td>
+<td><p>réparti sur les appels qui suivent la conversion de CT2, une tâche par appel</p></td>
+<td><p>dans les appels des passages par zéro (contribution de chaque phase, datalog) et dans celui de la décision</p></td>
+</tr>
+<tr class="row-odd"><td><p>Énergie routée mesurée</p></td>
+<td><p>oui, avec CT2 (compteur en Wh, afficheur)</p></td>
+<td><p>non</p></td>
+</tr>
+</tbody>
+</table>
+<p>Le travail réparti du monophasé tient au temps : chaque appel de l’interruption doit écrire le registre ADMUX à temps, même quand il a dû attendre la fin d’un créneau d’un échange avec les sondes de température. Le détail est dans <a class="reference internal" href="../temps-reel/#temps-reel"><span class="std std-ref">Mesurer le temps réel</span></a>.</p>
+</section>
+<section id="en-3-230-v-sans-neutre">
+<h2>En 3 × 230 V sans neutre<a class="headerlink" href="#en-3-230-v-sans-neutre" title="Lien vers cette rubrique"></a></h2>
+<p>Ce réseau utilise le firmware triphasé sans modification (voir <a class="reference internal" href="../../carte-mere/choix-configuration/#choix-configuration"><span class="std std-ref">Choix de la configuration</span></a>). Seul le câblage change (voir <a class="reference internal" href="../../installation-finale-connexions/#raccordement-3x230"><span class="std std-ref">raccordement en 3 × 230 V</span></a>) : l’une des trois phases, A, raccordée sur la borne N du routeur, sert de référence. Le canal V1 mesure alors la tension de la phase B par rapport à A, le canal V2 celle de la phase C par rapport à A ; la borne L3 n’est pas raccordée et il n’y a pas de CT3, si bien que le troisième canal ne mesure presque rien et n’ajoute rien à la somme. Le firmware ne le sait pas : il additionne les puissances de ses phases comme d’habitude, et cette somme de deux puissances est bien la puissance totale échangée avec le réseau (méthode des deux wattmètres, <a class="reference internal" href="../../glossary/#term-Theoreme-de-Blondel"><span class="xref std std-term">théorème de Blondel</span></a>). Prise seule, chacune des deux puissances n’a pas de sens physique ; le réservoir, lui, ne voit que la somme. Les décisions suivent les passages par zéro de V1, comme en triphasé avec neutre.</p>
+</section>
+<section id="pour-aller-plus-loin">
+<h2>Pour aller plus loin<a class="headerlink" href="#pour-aller-plus-loin" title="Lien vers cette rubrique"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="../simulateur/#simulateur-reseau"><span class="std std-ref">Le simulateur de réseau</span></a> : voir ces mécanismes à l’œuvre, sans carte, sur un réseau simulé.</p></li>
+<li><p><a class="reference internal" href="../temps-reel/#temps-reel"><span class="std std-ref">Mesurer le temps réel</span></a> : pourquoi le temps de l’interruption est compté, et comment on le mesure.</p></li>
+<li><p>Le code, sur la branche <code class="docutils literal notranslate"><span class="pre">dev</span></code> : <a class="reference external" href="https://github.com/FredM67/PVRouter-3-phase/blob/dev/Mk2_3phase_RFdatalog_temp/processing.cpp" rel="noreferrer" target="_blank">processing.cpp (triphasé)</a>, <a class="reference external" href="https://github.com/FredM67/PVRouter-1-phase/blob/dev/Mk2_1phase_RFdatalog_temp/processing.cpp" rel="noreferrer" target="_blank">processing.cpp (monophasé)</a>, <a class="reference external" href="https://github.com/FredM67/PVRouter-3-phase/blob/dev/Mk2_3phase_RFdatalog_temp/load_priorities.h" rel="noreferrer" target="_blank">load_priorities.h</a>, <a class="reference external" href="https://github.com/FredM67/PVRouter-3-phase/blob/dev/Mk2_3phase_RFdatalog_temp/energy_bucket.h" rel="noreferrer" target="_blank">energy_bucket.h</a>, <a class="reference external" href="https://github.com/FredM67/PVRouter-3-phase/blob/dev/Mk2_3phase_RFdatalog_temp/adc_chain.h" rel="noreferrer" target="_blank">adc_chain.h (triphasé)</a>, <a class="reference external" href="https://github.com/FredM67/PVRouter-1-phase/blob/dev/Mk2_1phase_RFdatalog_temp/fast_control.h" rel="noreferrer" target="_blank">fast_control.h</a>, <a class="reference external" href="https://github.com/FredM67/PVRouter-3-phase/blob/dev/Mk2_3phase_RFdatalog_temp/relay_engine.h" rel="noreferrer" target="_blank">relay_engine.h</a>.</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Pied de page">
+        <a href="../enregistreur-ct/" class="btn btn-neutral float-left" title="L’enregistreur de sonde de courant" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Précédent</a>
+        <a href="../simulateur/" class="btn btn-neutral float-right" title="Le simulateur de réseau" accesskey="n" rel="next">Suivant <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Droits d'auteur 2026, ENERGIE ROUTER &amp; F. Metrich (aka github:FredM67).
+      <span class="lastupdated">Mis à jour le 29 novembre 2026.
+      </span></p>
+  </div>
+
+  Compilé avec <a href="https://www.sphinx-doc.org/">Sphinx</a> en utilisant un
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">thème</a>
+    fourni par <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+
+<div class="rst-versions" data-current-base="/Mk2PVRouter/branch/dev/" data-toggle="rst-versions" role="note" aria-label="Versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-book"> Documentation</span>
+      v (dev)
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      <dl>
+        <dt>Versions</dt>
+        
+          <dd><a href="/Mk2PVRouter/" data-base="/Mk2PVRouter/">stable</a></dd>
+        
+          <dd><a href="/Mk2PVRouter/branch/dev/" data-base="/Mk2PVRouter/branch/dev/">dev</a></dd>
+        
+          <dd><a href="/Mk2PVRouter/branch/legacy/" data-base="/Mk2PVRouter/branch/legacy/">legacy</a></dd>
+        
+      </dl>
+      <dl>
+        <dt>Téléchargements</dt>
+        
+          <dd><a href="/Mk2PVRouter/branch/dev/_static/Mk2PVRouter.pdf">PDF</a></dd>
+        
+      </dl>
+      <dl>
+        <dt>On Github</dt>
+          <dd><a href="https://github.com/FredM67/Mk2PVRouter/blob/dev/content/experts/routeur-interieur.rst"> View</a></dd>
+          <dd><a href="https://github.com/FredM67/Mk2PVRouter/edit/dev/content/experts/routeur-interieur.rst"> Edit</a></dd>
+      </dl>
+      <dl>
+        <dt>Recherche</dt>
+          <dd>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search/" method="get">
+    <input type="text" name="q" placeholder="Rechercher docs" aria-label="Rechercher docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div></dd>
+      </dl>
+    </div>
+  </div><script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
