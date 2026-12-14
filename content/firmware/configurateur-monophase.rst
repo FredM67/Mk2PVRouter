@@ -6,7 +6,13 @@ Configurateur du firmware — Monophasé
 
 Le **configurateur** écrit pour vous les fichiers de configuration du firmware monophasé ``Mk2_1phase_RFdatalog_temp``, à partir d’une simple description de votre installation.
 
-👉 **Ouvrir le configurateur :** `configurateur monophasé <../../configurateur-monophase/>`_
+.. only:: builder_html
+
+   👉 **Ouvrir le configurateur :** `configurateur monophasé <../configurateur-monophase/index.html>`__
+
+.. only:: not builder_html
+
+   👉 **Ouvrir le configurateur :** `configurateur monophasé <../../configurateur-monophase/>`__
 
 .. note::
    Le configurateur ne concerne que le firmware **monophasé** ``Mk2_1phase_RFdatalog_temp`` (`PVRouter-1-phase <https://github.com/FredM67/PVRouter-1-phase>`_). Pour le routeur triphasé, voir le :ref:`configurateur triphasé <configurateur-triphase>` ; en haut de chaque page, « Routeur : monophasé / triphasé » mène de l’un à l’autre. Il correspond toujours à la version du firmware décrite dans cette documentation.
