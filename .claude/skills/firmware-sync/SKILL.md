@@ -38,14 +38,14 @@ them on `main`, CI on `dev`.
    Note every behaviour change in your own words: the script below only sees names.
 4. **Run the impact script** for each firmware:
    ```bash
-   python .claude/skills/firmware-sync/scripts/firmware_impact.py content 3-phase old new
-   python .claude/skills/firmware-sync/scripts/firmware_impact.py content 1-phase old new
+   python .agents/skills/firmware-sync/scripts/firmware_impact.py content 3-phase old new
+   python .agents/skills/firmware-sync/scripts/firmware_impact.py content 1-phase old new
    ```
    `CHANGED NAME: page:line, ...` = a name whose definition or use changed in the range, cited
    on those lines. `GONE` = cited, and removed by the range: a doc line is now wrong for sure.
 5. **Run the stale check** at the target ref, both firmwares at once:
    ```bash
-   python .claude/skills/firmware-sync/scripts/firmware_impact.py content --stale 1-phase@origin/dev 3-phase@origin/dev
+   python .agents/skills/firmware-sync/scripts/firmware_impact.py content --stale 1-phase@origin/dev 3-phase@origin/dev
    ```
    (`1-phase 3-phase` without `@ref` for `main`). `STALE` = a ``NAME`` or file name in the docs
    that exists in neither firmware. Device names (`COM3`) are false positives.

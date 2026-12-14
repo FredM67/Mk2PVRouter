@@ -1,0 +1,2 @@
+# Shell scripts keep LF line endings: with CRLF (autocrlf on Windows), sh stops on the stray \r.
+*.sh text eol=lf

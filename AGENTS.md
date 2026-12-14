@@ -97,7 +97,7 @@ make html 2>&1 | grep WARNING | wc -l
 The goal is to keep warnings to a minimum (currently ~5 warnings is baseline).
 
 Where `make html` fails for want of WeasyPrint's GTK libraries or drawio (often on Windows),
-`.claude/skills/docs-build-check/scripts/build_check.py --base origin/dev` builds the HTML without
+`.agents/skills/docs-build-check/scripts/build_check.py --base origin/dev` builds the HTML without
 them and prints the warnings the change adds.
 
 ```bash
@@ -485,14 +485,18 @@ Always maintain and enhance safety warnings. The `installation-finale.rst` chapt
 
 ## Procedures for agents
 
-Three procedures live as Claude Code skills, readable by any agent:
+Three procedures live as skills (`SKILL.md`), readable by any agent. Edit them in `.agents/skills/`:
+`.claude/skills/` (Claude Code) and `.github/skills/` (GitHub Copilot) are copies made by
+`sh scripts/sync-agent-skills.sh`, not symlinks, so that a ZIP download or a Windows clone keeps them.
+Run it after editing a skill and commit the copies; the `agent-skills` CI job fails when a copy
+differs from `.agents/skills/`.
 
-- `.claude/skills/hw-claims-check/SKILL.md`: before writing or keeping a hardware or firmware fact
+- `.agents/skills/hw-claims-check/SKILL.md`: before writing or keeping a hardware or firmware fact
   (part, pinout, jumper, voltage, `config.h` name): which source can answer it (KiCad, firmware,
   maintainer), with `refcheck.py` and `kicad_parts.py`.
-- `.claude/skills/firmware-sync/SKILL.md`: when the 1-phase or 3-phase firmware moves (Dependabot
+- `.agents/skills/firmware-sync/SKILL.md`: when the 1-phase or 3-phase firmware moves (Dependabot
   bump, firmware PR on dev, release): which pages it touches, with `firmware_impact.py`.
-- `.claude/skills/docs-build-check/SKILL.md`: when `make html` cannot run locally (Windows, no
+- `.agents/skills/docs-build-check/SKILL.md`: when `make html` cannot run locally (Windows, no
   WeasyPrint GTK libraries, no drawio): build the HTML anyway and list the warnings a change adds
   compared with `dev` or `main`, with `build_check.py`.
 
