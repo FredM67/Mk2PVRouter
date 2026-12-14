@@ -456,7 +456,7 @@ Vérifications Charge
 Triac Surchauffe
 ----------------
 
-**Symptôme :** Dissipateur très chaud (>60 °C au toucher)
+**Symptôme :** La température du dissipateur extérieur dépasse 60 °C, mesurée sans contact au thermomètre infrarouge, boîtier fermé.
 
 .. warning::
  Surchauffe = risque de destruction du triac et incendie !

@@ -68,20 +68,18 @@ Pendant les **premières 24 heures** :
 
 - ⚠️ **Rester à proximité les 2 premières heures** de fonctionnement
 
-- ⚠️ **Vérifier régulièrement** (toutes les 30 minutes au début) :
+- ⚠️ **Surveiller le routeur de l’extérieur, boîtier fermé** (toutes les 30 minutes au début) :
 
-  - Pas d’échauffement anormal des connexions et du dissipateur du :term:`triac <Triac>` (toucher avec dos de la main — le dissipateur peut être tiède, mais pas brûlant)
+  - Pour contrôler la température du dissipateur extérieur, utiliser un thermomètre infrarouge, sans toucher le dissipateur.
   - Pas d’odeur de brûlé
   - Pas de fumée
   - Fonctionnement correct du routeur
 
 - ⚠️ **Si le moindre problème est détecté** :
 
-  #. Couper IMMÉDIATEMENT le disjoncteur du Mk2PVRouter
-  #. Couper le disjoncteur général si fumée ou odeur forte
+  #. Si l’accès au tableau est sûr, couper immédiatement le disjoncteur du routeur et ceux des charges pilotées. En cas de fumée ou d’odeur forte, couper le disjoncteur général si cela peut se faire sans danger.
   #. Laisser refroidir 30 minutes
-  #. Inspecter visuellement toutes les connexions
-  #. Faire vérifier par un électricien avant de remettre sous tension
+  #. Faire inspecter les connexions par un électricien avant la remise en service. Il consigne toutes les alimentations du boîtier et vérifie l’absence de tension avec un vérificateur d’absence de tension (VAT) bipolaire avant d’intervenir.
 
 Tests de Fonctionnement
 ------------------------
@@ -310,17 +308,13 @@ En cas de problème grave :
 .. important::
    📞 **Numéros d’urgence en France**
 
-   - **15** : SAMU (urgence médicale - électrocution)
+   - **15** : SAMU (urgence médicale, notamment après une électrisation)
    - **18** : Pompiers (incendie électrique)
    - **112** : Numéro d’urgence européen (fonctionne partout)
 
-   **En cas d’électrocution :**
+   **En cas d’électrisation :**
 
-   #. **NE PAS toucher la victime** si encore sous tension
-   #. **Couper le disjoncteur général IMMÉDIATEMENT**
-   #. **Appeler le 15** (SAMU)
-   #. Pratiquer massage cardiaque si formation aux premiers secours, et utiliser un défibrillateur (DAE) s’il y en a un à proximité
-   #. Ne pas déplacer la victime sauf danger immédiat
+   .. include:: common/secours-electrisation.inc.rst
 
 Ressources Complémentaires
 ---------------------------
