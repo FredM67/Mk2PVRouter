@@ -85,9 +85,9 @@ Pas à pas
 
 #. Ouvrez le :ref:`configurateur <configurateur-monophase>`, choisissez votre **carte-mère**, puis cochez **« Mode étalonnage »**. La page ne montre plus que ce qui sert à l’étalonnage (vos autres réglages sont conservés).
 #. Chargez votre ``calibration.h`` avec **« Charger mon calibration.h »**, ou saisissez les valeurs avec lesquelles tourne le routeur. Le fichier doit venir de la même version du firmware : s’il manque des valeurs (``f_powerCalOldBoard``, ``f_powerCalDivertedOldBoard``, ``f_voltageCalOldBoard``, ``f_ctRating``, ``f_ctRatingDiverted``, ``f_powerCalPerAmp``, ``f_voltageCalNewBoard``), il est refusé.
-#. **Carte universelle seulement** : vérifiez le **calibre de CT1** (``f_ctRating``), en ampères : 50 pour une sonde 50 A / 333 mV. Avec une sonde à sortie courant et une résistance de charge R, comme la YHDC SCT-013-000 (2000:1), le calibre vaut 666 / R, soit 30,3 avec 22 Ω. Le calibre de CT2 (``f_ctRatingDiverted``) vient avec la puissance routée, plus bas.
+#. **Carte universelle seulement** : vérifiez le **calibre de CT1** (``f_ctRating``), en ampères : 50 pour une sonde 50 A / 333 mV. Pour une sonde à sortie courant, utilisez le :ref:`calibre équivalent à 333 mV <calibre-ct-sortie-courant>`. Le calibre de CT2 (``f_ctRatingDiverted``) vient avec la puissance routée, plus bas.
 #. Dans le dossier du firmware, remplacez ``config.h`` par celui que génère le configurateur : il met le routeur en mode étalonnage, avec la sortie série lisible. Un calibre se change dans ``calibration.h`` : si vous avez changé celui de CT1, remplacez aussi ``calibration.h`` par le fichier du configurateur (après avoir chargé le vôtre), ou copiez la ligne ``f_ctRating`` qu’il donne dans le vôtre. Téléversez ensuite le firmware (le dossier du sketch) sur le routeur, avant les relevés.
-#. Mettez la forte charge résistive en marche, sans passer par le routeur (une bouilloire ou un radiateur sur une prise, sans production solaire), et ouvrez le moniteur série à 9600 bauds. Toutes les 5 secondes (valeur par défaut de ``DATALOG_PERIOD_IN_SECONDS``, dans ``config_system.h``, 40 s au plus), le routeur y affiche :
+#. Mettez la forte charge résistive en marche, sans passer par le routeur (une bouilloire ou un radiateur sur une prise, sans production solaire), et ouvrez le moniteur série à 9600 bauds. Toutes les 5 secondes (valeur par défaut de ``DATALOG_PERIOD_IN_SECONDS``, dans ``config_system.h``, 30 s au plus), le routeur y affiche :
 
    * ``P`` : la puissance au point de raccordement, en W, positive en import (le premier nombre après ``P:``) ;
    * ``V`` : la tension, en V (le nombre après ``V:``) ;
@@ -110,10 +110,10 @@ Vérifier
 
 Après avoir téléversé les nouvelles valeurs, refaites un relevé et comparez le routeur et la référence : ils doivent concorder à quelques pour cent près (moins de 2 % est un bon résultat), pour ``P`` comme, avec CT2, pour ``diverted``.
 
-Un signe contraire signale un défaut de montage :
+Si le relevé ne correspond pas à la charge de référence, vérifiez la pince concernée :
 
 * ``P`` **négative alors que vous importez** (une charge fonctionne) : CT1 est monté à l’envers. Retournez-le ;
-* **Puissance routée négative** (``diverted``) alors que la charge de CT2 fonctionne : CT2 est monté à l’envers. Retournez-le.
+* **Puissance routée nulle** (``diverted``) alors que le wattmètre confirme que la charge consomme : le firmware compte pour zéro l’énergie de CT2 lorsque son signe est inversé ou que la mesure est sous le seuil anti-fluage. Vérifiez hors tension qu’un seul conducteur de la charge traverse CT2 et que la flèche pointe vers la charge. Refaites le relevé avant de calculer une correction.
 
 .. admonition:: ✅ Point de Contrôle Final — Étalonnage Monophasé Complet
 

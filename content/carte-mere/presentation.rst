@@ -410,6 +410,15 @@ La carte universelle est conçue pour fonctionner avec deux types de capteurs de
 
 .. include:: ../common/burden-calc.inc.rst
 
+.. _calibre-ct-sortie-courant:
+
+Calibre à saisir pour un CT à sortie courant
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Sur la carte universelle, le firmware attend le **courant primaire qui produit 333 mV efficaces**. Une fois la résistance de charge choisie, calculez ce calibre en ampères avec **0,333 × N / R**, où **R** est la résistance installée en ohms et **N** le rapport du courant primaire au courant secondaire (tous deux exprimés dans la même unité).
+
+Par exemple, le YHDC SCT-013-000 donne 50 mA pour 100 A, donc N = 100 / 0,050 = 2000. Pour ce modèle, le calcul devient **666 / R**. Avec 22 Ω, saisissez **30,3 A** dans le firmware. Pour une autre sonde, reprenez le rapport indiqué sur sa fiche technique.
+
 Alimentation
 ------------
 

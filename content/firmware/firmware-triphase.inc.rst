@@ -159,10 +159,10 @@ Ce fichier contient les paramètres d’étalonnage, avec un jeu de valeurs par 
    inline constexpr float f_voltageCalOldBoard[NO_OF_PHASES]{ 0.8151F, 0.8184F, 0.8195F };
    // Carte universelle
    inline constexpr float f_ctRating[NO_OF_PHASES]{ 50.0F, 50.0F, 50.0F };
-   inline constexpr float f_powerCalPerAmp[NO_OF_PHASES]{ 0.00286405F, 0.00286405F, 0.00286405F };
+   inline constexpr float f_powerCalPerAmp[NO_OF_PHASES]{ 0.0029588F, 0.0029588F, 0.0029588F };
    inline constexpr float f_voltageCalNewBoard[NO_OF_PHASES]{ 0.888065256F, 0.888065256F, 0.888065256F };
 
-**Carte universelle** : `f_ctRating` est le calibre (courant nominal) de la sonde de chaque phase, en ampères. Si vos sondes ne sont pas des 50 A / 333 mV, indiquez dès maintenant leur calibre : avec une sonde à sortie courant et une résistance de charge R (par exemple YHDC SCT-013-000), le calibre vaut 666 / R, soit 30,3 avec 22 Ω. Avec les valeurs par défaut, le routeur est en général précis à quelques pour cent sans étalonnage.
+**Carte universelle** : renseignez `f_ctRating` pour chaque sonde installée. Pour une sonde à sortie 333 mV, saisissez le courant nominal en ampères. Pour une sonde à sortie courant, :ref:`calculez le calibre équivalent avec son rapport de transformation et la résistance installée <calibre-ct-sortie-courant>`. Avec les valeurs par défaut, le routeur est en général précis à quelques pour cent sans étalonnage.
 
 **Ancienne carte** : si votre routeur était déjà étalonné avec une version précédente du firmware, recopiez vos anciennes valeurs de `f_powerCal` et `f_voltageCal` dans `f_powerCalOldBoard` et `f_voltageCalOldBoard`.
 
