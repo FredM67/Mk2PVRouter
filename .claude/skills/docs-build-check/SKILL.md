@@ -26,7 +26,7 @@ once for the base branch in a temporary git worktree, and prints only the differ
 2. From the repo root, with the base branch of your PR (`dev` by default, `main` for a fix to main):
    ```bash
    git fetch origin
-   "$TEMP/docs-venv/Scripts/python" .claude/skills/docs-build-check/scripts/build_check.py --base origin/dev
+   "$TEMP/docs-venv/Scripts/python" .agents/skills/docs-build-check/scripts/build_check.py --base origin/dev
    ```
    `NEW` = a warning your change adds: fix it. `FIXED` = one it removes. Exit 0: nothing new.
    About 20 s for both builds.
