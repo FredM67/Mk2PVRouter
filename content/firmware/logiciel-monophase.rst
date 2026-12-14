@@ -27,7 +27,7 @@ Site du firmware (en anglais) : `fredm67.github.io/PVRouter-1-phase <https://fr
 
 .. include:: ../common/ancien-firmware-monophase.inc.rst
 
-**Étapes communes à toutes les versions** : :ref:`installation-logiciel`
+**Étapes communes à toutes les versions** : :ref:`installation-logiciel`
 
 .. include:: firmware-monophase.inc.rst
 

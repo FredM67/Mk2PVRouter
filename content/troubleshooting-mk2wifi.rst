@@ -51,7 +51,7 @@ Programmation USB-C impossible
       - Le module **doit** être déconnecté de la carte principale pendant la programmation USB-C
       - Les deux alimentations +5 V (USB et carte principale) ne sont pas isolées
 
-   #. ☐ **Mode téléchargement activé ?**
+   #. ☐ **Mode téléchargement activé ?**
 
       - Si le module n’est pas détecté ou si le téléversement échoue, maintenir le bouton **Boot** (SW1) enfoncé pendant la mise sous tension (branchement du câble USB-C)
       - Relâcher le bouton après la connexion
@@ -85,9 +85,9 @@ Pas de communication avec la carte principale
 
    #. ☐ **Routeur en sortie série IoT ?**
 
-      - Dans le ``config.h`` du routeur : ``SERIAL_OUTPUT_TYPE = SerialOutputType::IoT`` (9600 bauds, 7E1), le seul mode que le module comprend. À remettre si vous êtes passé en mode lisible pour les premiers tests
+      - Dans le ``config.h`` du routeur : ``SERIAL_OUTPUT_TYPE = SerialOutputType::IoT`` (9600 bauds, 7E1), le seul mode que le module comprend. À remettre si vous êtes passé en mode lisible pour les premiers tests
       - Dans le YAML ESPHome, le bloc ``uart`` doit correspondre : ``tx_pin: GPIO16``, ``rx_pin: GPIO17``, ``baud_rate: 9600``, ``parity: EVEN``, ``data_bits: 7``, ``stop_bits: 1``. Le configurateur ne l’écrit que si la sortie du routeur est IoT : régénérez le YAML après tout changement du ``config.h``
-      - Au démarrage, le routeur affiche sa configuration à 9600 bauds 8N1 ; les trames qui suivent sont en 7E1. Un moniteur série réglé en 8N1 affiche donc des caractères incohérents après le démarrage
+      - Au démarrage, le routeur affiche sa configuration à 9600 bauds 8N1 ; les trames qui suivent sont en 7E1. Un moniteur série réglé en 8N1 affiche donc des caractères incohérents après le démarrage
 
    #. ☐ **Barrettes bien soudées ?**
 

@@ -4,7 +4,7 @@
 Perçages
 ========
 
-⏱️ **Temps estimé** : 1,5–2 heures (débutant), 45 min–1 heure (expérimenté)
+⏱️ **Temps estimé** : 1,5–2 heures (débutant), 45 min–1 heure (expérimenté)
 
 🔧 **Niveau de difficulté** : Intermédiaire
 

@@ -68,20 +68,20 @@ La référence de l’ADC
 
 L’ADC compare chaque tension à une référence. Elle dépend de la carte, choisie par le réglage ``PCB_VERSION`` de ``config.h`` :
 
-- **anciennes cartes** : la tension d’alimentation du microcontrôleur (AVcc), 5 V ou 3,3 V selon la carte ;
-- **carte universelle** (rév. 6.0 et suivantes) : la référence interne de 1,1 V de l’ATmega328P, présente sur la broche AREF, où la carte la tamponne.
+- **anciennes cartes** : la tension d’alimentation du microcontrôleur (AVcc), 5 V ou 3,3 V selon la carte ;
+- **carte universelle** (rév. 6.0 et suivantes) : la référence interne de 1,1 V de l’ATmega328P, présente sur la broche AREF, où la carte la tamponne.
 
 En monophasé, les deux anciennes cartes (afficheur 7 segments ou OLED) n’ont pas non plus les mêmes entrées : la carte à afficheur 7 segments mesure la tension sur A3, CT1 sur A5 et CT2 sur A4 ; la carte OLED et la carte universelle, la tension sur A0, CT1 sur A1 et CT2 sur A3.
 
 Une conversion toutes les 104 µs
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-L’ADC tourne en **mode libre** (*free-running*) : chaque conversion lance la suivante, sans attendre le programme. Une conversion dure 13 cycles d’horloge de l’ADC, cadencée à 16 MHz / 128 = 125 kHz : 104 µs, soit 1664 cycles du processeur. À la fin de chaque conversion, l’interruption de l’ADC lit le résultat et le traite. Elle se déclenche donc environ 9600 fois par seconde.
+L’ADC tourne en **mode libre** (*free-running*) : chaque conversion lance la suivante, sans attendre le programme. Une conversion dure 13 cycles d’horloge de l’ADC, cadencée à 16 MHz / 128 = 125 kHz : 104 µs, soit 1664 cycles du processeur. À la fin de chaque conversion, l’interruption de l’ADC lit le résultat et le traite. Elle se déclenche donc environ 9600 fois par seconde.
 
 Les canaux sont convertis l’un après l’autre, toujours dans le même ordre. Un tour complet donne un **jeu d’échantillons** :
 
-- **triphasé** : V1, I1, V2, I2, V3, I3, soit six conversions, un jeu toutes les 624 µs, environ 32 jeux par cycle secteur à 50 Hz ;
-- **monophasé** : V, CT1, CT2, soit trois conversions, un jeu toutes les 312 µs, environ 64 jeux par cycle à 50 Hz. CT2 est converti même sans capteur CT2 (l’échantillon est alors ignoré), pour que le rythme ne dépende pas des réglages.
+- **triphasé** : V1, I1, V2, I2, V3, I3, soit six conversions, un jeu toutes les 624 µs, environ 32 jeux par cycle secteur à 50 Hz ;
+- **monophasé** : V, CT1, CT2, soit trois conversions, un jeu toutes les 312 µs, environ 64 jeux par cycle à 50 Hz. CT2 est converti même sans capteur CT2 (l’échantillon est alors ignoré), pour que le rythme ne dépende pas des réglages.
 
 .. graphviz::
    :caption: Ordre des conversions de l’ADC au début d’un cycle secteur triphasé, et la même durée en monophasé (schéma).
@@ -133,9 +133,9 @@ Les canaux sont convertis l’un après l’autre, toujours dans le même ordre.
        </TABLE>>];
    }
 
-En triphasé, la décision tombe deux jeux après le passage par zéro de V1 confirmé, soit environ 1,25 ms plus tard (voir plus bas). En monophasé, elle se prend au milieu du cycle, après le passage par zéro descendant ; le chronogramme ne la montre pas.
+En triphasé, la décision tombe deux jeux après le passage par zéro de V1 confirmé, soit environ 1,25 ms plus tard (voir plus bas). En monophasé, elle se prend au milieu du cycle, après le passage par zéro descendant ; le chronogramme ne la montre pas.
 
-Le courant d’une phase est mesuré 104 µs après sa tension (208 µs pour CT2 en monophasé). À 50 Hz, ce décalage vaut environ 2° : négligeable pour la puissance d’une charge résistive.
+Le courant d’une phase est mesuré 104 µs après sa tension (208 µs pour CT2 en monophasé). À 50 Hz, ce décalage vaut environ 2° : négligeable pour la puissance d’une charge résistive.
 
 L’ADC ne peut pas recevoir le choix du canal suivant au dernier moment. Quand l’interruption s’exécute, la conversion suivante a déjà démarré : l’interruption prépare donc le canal d’après (registre :term:`ADMUX <ADMUX>`). Les conséquences de ce fonctionnement sur le temps disponible font l’objet de :ref:`temps-reel`.
 
@@ -156,9 +156,9 @@ La fenêtre d’un cycle secteur
 
 Le signe de la tension, une fois la composante continue retirée, donne les passages par zéro. Pour qu’un parasite ne suffise pas à déclarer un passage, le changement de signe doit tenir deux échantillons de suite.
 
-Le firmware additionne, pour chaque échantillon, le produit tension × courant, et compte les jeux d’échantillons. Au passage par zéro montant suivant, le cycle est complet : la somme divisée par le nombre de jeux donne la **puissance réelle moyenne** du cycle, en unités de l’ADC. Le coefficient d’étalonnage ``f_powerCal`` (voir :ref:`etalonnage-triphase` ou :ref:`etalonnage-monophase`) la convertit en watts. Une puissance moyenne sur un cycle de 20 ms, c’est aussi une énergie : celle que le cycle a échangée avec le réseau.
+Le firmware additionne, pour chaque échantillon, le produit tension × courant, et compte les jeux d’échantillons. Au passage par zéro montant suivant, le cycle est complet : la somme divisée par le nombre de jeux donne la **puissance réelle moyenne** du cycle, en unités de l’ADC. Le coefficient d’étalonnage ``f_powerCal`` (voir :ref:`etalonnage-triphase` ou :ref:`etalonnage-monophase`) la convertit en watts. Une puissance moyenne sur un cycle de 20 ms, c’est aussi une énergie : celle que le cycle a échangée avec le réseau.
 
-Pour éviter une division, coûteuse, dans l’interruption à chaque cycle, une table calculée à la compilation donne ``f_powerCal / n`` pour chaque nombre de jeux ``n`` attendu (32 ± 4 en triphasé, 64 ± 4 en monophasé, à 50 Hz). Un cycle de longueur inattendue, au démarrage ou si une phase manque, est ramené à la plus petite longueur de la table.
+Pour éviter une division, coûteuse, dans l’interruption à chaque cycle, une table calculée à la compilation donne ``f_powerCal / n`` pour chaque nombre de jeux ``n`` attendu (32 ± 4 en triphasé, 64 ± 4 en monophasé, à 50 Hz). Un cycle de longueur inattendue, au démarrage ou si une phase manque, est ramené à la plus petite longueur de la table.
 
 Le signe compte : dans l’interruption, la somme est positive quand le foyer exporte. Les données affichées suivent la convention inverse, un import est positif.
 
@@ -167,7 +167,7 @@ Le signe compte : dans l’interruption, la somme est positive quand le foyer e
 Le démarrage
 ~~~~~~~~~~~~
 
-Après une mise sous tension, le firmware attend 3 s (le temps d’ouvrir le moniteur série), puis encore 3 s pour que les filtres de composante continue se stabilisent. Pendant ce temps, il mesure mais ne commande aucune charge.
+Après une mise sous tension, le firmware attend 3 s (le temps d’ouvrir le moniteur série), puis encore 3 s pour que les filtres de composante continue se stabilisent. Pendant ce temps, il mesure mais ne commande aucune charge.
 
 Le réservoir d’énergie
 ----------------------
@@ -179,8 +179,8 @@ Le réservoir d’énergie (*energy bucket* dans le code) cumule, cycle après c
 
 Sa contenance est la **zone de travail**, réglée par ``WORKING_ZONE_IN_JOULES`` dans ``config_system.h`` :
 
-- **triphasé** : 3600 J, soit 1 Wh ;
-- **monophasé** : 360 J, soit 0,1 Wh, comme dans les croquis *fasterControl* de Robin Emley dont il dérive.
+- **triphasé** : 3600 J, soit 1 Wh ;
+- **monophasé** : 360 J, soit 0,1 Wh, comme dans les croquis *fasterControl* de Robin Emley dont il dérive.
 
 Le niveau est borné entre 0 et cette contenance, une fois par cycle : un long export ou un long import ne fait pas déborder le réservoir, et le routeur réagit tout de suite quand la situation s’inverse.
 
@@ -231,16 +231,16 @@ L’effet est simple. Avec plusieurs charges, la deuxième ne démarre que si le
        jauge -> exemple [style=invis];
    }
 
-L’exemple de droite suit une seule charge de 3 kW avec un surplus de 1 kW. Chaque cycle ajoute 20 J au réservoir ; un cycle avec la charge en marche en retire 60. Au-dessus du milieu, la charge démarre ; le cycle suivant, le niveau est passé dessous, elle s’arrête ; il faut ensuite deux cycles pour remonter. La charge marche donc un cycle sur trois : 1 kW en moyenne, le surplus. C’est la commande par trains d’ondes (*burst fire*). Le schéma ignore le petit export voulu et le délai du triac, décrits ci-dessous.
+L’exemple de droite suit une seule charge de 3 kW avec un surplus de 1 kW. Chaque cycle ajoute 20 J au réservoir ; un cycle avec la charge en marche en retire 60. Au-dessus du milieu, la charge démarre ; le cycle suivant, le niveau est passé dessous, elle s’arrête ; il faut ensuite deux cycles pour remonter. La charge marche donc un cycle sur trois : 1 kW en moyenne, le surplus. C’est la commande par trains d’ondes (*burst fire*). Le schéma ignore le petit export voulu et le délai du triac, décrits ci-dessous.
 
 Pourquoi un petit export voulu
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Le routeur ne vise pas exactement zéro. À chaque cycle, il retire du réservoir l’énergie d’une puissance fixe, ``REQUIRED_EXPORT_IN_WATTS`` de ``config_system.h`` (20 W par défaut). Pour le réservoir, tout se passe comme si le foyer exportait 20 W de moins : l’équilibre s’établit donc autour de 20 W d’export. Comme la puissance au point de raccordement oscille d’un cycle à l’autre (la charge est en marche ou à l’arrêt), cette marge fait pencher les écarts du côté de l’export plutôt que de l’import facturé.
+Le routeur ne vise pas exactement zéro. À chaque cycle, il retire du réservoir l’énergie d’une puissance fixe, ``REQUIRED_EXPORT_IN_WATTS`` de ``config_system.h`` (20 W par défaut). Pour le réservoir, tout se passe comme si le foyer exportait 20 W de moins : l’équilibre s’établit donc autour de 20 W d’export. Comme la puissance au point de raccordement oscille d’un cycle à l’autre (la charge est en marche ou à l’arrêt), cette marge fait pencher les écarts du côté de l’export plutôt que de l’import facturé.
 
 Une valeur négative fait l’inverse : le routeur importe en permanence cette puissance, ce qui peut être utile à une installation en zéro injection pour amorcer la production solaire.
 
-Un second réglage, ``DIVERSION_START_THRESHOLD_WATTS`` (0 W par défaut), retarde le début du routage : tant que le routage n’a pas commencé, c’est cette puissance qui est retirée à chaque cycle, à la place de la première. Le routage commence quand le réservoir dépasse le seuil haut par défaut ; il retombe à l’arrêt quand la charge prioritaire est restée à l’arrêt plus d’une seconde. Il sert surtout aux installations avec batteries, qui doivent se charger d’abord.
+Un second réglage, ``DIVERSION_START_THRESHOLD_WATTS`` (0 W par défaut), retarde le début du routage : tant que le routage n’a pas commencé, c’est cette puissance qui est retirée à chaque cycle, à la place de la première. Le routage commence quand le réservoir dépasse le seuil haut par défaut ; il retombe à l’arrêt quand la charge prioritaire est restée à l’arrêt plus d’une seconde. Il sert surtout aux installations avec batteries, qui doivent se charger d’abord.
 
 Décider des charges
 -------------------
@@ -250,11 +250,11 @@ Une fois par cycle, dans l’ordre des priorités
 
 La décision se prend dans l’interruption, une fois par cycle secteur. Les charges sont rangées par priorité ; la première charge à l’arrêt est la prochaine à démarrer, la dernière en marche la prochaine à s’arrêter. La rotation des priorités, si elle est activée, réordonne cette liste entre deux cycles.
 
-Ensuite, les états logiques deviennent des états physiques : une charge est en marche si elle est forcée (marche forcée, heures creuses), ou si le routage est autorisé et que sa décision est « en marche ». Les broches des triacs sont écrites dans la foulée (en monophasé, deux appels CT2 plus tard, environ 0,6 ms) ; pour les charges distantes, la trame radio est préparée, et envoyée plus tard par la boucle principale.
+Ensuite, les états logiques deviennent des états physiques : une charge est en marche si elle est forcée (marche forcée, heures creuses), ou si le routage est autorisé et que sa décision est « en marche ». Les broches des triacs sont écrites dans la foulée (en monophasé, deux appels CT2 plus tard, environ 0,6 ms) ; pour les charges distantes, la trame radio est préparée, et envoyée plus tard par la boucle principale.
 
-**Triphasé.** La décision se prend deux jeux d’échantillons après le passage par zéro montant de V1 confirmé, environ 1,25 ms plus tard, sur le réservoir tel qu’il est à ce moment-là.
+**Triphasé.** La décision se prend deux jeux d’échantillons après le passage par zéro montant de V1 confirmé, environ 1,25 ms plus tard, sur le réservoir tel qu’il est à ce moment-là.
 
-**Monophasé.** La décision se prend au milieu du cycle, sur une **prévision** (``fast_control.h``, d’après le *fasterControl* de Robin Emley). Au passage par zéro descendant, la puissance moyenne de la première demi-période est connue : le firmware en déduit le niveau qu’aura le réservoir à la fin du cycle, comme si la seconde moitié ressemblait à la première. Quelques jeux plus tard (le quatrième de la demi-période négative, environ 1 ms après le passage par zéro confirmé), il décide sur ce niveau prévu.
+**Monophasé.** La décision se prend au milieu du cycle, sur une **prévision** (``fast_control.h``, d’après le *fasterControl* de Robin Emley). Au passage par zéro descendant, la puissance moyenne de la première demi-période est connue : le firmware en déduit le niveau qu’aura le réservoir à la fin du cycle, comme si la seconde moitié ressemblait à la première. Quelques jeux plus tard (le quatrième de la demi-période négative, environ 1 ms après le passage par zéro confirmé), il décide sur ce niveau prévu.
 
 Le passage par zéro et le triac
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -263,7 +263,7 @@ Le microcontrôleur ne commande pas le triac directement. L’étage de sortie c
 
 C’est pourquoi la décision n’est pas prise sur l’échantillon même du passage par zéro, mais quelques échantillons plus tard : la tension est alors assez loin du zéro pour que l’optocoupleur attende sûrement le passage suivant.
 
-- **Triphasé** : la broche change environ 1,25 ms après le passage par zéro montant de V1 confirmé. Une charge sur L1 change d’état au passage par zéro descendant qui suit, une demi-période après le passage montant ; une charge sur L2 ou L3, au prochain passage par zéro de sa propre phase.
+- **Triphasé** : la broche change environ 1,25 ms après le passage par zéro montant de V1 confirmé. Une charge sur L1 change d’état au passage par zéro descendant qui suit, une demi-période après le passage montant ; une charge sur L2 ou L3, au prochain passage par zéro de sa propre phase.
 - **Monophasé** : la broche change au milieu du cycle ; la charge change d’état au passage par zéro montant suivant, c’est-à-dire au début du cycle suivant. C’est une demi-période plus tôt qu’avec une décision prise après ce passage par zéro, et c’est tout l’intérêt de la prévision.
 
 Les relais, plus lents

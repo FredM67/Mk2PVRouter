@@ -24,7 +24,7 @@
 .. important::
    L’étalonnage est **obligatoire** en triphasé. Le routeur calcule la somme algébrique des puissances instantanées des trois phases : une seule phase mal mesurée fausse la somme, donc le routage de l’énergie excédentaire.
 
-   Les composants électroniques ne sont jamais parfaits : chacun a une tolérance, classiquement de 5 ou 10 %. Étalonner chaque ligne de mesure rend la somme finale la plus juste possible.
+   Les composants électroniques ne sont jamais parfaits : chacun a une tolérance, classiquement de 5 ou 10 %. Étalonner chaque ligne de mesure rend la somme finale la plus juste possible.
 
 .. contents:: Sommaire
     :local:
@@ -108,7 +108,7 @@ Une ligne de mesure comprend TOUS les composants, de la pince jusqu’au convert
 Vérifier
 --------
 
-Après avoir téléversé les nouvelles valeurs, remettez la charge sur chaque phase tour à tour et comparez le routeur et la référence : ils doivent concorder à quelques pour cent près sur chaque phase (moins de 2 % est un bon résultat). Avec des charges sur plusieurs phases en même temps, la somme ``P`` du routeur doit correspondre à la puissance totale du compteur ou du Linky.
+Après avoir téléversé les nouvelles valeurs, remettez la charge sur chaque phase tour à tour et comparez le routeur et la référence : ils doivent concorder à quelques pour cent près sur chaque phase (moins de 2 % est un bon résultat). Avec des charges sur plusieurs phases en même temps, la somme ``P`` du routeur doit correspondre à la puissance totale du compteur ou du Linky.
 
 Un signe contraire signale un défaut de montage :
 

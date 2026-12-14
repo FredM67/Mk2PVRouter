@@ -43,7 +43,7 @@ Le contenu de la configuration dépend de `config.h` et de `calibration.h`. Dans
 Si Aucun Message n’Apparaît
 """""""""""""""""""""""""""
 
-#. Vérifier que le bon baud rate est sélectionné (9600 bauds)
+#. Vérifier que le bon baud rate est sélectionné (9600 bauds)
 #. Vérifier le câblage FTDI (TX ↔ RX)
 #. Vérifier que le routeur est alimenté
 #. Vérifier l’oscillateur 16 MHz et les condensateurs C7/C8

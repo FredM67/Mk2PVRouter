@@ -96,6 +96,19 @@ make html 2>&1 | grep WARNING | wc -l
 
 The goal is to keep warnings to a minimum (currently ~5 warnings is baseline).
 
+Where `make html` fails for want of WeasyPrint's GTK libraries or drawio (often on Windows),
+`.claude/skills/docs-build-check/scripts/build_check.py --base origin/dev` builds the HTML without
+them and prints the warnings the change adds.
+
+```bash
+# French typography (see French Language Conventions); --fix corrects the
+# apostrophes and no-break spaces in place, quotes and decimals are only reported
+python scripts/check_typography.py [--fix] [FILES]
+```
+
+`pytest tests` runs it on all of `content/`, and CI runs `pytest`: a page with a plain space before
+`:` fails the build.
+
 ## High-Level Architecture
 
 ### Content Organization
@@ -256,7 +269,8 @@ The documentation is written in **French** with proper French typography:
 
 5. **Inclusive writing** (when appropriate): `Pont·s redresseur·s`
 
-To insert non-breaking space in vim: `Ctrl+V u00a0` or `Ctrl+V xa0`
+To insert non-breaking space in vim: `Ctrl+V u00a0` or `Ctrl+V xa0`. Or write plain spaces and
+run `python scripts/check_typography.py --fix`.
 
 ### Sphinx Configuration
 
@@ -468,6 +482,19 @@ This project involves:
 - **Legal requirements** (French NF C 15-100 standard, Consuel certification, insurance implications)
 
 Always maintain and enhance safety warnings. The `installation-finale.rst` chapter is particularly critical as it covers mains electrical connection.
+
+## Procedures for agents
+
+Three procedures live as Claude Code skills, readable by any agent:
+
+- `.claude/skills/hw-claims-check/SKILL.md`: before writing or keeping a hardware or firmware fact
+  (part, pinout, jumper, voltage, `config.h` name): which source can answer it (KiCad, firmware,
+  maintainer), with `refcheck.py` and `kicad_parts.py`.
+- `.claude/skills/firmware-sync/SKILL.md`: when the 1-phase or 3-phase firmware moves (Dependabot
+  bump, firmware PR on dev, release): which pages it touches, with `firmware_impact.py`.
+- `.claude/skills/docs-build-check/SKILL.md`: when `make html` cannot run locally (Windows, no
+  WeasyPrint GTK libraries, no drawio): build the HTML anyway and list the warnings a change adds
+  compared with `dev` or `main`, with `build_check.py`.
 
 ## Support and Documentation Resources
 

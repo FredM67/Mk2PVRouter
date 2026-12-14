@@ -19,7 +19,7 @@ Téléchargement
 #. Ouvrir le navigateur web : https://www.arduino.cc/en/software
 #. Cliquer sur **« Windows Win 10 and newer »** (fichier `.exe` ou `.zip`)
 #. ⚠️ **NE PAS** télécharger la version **« Windows app »** (incompatibilités connues)
-#. Attendre la fin du téléchargement (~200 MB)
+#. Attendre la fin du téléchargement (~200 MB)
 
 .. _arduino-ide-windows-installation:
 
