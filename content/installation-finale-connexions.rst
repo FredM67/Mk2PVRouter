@@ -423,11 +423,9 @@ Procédure de Connexion (Électricien Qualifié)
 
 #. **Vérifier les disjoncteurs des charges** pilotées (un disjoncteur par charge monophasée, un disjoncteur multipolaire par charge triphasée)
 
-#. **Connecter les câbles d’alimentation** au disjoncteur :
+#. **Relier directement le bornier de terre du tableau à la borne PE (⏚) du routeur** avec le conducteur de protection vert/jaune. Cette liaison doit rester continue, même lorsque le disjoncteur est ouvert.
 
-   - Phase (L) : Câble rouge/marron/noir
-   - Neutre (N) : Câble bleu
-   - Terre (⏚) : Câble vert/jaune
+#. **Raccorder au disjoncteur dédié** la ou les phases (rouge, marron ou noir) et, si le réseau en comporte un, le neutre (bleu). Suivre le schéma correspondant au réseau, notamment le :ref:`raccordement en 3 × 230 V sans neutre <raccordement-3x230>`.
 
 #. **Connecter les câbles vers le Mk2PVRouter** :
 

@@ -439,15 +439,7 @@ En Cas d’Électrisation
 ~~~~~~~~~~~~~~~~~~~~~~
 
 .. danger::
-   **VITALE : Chaque seconde compte !**
-
-Si quelqu’un est électrocuté :
-
-1. **NE PAS TOUCHER LA VICTIME** si encore en contact avec source électrique
-2. **COUPER l’ALIMENTATION** au disjoncteur (si accessible sans danger)
-3. **Appeler les secours** : SAMU (15) ou Pompiers (18) ou Urgences (112)
-4. **Si la victime ne respire pas** : Réanimation cardio-pulmonaire (si formation)
-5. **Position latérale de sécurité** si inconscient mais respire
+   .. include:: common/secours-electrisation.inc.rst
 
 Signes d’Électrisation
 ^^^^^^^^^^^^^^^^^^^^^^

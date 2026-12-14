@@ -47,7 +47,7 @@ Après extraction, vous devriez avoir :
    - **config.h** — Configuration générale (carte-mère, afficheur, sorties, relais, sondes…)
    - **calibration.h** — Paramètres d’étalonnage (à remplir après l’étalonnage)
 
-   `config_system.h` (fréquence du réseau, export requis, période d’envoi des données, 40 s au plus) et `config_rf.h` (liaison radio : fréquence, numéros de réseau et de nœud, type et puissance du module) ne changent que dans des cas particuliers. Le :ref:`configurateur <configurateur-monophase>` écrit les trois fichiers `config.h`, `config_system.h` et `config_rf.h`.
+   `config_system.h` (fréquence du réseau, export requis, période d’envoi des données, 30 s au plus) et `config_rf.h` (liaison radio : fréquence, numéros de réseau et de nœud, type et puissance du module) ne changent que dans des cas particuliers. Le :ref:`configurateur <configurateur-monophase>` écrit les trois fichiers `config.h`, `config_system.h` et `config_rf.h`.
 
 
 Étape 2 : Configuration du Firmware
@@ -184,7 +184,7 @@ Ce fichier contient les paramètres d’étalonnage, avec un jeu de valeurs par 
    inline constexpr float f_powerCalPerAmp{ 0.00286405F };
    inline constexpr float f_voltageCalNewBoard{ 0.888065256F };
 
-**Carte universelle** : `f_ctRating` et `f_ctRatingDiverted` sont les calibres (courant nominal) des sondes CT1 et CT2, en ampères. Si vos sondes ne sont pas des 50 A / 333 mV, indiquez dès maintenant leur calibre : avec une sonde à sortie courant et une résistance de charge R (par exemple YHDC SCT-013-000), le calibre vaut 666 / R, soit 30,3 avec 22 Ω.
+**Carte universelle** : renseignez `f_ctRating` pour CT1 et `f_ctRatingDiverted` pour CT2, si elle est installée. Pour une sonde à sortie 333 mV, saisissez le courant nominal en ampères. Pour une sonde à sortie courant, :ref:`calculez le calibre équivalent avec son rapport de transformation et la résistance installée <calibre-ct-sortie-courant>`.
 
 .. warning::
    Ne modifiez **PAS** les autres valeurs maintenant — elles seront déterminées lors de l’étalonnage

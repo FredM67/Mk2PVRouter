@@ -35,7 +35,7 @@ Test de la partie *mesures*
 .. note::
    À partir de maintenant, une alimentation triphasée devra être fournie à la carte-mère.
 
-Les transformateurs ZMPT101K (TR1, TR2, TR3) fournissent les signaux de mesure de tension CA sur chaque phase.
+Avec neutre, les transformateurs ZMPT101K (TR1, TR2, TR3) fournissent les trois signaux de tension. En :ref:`3 × 230 V sans neutre <raccordement-3x230>`, seuls TR1 et TR2 sont utilisés : aucun signal secteur n’est attendu sur la troisième voie.
 Cela peut être vérifié en exécutant un programme (croquis) qui affiche les mesures analogiques prises par le processeur Atmel (**IC1**).
 
 Le programme est *RawSamplesTool_6chan.ino* : il se trouve dans le dossier ``dev/RawSamplesTool_6chan/`` du dépôt `PVRouter-3-phase <https://github.com/FredM67/PVRouter-3-phase>`_ et se téléverse seul, sans le firmware du routeur.
@@ -59,7 +59,7 @@ Prochaines Étapes
 
 #. **Étalonnage** : Voir chapitre :ref:`etalonnage-triphase`
 
-   L’étalonnage est **OBLIGATOIRE** en triphasé : le routeur additionne les trois phases, et une seule phase mal mesurée fausse la somme.
+   L’étalonnage est **OBLIGATOIRE** en triphasé : vérifiez les trois voies avec neutre, ou les :ref:`deux voies utilisées sans neutre <etalonnage-3x230>`.
 
 #. **Installation finale** : Connexion au réseau électrique (faire appel à un électricien qualifié)
 

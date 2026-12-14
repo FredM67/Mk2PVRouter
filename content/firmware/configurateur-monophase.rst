@@ -80,7 +80,7 @@ Cochez **« Mode étalonnage »** : le routeur mesure sans rien commuter, ave
 
 Une valeur laissée vide garde sa valeur actuelle. Dans les **Vérifications**, la page signale, pour chaque relevé :
 
-- une puissance négative sur le routeur : sa sonde est montée à l’envers ;
+- une puissance réseau négative pendant l’essai en consommation : vérifiez le sens de CT1. Pour CT2, une sonde inversée peut donner une puissance routée nulle sur le moniteur série ;
 - des relevés qui ne sont pas positifs, une valeur actuelle manquante, un calibre de sonde qui n’est pas positif ;
 - une puissance sous 300 W : la correction est imprécise ;
 - une correction suspecte (inférieure à ×0,5 ou supérieure à ×2) : vérifiez le câblage, et que les deux relevés portent sur le même câble, au même moment.
