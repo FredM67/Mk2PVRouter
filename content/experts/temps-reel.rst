@@ -18,16 +18,16 @@ L’ADC tourne en mode libre (*free-running*) : chaque conversion qui se termin
 
 Ce rythme est fixé par le matériel :
 
-- le processeur tourne à 16 MHz ;
-- l’horloge de l’ADC est divisée par 128, soit 125 kHz ;
-- une conversion dure 13 horloges de l’ADC, soit 13 × 128 = **1664 cycles du processeur**, ou **104 µs**.
+- le processeur tourne à 16 MHz ;
+- l’horloge de l’ADC est divisée par 128, soit 125 kHz ;
+- une conversion dure 13 horloges de l’ADC, soit 13 × 128 = **1664 cycles du processeur**, ou **104 µs**.
 
 Entre deux interruptions, il y a donc 1664 cycles, à partager entre l’interruption elle-même, les autres interruptions (port série, horloge) et la boucle principale ``loop()``.
 
 Les deux routeurs n’enchaînent pas le même nombre de canaux :
 
-- le **triphasé** convertit six canaux, V1, I1, V2, I2, V3, I3 : un jeu complet d’échantillons toutes les 6 × 104 = 624 µs, soit environ 32 jeux par période secteur à 50 Hz ;
-- le **monophasé** convertit trois canaux, V, I1 (CT1, réseau) et I2 (CT2, courant routé) : un jeu toutes les 3 × 104 = 312 µs, soit environ 64 jeux par période à 50 Hz.
+- le **triphasé** convertit six canaux, V1, I1, V2, I2, V3, I3 : un jeu complet d’échantillons toutes les 6 × 104 = 624 µs, soit environ 32 jeux par période secteur à 50 Hz ;
+- le **monophasé** convertit trois canaux, V, I1 (CT1, réseau) et I2 (CT2, courant routé) : un jeu toutes les 3 × 104 = 312 µs, soit environ 64 jeux par période à 50 Hz.
 
 Le budget de 1664 cycles par appel est le même pour les deux : seul le nombre d’appels par jeu change.
 
@@ -151,10 +151,10 @@ Délai d’:term:`ADMUX <ADMUX>` (*ADMUX written … cycles after its conversion
    Une écriture trop tardive ne se lit pas de la même façon dans les deux simulateurs. En triphasé, une écriture après 1664 cycles se compte depuis la conversion *suivante* : elle apparaît comme un délai minuscule, marqué ``TOO EARLY``, et s’accompagne d’échantillons mal classés. Un ``TOO EARLY`` avec des échantillons mal classés signale donc une écriture **tardive**. Le monophasé compte à part les écritures tardives (``ADMUX written … times past the start of the next conversion``), avec le canal de l’appel fautif, et les liste dans le fichier d’événements.
 
 Nombre minimal de jeux d’échantillons (*min sample sets per mains cycle*)
-   La valeur que le firmware publie lui-même dans son datalog : le plus petit nombre de jeux d’échantillons vus sur une période secteur. En théorie, environ 32 en triphasé et 64 en monophasé à 50 Hz. Les scénarios exigent une valeur à peine inférieure ; un nombre plus bas indique que des échantillons manquent dans la période.
+   La valeur que le firmware publie lui-même dans son datalog : le plus petit nombre de jeux d’échantillons vus sur une période secteur. En théorie, environ 32 en triphasé et 64 en monophasé à 50 Hz. Les scénarios exigent une valeur à peine inférieure ; un nombre plus bas indique que des échantillons manquent dans la période.
 
 Bus 1-Wire
-   Pour lire une sonde de température, la bibliothèque OneWire coupe les interruptions pendant certains créneaux : une réinitialisation (70 µs) et chaque 0 écrit (65 µs), soit environ 1100 cycles. Pendant ce temps, l’interruption de l’ADC attend, et sa fenêtre pour écrire ``ADMUX`` rétrécit d’autant. Le rapport compte ces créneaux et donne les angles de la période secteur (phase L1 en triphasé) où ils tombent. Le firmware lance au plus un échange par période, juste après le travail du passage par zéro (``temp_schedule.h``), pour que ces créneaux tombent parmi les appels ordinaires, les plus courts. À la lecture, on vérifie que les angles restent à l’écart des appels lourds de la période.
+   Pour lire une sonde de température, la bibliothèque OneWire coupe les interruptions pendant certains créneaux : une réinitialisation (70 µs) et chaque 0 écrit (65 µs), soit environ 1100 cycles. Pendant ce temps, l’interruption de l’ADC attend, et sa fenêtre pour écrire ``ADMUX`` rétrécit d’autant. Le rapport compte ces créneaux et donne les angles de la période secteur (phase L1 en triphasé) où ils tombent. Le firmware lance au plus un échange par période, juste après le travail du passage par zéro (``temp_schedule.h``), pour que ces créneaux tombent parmi les appels ordinaires, les plus courts. À la lecture, on vérifie que les angles restent à l’écart des appels lourds de la période.
 
 Les limites vérifiées
 ~~~~~~~~~~~~~~~~~~~~~
@@ -248,4 +248,4 @@ Les deux routeurs en bref
      - ``check-temp``, ``check-new-temp``, ``check-combo``
      - ``check-seg-temp``, ``check-new-temp``
 
-Dans les deux, chaque conversion dure 1664 cycles (104 µs), et ``ADMUX`` s’écrit au moins 128 cycles après le début de la conversion en cours, pour la conversion d’après.
+Dans les deux, chaque conversion dure 1664 cycles (104 µs), et ``ADMUX`` s’écrit au moins 128 cycles après le début de la conversion en cours, pour la conversion d’après.

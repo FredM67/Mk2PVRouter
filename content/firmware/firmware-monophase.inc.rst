@@ -106,7 +106,7 @@ Le `config.h` fourni est en mode `IoT`, pour le module mk2Wifi. Pour les premier
 Options disponibles :
 
 - `HumanReadable` : Affichage facile à lire (recommandé pour débuter)
-- `IoT` : Format compact pour le module mk2Wifi et Home Assistant (9600 bauds, 7E1)
+- `IoT` : Format compact pour le module mk2Wifi et Home Assistant (9600 bauds, 7E1)
 - `JSON` : Format JSON pour intégration domotique
 
 .. important::

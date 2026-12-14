@@ -26,7 +26,7 @@ La sélection de la configuration se fait par les :term:`cavaliers de soudure <C
 Caractéristiques principales
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-- Microcontrôleur **ATmega328P** (16 MHz, DIP-28)
+- Microcontrôleur **ATmega328P** (16 MHz, DIP-28)
 - Jusqu’à 3 capteurs de tension (:term:`ZMPT101K`, rapport 1000:1000)
 - Jusqu’à 3 connecteurs de transformateur de courant :term:`CT` (CT1–CT3)
 - Module radio **RFM69CW** (bande ISM 433/868 MHz) avec connecteur :term:`SMA`
@@ -316,7 +316,7 @@ La carte universelle est conçue pour fonctionner avec deux types de capteurs de
 
    **Puissance** : la résistance dissipe :math:`P = I_{secondaire\_RMS}^2 \times R_{burden}`. Faites le calcul avec le courant secondaire **nominal** du CT : c’est le pire cas.
 
-   **Précision** : prenez une résistance à couche métallique à 1 %. Avec 5 %, la mesure est fausse d’autant, et seul l’étalonnage le rattrape.
+   **Précision** : prenez une résistance à couche métallique à 1 %. Avec 5 %, la mesure est fausse d’autant, et seul l’étalonnage le rattrape.
 
    **Exemple complet** : le CT le plus courant, le YHDC SCT-013-000 (100 A / 50 mA), sur un câble de 50 A au maximum.
 

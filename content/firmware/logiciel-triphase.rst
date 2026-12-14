@@ -25,7 +25,7 @@ Firmware : ``Mk2_3phase_RFdatalog_temp`` — `PVRouter-3-phase <https://github.
 
 Site du firmware (en anglais) : `fredm67.github.io/PVRouter-3-phase <https://fredm67.github.io/PVRouter-3-phase/>`_, avec la `documentation du code <https://fredm67.github.io/PVRouter-3-phase/doc/>`_ (Doxygen), pour qui veut lire ou modifier le firmware, et l’`historique de sa taille et de sa vitesse <https://fredm67.github.io/PVRouter-3-phase/bench/>`_.
 
-**Étapes communes à toutes les versions** : :ref:`installation-logiciel`
+**Étapes communes à toutes les versions** : :ref:`installation-logiciel`
 
 .. include:: firmware-triphase.inc.rst
 

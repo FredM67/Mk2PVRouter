@@ -129,7 +129,7 @@ Matériel Nécessaire
    - **Type** : Étain avec flux intégré (*rosin core*)
    - **Alliage** :
 
-     - **Sn60/Pb40** (60 % étain, 40 % plomb) : Plus facile pour débuter, **fond entre 183 et 190 °C** (Sn63/Pb37 : 183 °C)
+     - **Sn60/Pb40** (60 % étain, 40 % plomb) : Plus facile pour débuter, **fond entre 183 et 190 °C** (Sn63/Pb37 : 183 °C)
      - **Sn99,3/Cu0,7** (sans plomb) : Écologique, **fond à 227 °C**, un peu plus difficile
 
    - **Diamètre** : **0,7–1,0 mm** (idéal pour électronique)

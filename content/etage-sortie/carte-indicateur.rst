@@ -4,7 +4,7 @@
 Carte indicateur LED
 ====================
 
-⏱️ **Temps estimé** : 15–30 min par carte (débutant), 10–15 min (expérimenté)
+⏱️ **Temps estimé** : 15–30 min par carte (débutant), 10–15 min (expérimenté)
 
 🔧 **Niveau de difficulté** : Débutant
 
@@ -84,7 +84,7 @@ Assemblage
 .. important::
    Cette carte est à **double face** : la résistance et le connecteur se soudent sur la face **avant**, tandis que la LED se soude sur la face **arrière**. Consultez les images du :term:`PCB` nu ci-dessus pour repérer les emplacements.
 
-La sérigraphie de la face avant montre l’empreinte de la LED avec des **points** : il s’agit d’un simple rappel visuel. Les pastilles réelles de la LED, avec les marquages ``+`` et ``-``, se trouvent sur la sérigraphie de la face **arrière**.
+La sérigraphie de la face avant montre l’empreinte de la LED avec des **points** : il s’agit d’un simple rappel visuel. Les pastilles réelles de la LED, avec les marquages ``+`` et ``-``, se trouvent sur la sérigraphie de la face **arrière**.
 
 Ordre de soudure
 ~~~~~~~~~~~~~~~~~
@@ -103,7 +103,7 @@ Ordre de soudure
 **Étape 3 : Face arrière — LED**
 
 #. Retourner la carte (face arrière vers le haut)
-#. Insérer la LED en **respectant la polarité** : la patte longue (anode, ``+``) correspond au marquage ``+`` sur la sérigraphie
+#. Insérer la LED en **respectant la polarité** : la patte longue (anode, ``+``) correspond au marquage ``+`` sur la sérigraphie
 #. Souder et couper les pattes excédentaires
 
 .. warning::

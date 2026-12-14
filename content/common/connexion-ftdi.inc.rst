@@ -1,7 +1,7 @@
 Connexion du Routeur
 """"""""""""""""""""
 
-Le kit est livré avec un **adaptateur FTDI** : une petite carte avec un connecteur USB d’un côté et 6 broches mâles de l’autre. Ces 6 broches ont le même ordre que le connecteur FTDI (J0) de la carte-mère : chaque broche de l’adaptateur se relie à la broche de même rang du connecteur, sans croisement.
+Le kit est livré avec un **adaptateur FTDI** : une petite carte avec un connecteur USB d’un côté et 6 broches mâles de l’autre. Ces 6 broches ont le même ordre que le connecteur FTDI (J0) de la carte-mère : chaque broche de l’adaptateur se relie à la broche de même rang du connecteur, sans croisement.
 
 #. ⚠️ **Couper l’alimentation secteur** du routeur (disjoncteur)
 #. Brancher l’adaptateur FTDI sur le connecteur FTDI (J0) du routeur. La broche 1 (GND) est marquée « GND> » sur la sérigraphie.

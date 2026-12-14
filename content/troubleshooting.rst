@@ -81,7 +81,7 @@ Effectuez ces vérifications dans l’ordre :
 
     - Mono : FS0, FS1
     - Tri : FS0, FS1, FS2, FS3
-    - Vérifier avec multimètre en mode continuité, **routeur hors tension** : un fusible intact laisse passer le courant (le multimètre bipe, environ 0 Ω) ; un fusible fondu est ouvert (pas de bip)
+    - Vérifier avec multimètre en mode continuité, **routeur hors tension** : un fusible intact laisse passer le courant (le multimètre bipe, environ 0 Ω) ; un fusible fondu est ouvert (pas de bip)
     - Un fusible fondu a coupé une surintensité : cherchez-en la cause avant de le remplacer (voir :ref:`fusible-grille`)
 
  #. ☐ Tension au point Test VCC = 3,3 V ou 5 V ?
@@ -328,7 +328,7 @@ Vérification via Moniteur Série
 
 **Si la configuration est lisible, mais la suite illisible :**
 
-- C’est normal avec le ``config.h`` fourni : ``SERIAL_OUTPUT_TYPE`` y est en ``IoT``. Le routeur affiche sa configuration à 9600 bauds 8N1, puis passe en 7E1 pour le module mk2Wifi.
+- C’est normal avec le ``config.h`` fourni : ``SERIAL_OUTPUT_TYPE`` y est en ``IoT``. Le routeur affiche sa configuration à 9600 bauds 8N1, puis passe en 7E1 pour le module mk2Wifi.
 - Pour lire les mesures au moniteur série, passer ``SERIAL_OUTPUT_TYPE`` à ``SerialOutputType::HumanReadable`` dans ``config.h`` et téléverser à nouveau.
 
 **Si rien n’est lisible :**

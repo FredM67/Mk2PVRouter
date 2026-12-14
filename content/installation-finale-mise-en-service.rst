@@ -46,17 +46,17 @@ Procédure de Mise Sous Tension
 
 #. **Enclencher le disjoncteur dédié du Mk2PVRouter**
 
-#. **Observer pendant 30 secondes** :
+#. **Observer pendant 30 secondes** :
 
    - Pas d’odeur de brûlé
    - Pas de fumée
    - Pas de grésillement
    - Disjoncteur ne saute pas
 
-#. **Vérifier le fonctionnement du Mk2PVRouter** :
+#. **Vérifier le fonctionnement du Mk2PVRouter** :
 
    - LED « ON » de la carte-mère allumée (alimentation 3,3 V présente)
-   - Au moniteur série (9600 bauds), le routeur affiche sa configuration au démarrage ; il attend quelques secondes avant de commencer à router, charges éteintes
+   - Au moniteur série (9600 bauds), le routeur affiche sa configuration au démarrage ; il attend quelques secondes avant de commencer à router, charges éteintes
    - Pas de bruit anormal
 
 #. **Enclencher les disjoncteurs des charges** un par un, en vérifiant après chaque enclenchement l’absence d’anomalie (odeur, grésillement, disjoncteur qui saute)
@@ -64,7 +64,7 @@ Procédure de Mise Sous Tension
 Surveillance Post-Installation
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Pendant les **premières 24 heures** :
+Pendant les **premières 24 heures** :
 
 - ⚠️ **Rester à proximité les 2 premières heures** de fonctionnement
 
@@ -75,7 +75,7 @@ Pendant les **premières 24 heures** :
   - Pas de fumée
   - Fonctionnement correct du routeur
 
-- ⚠️ **Si le moindre problème est détecté** :
+- ⚠️ **Si le moindre problème est détecté** :
 
   #. Couper IMMÉDIATEMENT le disjoncteur du Mk2PVRouter
   #. Couper le disjoncteur général si fumée ou odeur forte
@@ -91,7 +91,7 @@ Test de Détection de Production
 
 #. **Allumer un appareil de forte puissance** (bouilloire, radiateur 2 000 W)
 
-#. **Observer l’affichage du routeur** :
+#. **Observer l’affichage du routeur** :
 
    - La puissance consommée doit être affichée en positif
    - Le routeur ne doit PAS activer la charge
@@ -310,9 +310,9 @@ En cas de problème grave :
 .. important::
    📞 **Numéros d’urgence en France**
 
-   - **15** : SAMU (urgence médicale - électrocution)
-   - **18** : Pompiers (incendie électrique)
-   - **112** : Numéro d’urgence européen (fonctionne partout)
+   - **15** : SAMU (urgence médicale - électrocution)
+   - **18** : Pompiers (incendie électrique)
+   - **112** : Numéro d’urgence européen (fonctionne partout)
 
    **En cas d’électrocution :**
 
@@ -328,13 +328,13 @@ Ressources Complémentaires
 .. admonition:: 📚 Documentation Technique
 
    - **Norme NF C 15-100** : publiée par l’AFNOR ; guides pratiques : https://www.promotelec.com/
-   - **Guide Consuel** : https://www.consuel.com/
-   - **Formation habilitation électrique** : Rechercher « formation habilitation électrique » + votre ville
+   - **Guide Consuel** : https://www.consuel.com/
+   - **Formation habilitation électrique** : Rechercher « formation habilitation électrique » + votre ville
 
 .. admonition:: 🔧 Forum et Support
 
-   - **GitHub Issues** : https://github.com/FredM67/Mk2PVRouter/issues
-   - **GitHub Discussions** : https://github.com/FredM67/PVRouter-3-phase/discussions
+   - **GitHub Issues** : https://github.com/FredM67/Mk2PVRouter/issues
+   - **GitHub Discussions** : https://github.com/FredM67/PVRouter-3-phase/discussions
 
 Avertissement Final
 -------------------
@@ -342,7 +342,7 @@ Avertissement Final
 .. danger::
    ⚡ **DERNIER AVERTISSEMENT** ⚡
 
-   L’installation d’un équipement électrique dans le tableau de distribution est une opération **À HAUT RISQUE** :
+   L’installation d’un équipement électrique dans le tableau de distribution est une opération **À HAUT RISQUE** :
 
    - Risque de **MORT par électrocution**
    - Risque **d’INCENDIE**

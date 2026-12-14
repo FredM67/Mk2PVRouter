@@ -141,7 +141,7 @@ Compilation et Téléversement
 #. Dans la barre inférieure de VS Code, cliquer sur l’icône **« Upload »** (→)
 #. PlatformIO compile automatiquement et téléverse le firmware
 #. Surveiller le terminal pour les messages de progression
-#. Pour le moniteur série, cliquer sur l’icône **« Serial Monitor »** (une prise) dans la barre inférieure : PlatformIO l’ouvre à 9600 bauds, sa vitesse par défaut, qui est celle du routeur
+#. Pour le moniteur série, cliquer sur l’icône **« Serial Monitor »** (une prise) dans la barre inférieure : PlatformIO l’ouvre à 9600 bauds, sa vitesse par défaut, qui est celle du routeur
 
 Sélection de la Configuration
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

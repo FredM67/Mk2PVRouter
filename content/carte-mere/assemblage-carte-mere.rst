@@ -4,7 +4,7 @@
 Assemblage de la carte-mère universelle
 ==========================================
 
-⏱️ **Temps estimé** : 45 min–1 heure (débutant), 20–30 minutes (expérimenté)
+⏱️ **Temps estimé** : 45 min–1 heure (débutant), 20–30 minutes (expérimenté)
 
 🔧 **Niveau de difficulté** : Intermédiaire
 
@@ -62,7 +62,7 @@ Le support :term:`DIL` 28 broches pour le microcontrôleur ATmega328P.
 Quartz X1
 ~~~~~~~~~
 
-Le quartz 16 MHz (boîtier HC-49).
+Le quartz 16 MHz (boîtier HC-49).
 
 #. Soudez le quartz **X1** — composant non polarisé, les deux sens sont possibles
 

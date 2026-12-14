@@ -13,7 +13,7 @@ Fusible Saute Immédiatement
 ---------------------------
 
 .. danger::
- **Un fusible qui fond a fait son travail** : il a coupé une surintensité causée par un défaut (court-circuit, varistance qui conduit, erreur de câblage).
+ **Un fusible qui fond a fait son travail** : il a coupé une surintensité causée par un défaut (court-circuit, varistance qui conduit, erreur de câblage).
 
  **NE PAS** remplacer le fusible sans avoir trouvé et corrigé ce défaut : le nouveau fusible fondrait à son tour, et un fusible remplacé par un calibre plus fort ou ponté expose à un incendie.
 
@@ -123,18 +123,18 @@ Valeurs de Référence
 Diagnostic par Tension
 ~~~~~~~~~~~~~~~~~~~~~~
 
-**+3,3 V (TP3) trop faible (< 3,2 V) :**
+**+3,3 V (TP3) trop faible (< 3,2 V) :**
 
 - Module PS1 (MPC10-5) défectueux, mal orienté ou mal soudé
 - Court-circuit partiel consommant trop de courant
 
-**+3,3 V (TP3) trop élevée (> 3,4 V) :**
+**+3,3 V (TP3) trop élevée (> 3,4 V) :**
 
 - ⚠️ **DANGER** pour le module RFM69CW et l’ATmega328P, alimentés par ce rail (cavalier V sel. dans sa position d’usine)
 - Régulateur U1 défectueux ou court-circuité
 - **COUPER L’ALIMENTATION IMMÉDIATEMENT**
 
-**+5 V (TP4) trop élevée (> 5,2 V) :**
+**+5 V (TP4) trop élevée (> 5,2 V) :**
 
 - Module PS1 (MPC10-5) défectueux
 - **COUPER L’ALIMENTATION**
@@ -209,9 +209,9 @@ Vérifications Électroniques
 Valeurs de Référence
 ~~~~~~~~~~~~~~~~~~~~
 
-**Test de cohérence :** après étalonnage, comparez la puissance affichée par le routeur à une mesure de référence (wattmètre, compteur) avec une charge résistive connue. Un écart de l’ordre de 20 % ou plus indique un problème matériel.
+**Test de cohérence :** après étalonnage, comparez la puissance affichée par le routeur à une mesure de référence (wattmètre, compteur) avec une charge résistive connue. Un écart de l’ordre de 20 % ou plus indique un problème matériel.
 
-**Causes possibles d’un tel écart :**
+**Causes possibles d’un tel écart :**
 
 - CT défectueux (rare mais possible)
 - Burden résistances mauvaise valeur
@@ -315,7 +315,7 @@ La LED suit le signal de commande de la carte-mère : sur l’étage de sortie,
 #. **Problème firmware**
 
    - Entrée de marche forcée active (``OVERRIDE_PIN_PRESENT``), marche forcée programmée en heures creuses (``DUAL_TARIFF``) ou commande depuis Home Assistant via le module mk2Wifi
-   - Au démarrage, le moniteur série indique les fonctions présentes : lignes « Override feature is present », « Dual-tariff capability is present »
+   - Au démarrage, le moniteur série indique les fonctions présentes : lignes « Override feature is present », « Dual-tariff capability is present »
 
 .. note::
    Si la charge chauffe en permanence alors que la LED est **éteinte**, cherchez côté puissance : triac en court-circuit (mesurez MT1-MT2 hors tension), ou contacteur heures creuses câblé en parallèle de l’étage de sortie et resté fermé.
@@ -519,11 +519,11 @@ Vérifications Matérielles
     - Toutes broches en contact ?
     - Orientation correcte ?
 
- #. ☐ **Cavaliers IRQ et NSS soudés ?**
+ #. ☐ **Cavaliers IRQ et NSS soudés ?**
 
-    - Les cavaliers à souder JP3 « IRQ » (vers D2) et JP41 « NSS » (vers D10) sont ouverts par défaut : soudez-les pour relier le module RF (voir :ref:`cavaliers`)
+    - Les cavaliers à souder JP3 « IRQ » (vers D2) et JP41 « NSS » (vers D10) sont ouverts par défaut : soudez-les pour relier le module RF (voir :ref:`cavaliers`)
 
- #. ☐ **Antenne connectée ?**
+ #. ☐ **Antenne connectée ?**
 
     - Antenne 433 ou 868 MHz (selon le module) vissée sur le connecteur SMA **CN1** de la carte-mère
 
