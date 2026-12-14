@@ -55,8 +55,8 @@ them on `main`, CI on `dev`.
    au plus » in the RST (#209). Pages most often concerned: `firmware/firmware-monophase.inc.rst`,
    `firmware/firmware-triphase.inc.rst`, `firmware/configurateur-*.rst`, `firmware/etalonnage-*.rst`,
    `troubleshooting*.rst`, `experts/*.rst`.
-7. **Check and hand over**: `python scripts/check_typography.py --fix`, `make html` (warnings at
-   the baseline). In the commit message, cite the firmware PRs (`FredM67/PVRouter-3-phase#288`,
+7. **Check and hand over**: `python scripts/check_typography.py --fix`, `make html`, or the
+   **docs-build-check** skill where it cannot run (no new warning). In the commit message, cite the firmware PRs (`FredM67/PVRouter-3-phase#288`,
    `FredM67/PVRouter-1-phase#62`). In your reply, list each changed fact with its `file:line`
    source, and the lines you checked and left unchanged.
 
