@@ -47,7 +47,7 @@ Après extraction, vous devriez avoir :
    - **config.h** — Configuration générale (carte-mère, afficheur, sorties, relais, sondes…)
    - **calibration.h** — Paramètres d’étalonnage (à remplir après l’étalonnage)
 
-   `config_system.h` (fréquence du réseau, export requis, période d’envoi des données, 40 s au plus) et `config_rf.h` (liaison radio) ne changent que dans des cas particuliers. Le :ref:`configurateur <configurateur-monophase>` écrit les trois fichiers `config.h`, `config_system.h` et `config_rf.h`.
+   `config_system.h` (fréquence du réseau, export requis, période d’envoi des données, 40 s au plus) et `config_rf.h` (liaison radio : fréquence, numéros de réseau et de nœud, type et puissance du module) ne changent que dans des cas particuliers. Le :ref:`configurateur <configurateur-monophase>` écrit les trois fichiers `config.h`, `config_system.h` et `config_rf.h`.
 
 
 Étape 2 : Configuration du Firmware
@@ -144,7 +144,7 @@ Définir le nombre de sorties et la broche de chacune :
    };
 
 .. note::
-   Le `config.h` fourni a une seule sortie, un triac sur D5. Pour en ajouter, changer ensemble `NO_OF_DUMPLOADS`, `physicalLoadPin` et `loadPrioritiesAtStartup`. Une charge pilotée par radio par une unité distante s’écrit `Load::remote(1)` (unité 1, de 1 à 3) au lieu de `Load::local(…)`. Le firmware accepte 9 sorties au plus, et de même 9 relais et 9 sondes de température : la compilation refuse davantage (message « 9 dump loads at most », « 9 relays at most » ou « 9 temperature sensors at most »). Le configurateur applique les mêmes limites.
+   Le `config.h` fourni a une seule sortie, un triac sur D5. Pour en ajouter, changer ensemble `NO_OF_DUMPLOADS`, `physicalLoadPin` et `loadPrioritiesAtStartup`. Une charge pilotée par radio par une unité distante s’écrit `Load::remote(1)` (unité 1, de 1 à 3) au lieu de `Load::local(…)`. Une unité distante pilote ses charges sur D3 à D9 : 7 charges au plus, 5 si elle a ses LED d’état. Le firmware accepte 9 sorties au plus, et de même 9 relais et 9 sondes de température : la compilation refuse davantage (message « 9 dump loads at most », « 9 relays at most » ou « 9 temperature sensors at most »). Le configurateur applique les mêmes limites.
 
 Ordre de Démarrage
 ##################
@@ -165,7 +165,7 @@ Ces fonctions s’activent chacune par un réglage de `config.h`, puis se détai
 - **Relais** (`RELAY_DIVERSION`, `relays`) : relais tout-ou-rien pilotés par le surplus.
 - **Sondes de température** (`TEMP_SENSOR_PRESENT`, `temperatureSensing`) : sondes DS18B20, dont il faut indiquer les adresses (le mode étalonnage les liste au démarrage). Collez une étiquette avec l’adresse sur le câble de chaque sonde.
 - **Double tarif** (`DUAL_TARIFF`, `dualTariffPin`, `scheduledBoosts`, `iTemperatureThreshold`) : heures creuses et boosts programmés, avec un seuil de température.
-- **Radio** (`RF_LOGGING_PRESENT`, `config_rf.h`) : journalisation et charges distantes par module RFM69.
+- **Radio** (`RF_LOGGING_PRESENT`, `config_rf.h`) : journalisation et charges distantes par module RFM69. Le module est câblé sur D2 et D10 par la carte : ces broches ne se règlent pas.
 
 Configuration dans `calibration.h`
 """"""""""""""""""""""""""""""""""

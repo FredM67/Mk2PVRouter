@@ -531,12 +531,14 @@ Vérifications Matérielles
 
     - Le module radio est utilisé si ``RF_LOGGING_PRESENT`` vaut ``true`` dans ``config.h``, ou si des charges distantes sont déclarées (``Load::remote()``)
     - La fréquence (``FREQUENCY`` dans ``config_rf.h``) doit correspondre au module, et ``NETWORK_ID`` être le même sur tous les appareils
+    - Les broches du module ne se règlent pas : la carte le câble sur D2 (IRQ) et D10 (NSS), d’où les deux cavaliers ci-dessus
     - Recompiler et téléverser si nécessaire
 
  #. ☐ **Messages RF dans Moniteur Série ?**
 
     - Au démarrage : « RF capability IS present, Freq = 868 MHz » (ou 433 MHz), puis « RF module initialized »
     - Si « RF module initialization FAILED » → module absent, non alimenté ou mal soudé ; le firmware retente l’initialisation à chaque période de datalog
+    - Un module qui cesse de répondre en cours de fonctionnement (fil desserré, baisse d’alimentation) ne bloque pas le routeur : la régulation, les relais et la sortie série continuent, rien n’est envoyé par radio jusqu’à ce que la nouvelle tentative d’initialisation, à la période de datalog suivante, réussisse. Aucun message ne le signale
 
 Dépannage Communication
 ~~~~~~~~~~~~~~~~~~~~~~~

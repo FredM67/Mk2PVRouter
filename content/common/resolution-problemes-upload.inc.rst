@@ -21,6 +21,13 @@ Le fichier `platform.txt` n’a pas été modifié correctement : le compilateu
 
 **Solution :** Reprendre :ref:`arduino-cpp17-config`.
 
+Erreur : ``redefinition of 'constexpr const uint8_t RFConfig::RF_CS_PIN'``
+##########################################################################
+
+Le `config_rf.h` vient d’une version précédente du firmware : il définit encore les broches du module radio, `RF_CS_PIN` et `RF_IRQ_PIN`. Elles ne se règlent plus : la carte câble le module sur D10 et D2, et le firmware les fixe lui-même.
+
+**Solution :** supprimer ces deux lignes du `config_rf.h`, et de celui de chaque unité distante (dossier `RemoteLoadReceiver`), ou régénérer les fichiers avec le configurateur.
+
 Port COM n’apparaît pas
 #######################
 
