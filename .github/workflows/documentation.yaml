@@ -245,6 +245,10 @@ jobs:
     needs: [Build]
     # The branch built, not github.ref (main on a schedule, which builds dev)
     if: ${{ contains(fromJSON('["main", "legacy", "dev"]'), needs.Build.outputs.branch) && github.event_name != 'pull_request' }}
+    # peaceiris pushes to gh-pages; the job asks for it, so that the repository's
+    # default token can be read-only
+    permissions:
+      contents: write
     concurrency:
       group: gh-pages
       cancel-in-progress: false
