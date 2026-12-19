@@ -1,0 +1,640 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="fr" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <meta property="article:modified_time" content="2026-11-29T15:44:25+01:00" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Le simulateur de réseau &mdash; Documentation Documentation du Mk2PVRouter </title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=9c3e77be" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinx_lesson.css?v=0c089442" />
+      <link rel="stylesheet" type="text/css" href="../../_static/term_role_formatting.css?v=4194e21c" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinx_rtd_theme_ext_color_contrast.css?v=01954304" />
+      <link rel="stylesheet" type="text/css" href="../../_static/drawio.css" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-new-tab-link.css?v=d87cb1ac" />
+      <link rel="stylesheet" type="text/css" href="../../_static/version-banner.css?v=9755ad97" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=0d32a3b3"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../_static/minipres.js?v=a0d29692"></script>
+      <script>let toggleHintShow = '';</script>
+      <script>let toggleHintHide = '';</script>
+      <script>let toggleOpenOnPrint = 'true';</script>
+      <script src="../../_static/togglebutton.js?v=b8b12719"></script>
+      <script src="../../_static/translations.js?v=e6b791cb"></script>
+      <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+      <script src="../../_static/clickable-graphviz.js?v=b703d362"></script>
+      <script src="../../_static/clickable-images.js?v=cb5602a2"></script>
+      <script src="../../_static/version-switch.js?v=a2dfe005"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex/" />
+    <link rel="search" title="Recherche" href="../../search/" />
+    <link rel="next" title="Mesurer le temps réel" href="../temps-reel/" />
+    <link rel="prev" title="Le routeur de l’intérieur" href="../routeur-interieur/" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../" class="icon icon-home">
+            Documentation du Mk2PVRouter
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search/" method="get">
+    <input type="text" name="q" placeholder="Rechercher docs" aria-label="Rechercher docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">⚠️ Sécurité (À LIRE EN PREMIER!)</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../safety-overview/">⚠️ Sécurité — À Lire Absolument Avant de Commencer</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">📖 Théorie &amp; Concepts</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../introduction/">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../principe-fonctionnement/">Principe de fonctionnement</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../burst-fire-control/">Burst Fire Control</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">🚀 Démarrage (soudure, logiciel)</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../soldering-tutorial/">Guide de Soudure pour Débutants</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../installation-logiciel/">Installation des Logiciels</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">🔨 Carte-mère</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../carte-mere/presentation/">Présentation de la carte universelle</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../carte-mere/choix-configuration/">Choix de la configuration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../carte-mere/assemblage-carte-mere/">Assemblage de la carte-mère universelle</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../carte-mere/assemblage-monophase/">Assemblage — Composants monophasé</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../carte-mere/assemblage-triphase/">Assemblage — Composants triphasé</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../carte-mere/cavaliers/">Configuration des cavaliers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../carte-mere/tests-electriques/">Tests électriques</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">⚡ Étages de sortie</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../etage-sortie/carte-sortie/">Étage de sortie</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../etage-sortie/carte-sortie-tests/">Tests de la Carte de Sortie</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../etage-sortie/carte-sortie-validation/">Validation et Dépannage — Carte de Sortie</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../etage-sortie/carte-sortie-relais/">Sortie relais tout-ou-rien</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../etage-sortie/carte-indicateur/">Carte indicateur LED</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">📡 Module mk2Wifi</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../mk2wifi/presentation-mk2wifi/">Module mk2Wifi</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../mk2wifi/installation-mk2wifi/">Installation du module mk2Wifi</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">📦 Boîtier &amp; Montage</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../boitier/percages/">Perçages</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../boitier/confection-cables/">Confection des câbles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../boitier/assemblage/">Assemblage</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">💻 Logiciel &amp; Étalonnage</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../firmware/logiciel-etalonnage-monophase/">Monophasé</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../firmware/logiciel-etalonnage-triphase/">Triphasé</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">🔬 Outils avancés</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../">Outils avancés</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../enregistreur-ct/">L’enregistreur de sonde de courant</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../routeur-interieur/">Le routeur de l’intérieur</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Le simulateur de réseau</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#ce-que-cest">Ce que c’est</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#les-differences-entre-les-deux-routeurs">Les différences entre les deux routeurs</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#installer">Installer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#compiler-le-firmware-pour-le-simulateur">Compiler le firmware pour le simulateur</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#le-script-sim-config-sh">Le script <code class="docutils literal notranslate"><span class="pre">sim_config.sh</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#la-variable-pvr-sim-build">La variable <code class="docutils literal notranslate"><span class="pre">PVR_SIM_BUILD</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#les-commandes">Les commandes</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#lancer-les-scenarios">Lancer les scénarios</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#tous-les-scenarios">Tous les scénarios</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#un-seul-scenario">Un seul scénario</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#les-autres-configurations">Les autres configurations</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#lire-le-rapport">Lire le rapport</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#la-sortie-serie">La sortie série</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#le-resume">Le résumé</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#les-attentes">Les attentes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#les-fichiers">Les fichiers</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#a-quoi-ca-sert">À quoi ça sert</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#les-limites">Les limites</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ecrire-ou-modifier-un-scenario">Écrire ou modifier un scénario</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#pour-aller-plus-loin">Pour aller plus loin</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../temps-reel/">Mesurer le temps réel</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">🏠 Installation Finale</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../installation-finale/">Installation Finale dans le Système Électrique</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../installation-finale-connexions/">Capteurs de Courant et Connexions Électriques</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../installation-finale-mise-en-service/">Mise en Service et Maintenance</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">🔧 Dépannage</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting/">Guide de Dépannage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting-electrique/">⚡ Problèmes Électriques — Tests et Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../troubleshooting-mk2wifi/">📡 Problèmes du Module mk2Wifi</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">📚 Glossaire</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../glossary/">Glossaire</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../">Documentation du Mk2PVRouter</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content style-external-links">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Le simulateur de réseau</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/FredM67/Mk2PVRouter/blob/dev/content/experts/simulateur.rst" class="fa fa-github"> Éditer sur GitHub</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+<div class="version-banner admonition warning" role="note">
+  <p>Version de développement : pour le firmware publié, voir la <a href="/Mk2PVRouter/" data-base="/Mk2PVRouter/">documentation stable</a>.</p>
+</div>
+
+           <div itemprop="articleBody">
+             
+  <section id="le-simulateur-de-reseau">
+<span id="simulateur-reseau"></span><h1>Le simulateur de réseau<a class="headerlink" href="#le-simulateur-de-reseau" title="Lien vers cette rubrique"></a></h1>
+<p>Le simulateur de réseau, <code class="docutils literal notranslate"><span class="pre">grid_sim</span></code>, fait tourner le firmware du routeur sur un ordinateur, branché sur une installation simulée : le réseau, la production PV, la consommation de la maison et les charges. Il montre ce que fait le routeur, période secteur après période secteur, sans carte, sans sonde et sans soleil.</p>
+<p>Les deux dépôts du firmware, PVRouter-1-phase et PVRouter-3-phase, ont chacun leur simulateur, dans leur dossier <code class="docutils literal notranslate"><span class="pre">sim/</span></code>. Ils fonctionnent de la même façon ; leurs différences sont signalées là où elles se présentent.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Cette page s’adresse aux curieux et à ceux qui modifient le firmware. Le routeur n’en a pas besoin pour fonctionner. Elle suppose que vous connaissez le fonctionnement général décrit dans <a class="reference internal" href="../../principe-fonctionnement/#principe-fonctionnement"><span class="std std-ref">Principe de fonctionnement</span></a>.</p>
+</div>
+<section id="ce-que-cest">
+<h2>Ce que c’est<a class="headerlink" href="#ce-que-cest" title="Lien vers cette rubrique"></a></h2>
+<p>Le firmware simulé est le vrai firmware : le fichier <code class="docutils literal notranslate"><span class="pre">firmware.elf</span></code> que produit la compilation, sans aucune modification. Il tourne dans <cite>:term:`simavr &lt;simavr&gt;</cite> &lt;<a class="reference external" href="https://github.com/buserror/simavr" rel="noreferrer" target="_blank">https://github.com/buserror/simavr</a>&gt;`_, un émulateur du microcontrôleur ATmega328P qui exécute ses instructions une à une, avec le nombre de cycles de la fiche technique.</p>
+<p>Autour de ce microcontrôleur simulé, <code class="docutils literal notranslate"><span class="pre">grid_sim</span></code> construit l’installation :</p>
+<ul class="simple">
+<li><p><strong>Le réseau.</strong> Les entrées analogiques reçoivent des sinusoïdes de tension et de courant (50 ou 60 Hz), calculées au cycle exact de chaque conversion de l’ADC. Le firmware les mesure comme sur la carte.</p></li>
+<li><p><strong>L’excédent.</strong> Le scénario donne, au fil du temps, l’excédent de la maison : la production PV moins la consommation, positif quand la maison exporte. Le courant réseau est cet excédent, moins ce que prennent les charges qui conduisent. C’est ce courant que le firmware mesure et régule.</p></li>
+<li><p><strong>Les charges.</strong> Chaque broche de sortie du firmware commande une charge résistive de puissance connue, à travers un triac idéal à passage par zéro : un changement de la broche ne prend effet qu’au passage par zéro suivant. Un relais, lui, suit sa broche tout de suite.</p></li>
+<li><p><strong>La radio.</strong> Un modèle du module RFM69 est branché sur le bus SPI. Les charges distantes suivent les trames que le routeur envoie, reçues soit par un récepteur idéal, soit par le vrai firmware <code class="docutils literal notranslate"><span class="pre">RemoteLoadReceiver</span></code>, qui tourne dans un autre ATmega328P simulé. Des trames peuvent être perdues exprès.</p></li>
+<li><p><strong>Les sondes de température.</strong> Des DS18B20 simulées peuvent être branchées sur le bus 1-Wire. Le firmware les lit comme sur la carte.</p></li>
+</ul>
+<p>Le routeur réagit à ce qu’il mesure en commandant ses broches, ce qui change le courant réseau qu’il mesure ensuite : la boucle de régulation est complète. Le schéma suivant montre comment les pièces s’assemblent.</p>
+<figure class="align-center" id="id1">
+<div class="graphviz"><object data="../../_images/graphviz-11d7f48d6848615d5b91fa8ee72d4754cb037e05.svg" type="image/svg+xml" class="graphviz">
+<p class="warning">digraph simulateur {
+   rankdir=LR;
+   node [shape=box, style=&quot;rounded,filled&quot;, fillcolor=&quot;#f5f5f5&quot;, fontname=&quot;Helvetica&quot;, fontsize=11];
+   edge [fontname=&quot;Helvetica&quot;, fontsize=10];
+
+   scn [label=&quot;Scénario (.scn)\nexcédent au fil du temps,\ncharges, attentes&quot;, fillcolor=&quot;#fff3cd&quot;];
+
+   subgraph cluster_sim {
+      label=&quot;grid_sim&quot;;
+      labelloc=&quot;b&quot;;
+      fontname=&quot;Helvetica&quot;;
+      style=&quot;rounded,dashed&quot;;
+      reseau [label=&quot;Réseau simulé\ntension, courants\nde chaque voie&quot;, fillcolor=&quot;#e3f2fd&quot;];
+      avr [label=&quot;simavr : ATmega328P\nexécutant firmware.elf\n(non modifié)&quot;, fillcolor=&quot;#e8f5e9&quot;];
+      charges [label=&quot;Charges simulées\ntriacs au passage par zéro,\nrelais, charges distantes&quot;, fillcolor=&quot;#e3f2fd&quot;];
+   }
+
+   rapport [label=&quot;Rapport\njournal série, résumé,\nattentes réussies ou non,\nfichiers trace et events&quot;, fillcolor=&quot;#fff3cd&quot;];
+
+   scn -&gt; reseau;
+   scn -&gt; charges [style=dashed, label=&quot;puissance\ndes charges&quot;];
+   reseau -&gt; avr [label=&quot;entrées\nanalogiques (ADC)&quot;];
+   avr -&gt; charges [label=&quot;broches\nde sortie, radio&quot;];
+   charges -&gt; reseau [label=&quot;courant pris\npar les charges&quot;];
+   avr -&gt; rapport [label=&quot;sortie série&quot;];
+   charges -&gt; rapport [label=&quot;mises en marche,\nénergie&quot;];
+   reseau -&gt; rapport [label=&quot;import, export&quot;];
+}</p></object></div>
+<figcaption>
+<p><span class="caption-text">Les pièces du simulateur de réseau</span><a class="headerlink" href="#id1" title="Lien vers cette image"></a></p>
+</figcaption>
+</figure>
+<p>Ce que le simulateur ne fait pas est dit plus bas, dans <a class="reference internal" href="#simulateur-limites"><span class="std std-ref">Les limites</span></a>.</p>
+<section id="les-differences-entre-les-deux-routeurs">
+<h3>Les différences entre les deux routeurs<a class="headerlink" href="#les-differences-entre-les-deux-routeurs" title="Lien vers cette rubrique"></a></h3>
+<ul class="simple">
+<li><p><strong>Triphasé</strong> : les 6 entrées analogiques reçoivent les trois tensions et les trois courants. Chaque charge est sur une phase, et passe au passage par zéro de sa propre phase. L’excédent et le bilan réseau sont donnés phase par phase.</p></li>
+<li><p><strong>Monophasé</strong> : les 3 voies de la carte reçoivent la tension, le courant réseau (CT1) et le courant routé (CT2). CT2 voit la somme des charges locales et des relais qui conduisent ; le firmware en tire l’énergie routée qu’il affiche, et le simulateur la compare à ce qu’il a fait passer. Les entrées utilisées, la référence de l’ADC et l’étalonnage viennent d’un <strong>fichier de carte</strong> que le simulateur écrit à partir de <code class="docutils literal notranslate"><span class="pre">calibration.h</span></code> : les mêmes scénarios tournent sur les trois cartes (<code class="docutils literal notranslate"><span class="pre">OLD_SEG</span></code>, <code class="docutils literal notranslate"><span class="pre">OLD_OLED</span></code>, <code class="docutils literal notranslate"><span class="pre">NEW</span></code>).</p></li>
+</ul>
+</section>
+</section>
+<section id="installer">
+<h2>Installer<a class="headerlink" href="#installer" title="Lien vers cette rubrique"></a></h2>
+<p>Le simulateur fonctionne sous Linux. Sous Windows, il fonctionne dans <a class="reference internal" href="../../glossary/#term-WSL"><span class="xref std std-term">WSL</span></a> (le sous-système Linux de Windows), avec une distribution comme Ubuntu : toutes les commandes de cette page se tapent dans un terminal WSL, pas dans PowerShell ni dans Git Bash. Clonez le dépôt du firmware dans le système de fichiers de WSL (par exemple dans votre dossier personnel <code class="docutils literal notranslate"><span class="pre">~</span></code>) : c’est plus rapide que sous <code class="docutils literal notranslate"><span class="pre">/mnt/c</span></code>.</p>
+<p>Il faut :</p>
+<ul>
+<li><p><strong>gcc et make</strong>, pour compiler <code class="docutils literal notranslate"><span class="pre">grid_sim</span></code>, et la bibliothèque <strong>libelf</strong>. Sur Debian ou Ubuntu, par exemple :</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>build-essential<span class="w"> </span>libelf-dev
+</pre></div>
+</div>
+</li>
+<li><p><strong>PlatformIO Core</strong>, installé dans WSL, pour compiler le firmware. Il est distinct d’un PlatformIO installé sous Windows. Le <a class="reference external" href="https://docs.platformio.org/en/latest/core/installation/methods/installer-script.html" rel="noreferrer" target="_blank">script d’installation de PlatformIO</a> l’installe dans <code class="docutils literal notranslate"><span class="pre">~/.platformio</span></code> ; ajoutez ensuite <code class="docutils literal notranslate"><span class="pre">~/.platformio/penv/bin</span></code> à votre <code class="docutils literal notranslate"><span class="pre">PATH</span></code> pour que la commande <code class="docutils literal notranslate"><span class="pre">pio</span></code> soit trouvée.</p></li>
+<li><p><strong>simavr</strong>, qui vient du paquet PlatformIO <code class="docutils literal notranslate"><span class="pre">platformio/tool-simavr</span></code> :</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pio<span class="w"> </span>pkg<span class="w"> </span>install<span class="w"> </span>-g<span class="w"> </span>-t<span class="w"> </span>platformio/tool-simavr
+</pre></div>
+</div>
+<p>Le <code class="docutils literal notranslate"><span class="pre">Makefile</span></code> le cherche dans <code class="docutils literal notranslate"><span class="pre">~/.platformio/packages/tool-simavr</span></code>, là où cette commande l’installe. Lancer une fois les tests embarqués (<code class="docutils literal notranslate"><span class="pre">pio</span> <span class="pre">test</span> <span class="pre">-e</span> <span class="pre">uno_sim</span></code>, dans le dossier du firmware) l’installe aussi.</p>
+</li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">grid_sim</span></code> lui-même se compile tout seul, la première fois que vous lancez un scénario.</p>
+</section>
+<section id="compiler-le-firmware-pour-le-simulateur">
+<h2>Compiler le firmware pour le simulateur<a class="headerlink" href="#compiler-le-firmware-pour-le-simulateur" title="Lien vers cette rubrique"></a></h2>
+<p>Le simulateur ne compile pas le firmware : il prend celui que PlatformIO a produit. Deux préparations sont nécessaires avant <strong>chaque</strong> compilation destinée au simulateur.</p>
+<section id="le-script-sim-config-sh">
+<h3>Le script <code class="docutils literal notranslate"><span class="pre">sim_config.sh</span></code><a class="headerlink" href="#le-script-sim-config-sh" title="Lien vers cette rubrique"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">sim/configs/sim_config.sh</span></code> modifie les réglages du firmware dont le simulateur a besoin, quelles que soient les valeurs de <code class="docutils literal notranslate"><span class="pre">config.h</span></code> :</p>
+<ul class="simple">
+<li><p>la carte (réglage <code class="docutils literal notranslate"><span class="pre">PCB_VERSION</span></code>) : par défaut l’ancienne carte, <code class="docutils literal notranslate"><span class="pre">OLD</span></code> en triphasé, <code class="docutils literal notranslate"><span class="pre">OLD_SEG</span></code> en monophasé ;</p></li>
+<li><p>la sortie série lisible (<code class="docutils literal notranslate"><span class="pre">SERIAL_OUTPUT_TYPE</span> <span class="pre">=</span> <span class="pre">SerialOutputType::HumanReadable</span></code>) : <code class="docutils literal notranslate"><span class="pre">grid_sim</span></code> lit les lignes de données que le firmware imprime ;</p></li>
+<li><p>en monophasé seulement, <strong>trois charges locales</strong> sur D5, D6 et D7 (script <code class="docutils literal notranslate"><span class="pre">configs/three_loads.sh</span></code>) : le <code class="docutils literal notranslate"><span class="pre">config.h</span></code> livré n’en a qu’une, mais les scénarios en supposent trois.</p></li>
+</ul>
+<p>Sur demande, il écrit aussi une autre intensité nominale des sondes dans <code class="docutils literal notranslate"><span class="pre">calibration.h</span></code> (<code class="docutils literal notranslate"><span class="pre">NEW</span> <span class="pre">20</span></code>) et, en monophasé, une fréquence de 60 Hz dans <code class="docutils literal notranslate"><span class="pre">config_system.h</span></code> (<code class="docutils literal notranslate"><span class="pre">60Hz</span></code>). Le script modifie donc vos fichiers : remettez-les en état après la compilation (<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">checkout</span></code>, ci-dessous).</p>
+</section>
+<section id="la-variable-pvr-sim-build">
+<h3>La variable <code class="docutils literal notranslate"><span class="pre">PVR_SIM_BUILD</span></code><a class="headerlink" href="#la-variable-pvr-sim-build" title="Lien vers cette rubrique"></a></h3>
+<p>Au démarrage, le firmware imprime une bannière à 9600 bauds avant de commencer à mesurer. La longueur de cette bannière, qui contient le nom de la branche git, décale tout le déroulement par rapport au scénario : en triphasé, un autre nom de branche suffit à déplacer l’import réseau de <code class="docutils literal notranslate"><span class="pre">surplus_step</span></code> de quelques centièmes de Wh. Avec <code class="docutils literal notranslate"><span class="pre">PVR_SIM_BUILD</span></code> définie, la compilation écrit le nom de branche que donne la CI (<code class="docutils literal notranslate"><span class="pre">N/A</span></code>), et le même code donne le même résultat partout.</p>
+<p>La variable doit être présente <strong>pendant la compilation</strong> (<code class="docutils literal notranslate"><span class="pre">pio</span> <span class="pre">run</span></code>), c’est là qu’elle est lue : exportez-la avec <code class="docutils literal notranslate"><span class="pre">export</span></code>, plutôt que de la placer seulement devant <code class="docutils literal notranslate"><span class="pre">sim_config.sh</span></code>.</p>
+</section>
+<section id="les-commandes">
+<h3>Les commandes<a class="headerlink" href="#les-commandes" title="Lien vers cette rubrique"></a></h3>
+<p>Toutes les commandes partent de la racine du dépôt.</p>
+<p>PVRouter-3-phase :</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">PVR_SIM_BUILD</span><span class="o">=</span><span class="m">1</span>
+sh<span class="w"> </span>sim/configs/sim_config.sh
+<span class="o">(</span><span class="nb">cd</span><span class="w"> </span>Mk2_3phase_RFdatalog_temp<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>pio<span class="w"> </span>run<span class="w"> </span>-e<span class="w"> </span>basic<span class="o">)</span>
+<span class="o">(</span><span class="nb">cd</span><span class="w"> </span>Mk2_3phase_RFdatalog_temp<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>checkout<span class="w"> </span>config.h<span class="w"> </span>version.h<span class="o">)</span>
+</pre></div>
+</div>
+<p>PVRouter-1-phase :</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">PVR_SIM_BUILD</span><span class="o">=</span><span class="m">1</span>
+sh<span class="w"> </span>sim/configs/sim_config.sh
+<span class="o">(</span><span class="nb">cd</span><span class="w"> </span>Mk2_1phase_RFdatalog_temp<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>pio<span class="w"> </span>run<span class="w"> </span>-e<span class="w"> </span>basic<span class="o">)</span>
+<span class="o">(</span><span class="nb">cd</span><span class="w"> </span>Mk2_1phase_RFdatalog_temp<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>checkout<span class="w"> </span>config.h<span class="w"> </span>calibration.h<span class="w"> </span>config_system.h<span class="w"> </span>version.h<span class="o">)</span>
+</pre></div>
+</div>
+<p>La dernière ligne remet les fichiers que le script et la compilation ont modifiés (<code class="docutils literal notranslate"><span class="pre">version.h</span></code> est réécrit par chaque compilation). Le firmware reste dans <code class="docutils literal notranslate"><span class="pre">.pio/build/basic/firmware.elf</span></code>, où le simulateur le cherche. Si vous avez vous-même modifié <code class="docutils literal notranslate"><span class="pre">config.h</span></code> pour essayer un réglage, ne lancez pas ce <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">checkout</span></code> sur ce fichier : il effacerait aussi vos changements.</p>
+</section>
+</section>
+<section id="lancer-les-scenarios">
+<h2>Lancer les scénarios<a class="headerlink" href="#lancer-les-scenarios" title="Lien vers cette rubrique"></a></h2>
+<section id="tous-les-scenarios">
+<h3>Tous les scénarios<a class="headerlink" href="#tous-les-scenarios" title="Lien vers cette rubrique"></a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>-C<span class="w"> </span>sim<span class="w"> </span>check
+make<span class="w"> </span>-C<span class="w"> </span>sim<span class="w"> </span>-j<span class="k">$(</span>nproc<span class="k">)</span><span class="w"> </span>check<span class="w">     </span><span class="c1"># la même chose, les scénarios en parallèle</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">check</span></code> lance chaque scénario du dossier <code class="docutils literal notranslate"><span class="pre">sim/scenarios</span></code> et échoue si une seule attente n’est pas remplie (voir <a class="reference internal" href="#simulateur-attentes"><span class="std std-ref">Les attentes</span></a>). La commande est la même dans les deux dépôts. Le triphasé a trois scénarios de base (<code class="docutils literal notranslate"><span class="pre">surplus_step</span></code>, <code class="docutils literal notranslate"><span class="pre">clouds</span></code>, <code class="docutils literal notranslate"><span class="pre">no_surplus</span></code>), le monophasé quatre (les mêmes et <code class="docutils literal notranslate"><span class="pre">override_forced</span></code>).</p>
+</section>
+<section id="un-seul-scenario">
+<h3>Un seul scénario<a class="headerlink" href="#un-seul-scenario" title="Lien vers cette rubrique"></a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>-C<span class="w"> </span>sim<span class="w"> </span>run<span class="w"> </span><span class="nv">SCN</span><span class="o">=</span>scenarios/clouds.scn
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">run</span></code> lance un scénario et affiche en plus la sortie série du firmware. Sans <code class="docutils literal notranslate"><span class="pre">SCN</span></code>, il lance <code class="docutils literal notranslate"><span class="pre">scenarios/surplus_step.scn</span></code>. En monophasé, <code class="docutils literal notranslate"><span class="pre">BOARD=OLD_OLED</span></code> ou <code class="docutils literal notranslate"><span class="pre">BOARD=NEW</span></code> choisit une autre carte (<code class="docutils literal notranslate"><span class="pre">OLD_SEG</span></code> par défaut), à condition d’avoir compilé son firmware dans son propre dossier de construction (commandes dans la partie « The other boards… » du <a class="reference external" href="https://github.com/FredM67/PVRouter-1-phase/blob/dev/sim/README.md" rel="noreferrer" target="_blank">sim/README.md du monophasé</a>). Un autre firmware se donne avec <code class="docutils literal notranslate"><span class="pre">FW=chemin/vers/firmware.elf</span></code>.</p>
+</section>
+<section id="les-autres-configurations">
+<h3>Les autres configurations<a class="headerlink" href="#les-autres-configurations" title="Lien vers cette rubrique"></a></h3>
+<p>Le firmware de base n’a ni relais, ni charges distantes, ni sondes de température. Chaque autre configuration a son propre jeu de scénarios ou sa propre cible <code class="docutils literal notranslate"><span class="pre">make</span></code>, et son propre firmware : <code class="docutils literal notranslate"><span class="pre">sim_config.sh</span></code> avec la bonne carte, souvent un correctif de <code class="docutils literal notranslate"><span class="pre">sim/configs/</span></code> appliqué à <code class="docutils literal notranslate"><span class="pre">config.h</span></code>, puis une compilation dans un dossier à part (<code class="docutils literal notranslate"><span class="pre">PLATFORMIO_BUILD_DIR=.pio/build-…</span></code>), pour ne pas écraser le firmware de base.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 35.0%" />
+<col style="width: 35.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Ce qui est vérifié</p></th>
+<th class="head"><p>PVRouter-3-phase</p></th>
+<th class="head"><p>PVRouter-1-phase</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Scénarios de base, ancienne carte</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">check</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">check</span></code> (<code class="docutils literal notranslate"><span class="pre">OLD_SEG</span></code>), <code class="docutils literal notranslate"><span class="pre">check-old-oled</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Nouvelle carte (référence interne 1,1 V)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">check-new</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">check-new</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Nouvelle carte, sondes de 20 A</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">check-new20</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">check-new20</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Secteur 60 Hz</p></td>
+<td><p>avec les relais, les sondes de température, la combinaison (cibles en <code class="docutils literal notranslate"><span class="pre">60</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">check-60hz</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Charges distantes (radio)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">check-rf</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">check-rf</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Relais</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">check-relays</span></code>, <code class="docutils literal notranslate"><span class="pre">check-relays60</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">check-relays</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Sondes de température</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">check-temp</span></code>, <code class="docutils literal notranslate"><span class="pre">check-new-temp</span></code>, <code class="docutils literal notranslate"><span class="pre">check-temp60</span></code>, <code class="docutils literal notranslate"><span class="pre">check-new-temp60</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">check-new-temp</span></code>, <code class="docutils literal notranslate"><span class="pre">check-seg-temp</span></code> (avec l’afficheur 7 segments)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Tout à la fois (charges distantes, relais, températures)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">check-combo</span></code>, <code class="docutils literal notranslate"><span class="pre">check-new-combo</span></code>, <code class="docutils literal notranslate"><span class="pre">check-combo60</span></code>, <code class="docutils literal notranslate"><span class="pre">check-new-combo60</span></code></p></td>
+<td><p>–</p></td>
+</tr>
+<tr class="row-even"><td><p>Même résultat d’une carte à l’autre</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">compare-boards</span></code>, <code class="docutils literal notranslate"><span class="pre">compare-boards-20</span></code>, <code class="docutils literal notranslate"><span class="pre">compare-ct</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">compare-boards</span></code>, <code class="docutils literal notranslate"><span class="pre">compare-old-oled</span></code>, <code class="docutils literal notranslate"><span class="pre">compare-boards-20</span></code>, <code class="docutils literal notranslate"><span class="pre">compare-ct</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>Les cibles <code class="docutils literal notranslate"><span class="pre">compare-…</span></code> ne lancent rien : elles comparent les résumés laissés par les <code class="docutils literal notranslate"><span class="pre">check</span></code> précédents (import et export réseau, énergie de chaque charge, à 1 % ou 0,1 Wh près pour <code class="docutils literal notranslate"><span class="pre">compare-boards</span></code>). Les commandes de compilation de chaque configuration sont dans le Readme du simulateur de chaque dépôt (liens en bas de page). Par exemple, pour les relais (deux relais sur D8 et D9) :</p>
+<p>PVRouter-3-phase :</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">PVR_SIM_BUILD</span><span class="o">=</span><span class="m">1</span>
+sh<span class="w"> </span>sim/configs/sim_config.sh
+git<span class="w"> </span>apply<span class="w"> </span>--unidiff-zero<span class="w"> </span>sim/configs/relays.patch
+<span class="o">(</span><span class="nb">cd</span><span class="w"> </span>Mk2_3phase_RFdatalog_temp<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nv">PLATFORMIO_BUILD_DIR</span><span class="o">=</span>.pio/build-relays<span class="w"> </span>pio<span class="w"> </span>run<span class="w"> </span>-e<span class="w"> </span>basic<span class="o">)</span>
+<span class="o">(</span><span class="nb">cd</span><span class="w"> </span>Mk2_3phase_RFdatalog_temp<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>checkout<span class="w"> </span>config.h<span class="w"> </span>version.h<span class="o">)</span>
+make<span class="w"> </span>-C<span class="w"> </span>sim<span class="w"> </span>check-relays
+</pre></div>
+</div>
+<p>PVRouter-1-phase :</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">PVR_SIM_BUILD</span><span class="o">=</span><span class="m">1</span>
+sh<span class="w"> </span>sim/configs/sim_config.sh
+sed<span class="w"> </span>-n<span class="w"> </span><span class="s1">'/^diff --git/,$p'</span><span class="w"> </span>sim/configs/relays.patch<span class="w"> </span><span class="p">|</span><span class="w"> </span>patch<span class="w"> </span>-p1
+<span class="o">(</span><span class="nb">cd</span><span class="w"> </span>Mk2_1phase_RFdatalog_temp<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nv">PLATFORMIO_BUILD_DIR</span><span class="o">=</span>.pio/build-relays<span class="w"> </span>pio<span class="w"> </span>run<span class="w"> </span>-e<span class="w"> </span>basic<span class="o">)</span>
+<span class="o">(</span><span class="nb">cd</span><span class="w"> </span>Mk2_1phase_RFdatalog_temp<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>checkout<span class="w"> </span>config.h<span class="w"> </span>calibration.h<span class="w"> </span>config_system.h<span class="w"> </span>version.h<span class="o">)</span>
+make<span class="w"> </span>-C<span class="w"> </span>sim<span class="w"> </span>check-relays
+</pre></div>
+</div>
+<p>Pour les charges distantes, les deux dépôts n’ont pas le même réglage par défaut : en triphasé, <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">-C</span> <span class="pre">sim</span> <span class="pre">check-rf</span></code> fait tourner le firmware <code class="docutils literal notranslate"><span class="pre">RemoteLoadReceiver</span></code> dans chaque unité distante (<code class="docutils literal notranslate"><span class="pre">RX_NODES</span></code> vaut <code class="docutils literal notranslate"><span class="pre">15</span> <span class="pre">16</span></code>, compilé par <code class="docutils literal notranslate"><span class="pre">sim/build_receivers.sh</span></code>), et <code class="docutils literal notranslate"><span class="pre">RX_NODES=</span></code> revient aux récepteurs idéaux. En monophasé, c’est l’inverse : récepteurs idéaux par défaut, <code class="docutils literal notranslate"><span class="pre">RX_NODES=&quot;15</span> <span class="pre">16&quot;</span></code> pour le firmware récepteur.</p>
+</section>
+</section>
+<section id="lire-le-rapport">
+<h2>Lire le rapport<a class="headerlink" href="#lire-le-rapport" title="Lien vers cette rubrique"></a></h2>
+<p>Le rapport est en anglais. Il a trois parties : la sortie série du firmware (avec <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">run</span></code> seulement), le résumé, et les attentes du scénario.</p>
+<section id="la-sortie-serie">
+<h3>La sortie série<a class="headerlink" href="#la-sortie-serie" title="Lien vers cette rubrique"></a></h3>
+<p>Chaque ligne imprimée par le firmware est précédée du temps simulé, en secondes, par exemple <code class="docutils literal notranslate"><span class="pre">[</span>&#160; <span class="pre">12.345</span> <span class="pre">s]</span></code>. On y lit la bannière, puis les lignes de données que le firmware imprime toutes les 5 secondes, exactement comme sur un moniteur série branché sur la carte. Les lignes d’une unité distante simulée sont précédées de <code class="docutils literal notranslate"><span class="pre">R&lt;nœud&gt;|</span></code>.</p>
+</section>
+<section id="le-resume">
+<h3>Le résumé<a class="headerlink" href="#le-resume" title="Lien vers cette rubrique"></a></h3>
+<p>Le résumé commence par <code class="docutils literal notranslate"><span class="pre">==</span> <span class="pre">grid_sim:</span></code>, le nom du scénario et la durée simulée. Si le firmware s’est planté, une ligne <code class="docutils literal notranslate"><span class="pre">FIRMWARE</span> <span class="pre">CRASHED</span></code> le dit. Chaque ligne commence par un mot qui dit de quoi elle parle :</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ADC</span></code> et <code class="docutils literal notranslate"><span class="pre">ADC</span> <span class="pre">ISR</span></code> : la référence choisie par le firmware (ancienne ou nouvelle carte), puis les mesures de temps de l’interruption de l’ADC. Ces chiffres sont expliqués dans <a class="reference internal" href="../temps-reel/#temps-reel"><span class="std std-ref">Mesurer le temps réel</span></a>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Datalog</span></code> : le nombre de lignes de données lues, le nombre minimal de jeux d’échantillons par période secteur qu’elles annoncent, et, avec des sondes, chaque température <code class="docutils literal notranslate"><span class="pre">T1</span></code>, <code class="docutils literal notranslate"><span class="pre">T2</span></code>… avec sa plus petite et sa plus grande valeur. Le monophasé donne aussi la tension affichée.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Load</span></code> (une ligne par charge, par exemple <code class="docutils literal notranslate"><span class="pre">D5</span></code>, ou <code class="docutils literal notranslate"><span class="pre">R15.0</span></code> pour le bit 0 de l’unité distante 15) : sa phase (en triphasé), sa puissance, le nombre de mises en marche, la part du temps où elle a conduit, l’énergie en Wh et l’instant de sa première mise en marche. La ligne suivante donne la <strong>latence de commutation</strong> : le délai entre le changement de la broche et le passage par zéro où la charge suit (moyen et maximal, en ms), et combien de ces passages étaient montants.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Relay</span></code> : les mêmes chiffres pour un relais, plus ses plus courtes périodes complètes de marche et d’arrêt, à comparer aux durées minimales réglées.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">RF</span></code> (une ligne par nœud radio) : le nombre de trames envoyées, le plus grand écart entre deux trames, le temps d’antenne de chacune, les trames perdues et le nombre de fois où le récepteur a perdu la liaison. <code class="docutils literal notranslate"><span class="pre">Receiver</span></code> donne, pour chaque unité distante simulée, les trames reçues et celles manquées faute d’écoute.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Grid</span></code> : l’énergie importée et exportée sur toute la durée ; en triphasé, aussi phase par phase (<code class="docutils literal notranslate"><span class="pre">L1</span> <span class="pre">import/export</span></code>…).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Diverted</span></code> (monophasé seulement) : l’énergie passée par CT2, et la dernière énergie et puissance routées affichées par le firmware.</p></li>
+</ul>
+</section>
+<section id="les-attentes">
+<span id="simulateur-attentes"></span><h3>Les attentes<a class="headerlink" href="#les-attentes" title="Lien vers cette rubrique"></a></h3>
+<p>Un scénario contient des <strong>attentes</strong> : ce que le routeur doit avoir fait. Par exemple, la charge sur D5 doit être en marche à 30 s, ou la puissance réseau moyenne doit rester entre −30 et −10 W pendant une fenêtre. Le rapport finit par la liste <code class="docutils literal notranslate"><span class="pre">Expectations</span></code> : une ligne <code class="docutils literal notranslate"><span class="pre">PASS</span></code> ou <code class="docutils literal notranslate"><span class="pre">FAIL</span></code> par attente, avec le numéro de sa ligne dans le scénario et la valeur mesurée, puis le total des attentes réussies (<code class="docutils literal notranslate"><span class="pre">&lt;réussies&gt;/&lt;total&gt;</span> <span class="pre">passed</span></code>).</p>
+<p><code class="docutils literal notranslate"><span class="pre">grid_sim</span></code> se termine en erreur si une attente échoue ou si le firmware s’est planté : c’est ce qui fait échouer <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">check</span></code>, et la CI.</p>
+</section>
+<section id="les-fichiers">
+<h3>Les fichiers<a class="headerlink" href="#les-fichiers" title="Lien vers cette rubrique"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">run</span></code> et <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">check</span></code> écrivent aussi, dans <code class="docutils literal notranslate"><span class="pre">sim/out/</span></code> :</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">&lt;scénario&gt;-trace.csv</span></code> : une ligne par période secteur, avec l’excédent et la puissance réseau (par phase en triphasé, et la puissance de CT2 en monophasé) et les charges qui conduisent (masque de bits) ;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&lt;scénario&gt;-events.csv</span></code> : chaque changement d’une charge, chaque trame radio et chaque perte de liaison, avec son instant.</p></li>
+</ul>
+<p>Ces fichiers s’ouvrent dans un tableur pour tracer la régulation.</p>
+</section>
+</section>
+<section id="a-quoi-ca-sert">
+<h2>À quoi ça sert<a class="headerlink" href="#a-quoi-ca-sert" title="Lien vers cette rubrique"></a></h2>
+<ul class="simple">
+<li><p><strong>Voir le routeur travailler.</strong> Suivre période par période comment les charges entrent par priorité, comment le routeur tient le réseau autour de l’export visé, ce qui se passe quand un nuage passe.</p></li>
+<li><p><strong>Essayer un réglage avant de téléverser.</strong> Après <code class="docutils literal notranslate"><span class="pre">sim_config.sh</span></code>, modifiez <code class="docutils literal notranslate"><span class="pre">config.h</span></code>, compilez et lancez un scénario. Le scénario doit correspondre à la configuration (voir les limites ci-dessous) : pour d’autres broches ou d’autres charges, il faut son propre fichier commun.</p></li>
+<li><p><strong>Vérifier une modification du firmware.</strong> Les scénarios tournent à chaque pull request dans la CI des deux dépôts : une modification qui casse la régulation, les priorités ou la radio est vue avant d’arriver sur une carte. Le résultat est reproductible : le même firmware donne le même rapport à chaque fois.</p></li>
+<li><p><strong>Mesurer le temps réel.</strong> Le simulateur compte exactement les cycles de l’interruption de l’ADC, ce qu’aucune mesure sur la carte ne donne aussi facilement : voir <a class="reference internal" href="../temps-reel/#temps-reel"><span class="std std-ref">Mesurer le temps réel</span></a>.</p></li>
+</ul>
+</section>
+<section id="les-limites">
+<span id="simulateur-limites"></span><h2>Les limites<a class="headerlink" href="#les-limites" title="Lien vers cette rubrique"></a></h2>
+<p>Le simulateur est un modèle. Ce qu’il ne reproduit pas, d’après le Readme de chaque dépôt :</p>
+<ul class="simple">
+<li><p><strong>La configuration du firmware.</strong> Les scénarios correspondent au <code class="docutils literal notranslate"><span class="pre">config.h</span></code> par défaut en triphasé, et à celui que laisse <code class="docutils literal notranslate"><span class="pre">sim_config.sh</span></code> en monophasé (trois charges locales sur D5 à D7, broche de forçage D4), ou au correctif de leur dossier (<code class="docutils literal notranslate"><span class="pre">scenarios/rf</span></code>, <code class="docutils literal notranslate"><span class="pre">scenarios/relays</span></code>, et <code class="docutils literal notranslate"><span class="pre">scenarios/combo</span></code> en triphasé). Une autre configuration a besoin de son propre <code class="docutils literal notranslate"><span class="pre">common.scn</span></code>.</p></li>
+<li><p><strong>Des signaux idéaux.</strong> Des sinusoïdes pures, sans bruit de l’ADC, sans déphasage des sondes, sans harmoniques. En monophasé, sans le comportement passe-haut des sondes (que compense le filtre de CT1 des anciennes cartes, voir <a class="reference internal" href="../enregistreur-ct/#enregistreur-ct"><span class="std std-ref">L’enregistreur de sonde de courant</span></a>).</p></li>
+<li><p><strong>L’étage de puissance.</strong> Un triac idéal à passage par zéro et des charges résistives ; les relais basculent tout de suite, sans rebond.</p></li>
+<li><p><strong>La radio.</strong> Une trame arrive intacte ou est perdue : pas de portée, de parasites, de collisions ni de trames abîmées. Le canal paraît toujours libre.</p></li>
+<li><p><strong>Les DS18B20.</strong> Seulement les commandes que le firmware utilise en marche normale, une température fixe, une conversion de 750 ms, pas d’alimentation parasite, un bus parfait. La recherche des sondes (Search ROM), utilisée par le mode d’étalonnage pour lister les sondes, n’est pas simulée.</p></li>
+<li><p><strong>Le temps.</strong> simavr exécute les vraies instructions avec leurs cycles de la fiche technique, mais les périphériques sont modélisés, pas reproduits exactement.</p></li>
+</ul>
+<p>Le monophasé en ajoute quelques-unes : les comptes de l’ADC suivent l’étalonnage, pas un modèle des sondes, résistances de charge et diviseurs de chaque carte ; une erreur de choix de la référence de l’ADC ne se voit pas dans le simulateur (les tests natifs la vérifient) ; l’énergie routée est comptée en Wh entiers par le firmware, ce qui élargit les marges des attentes sur ces scénarios courts.</p>
+</section>
+<section id="ecrire-ou-modifier-un-scenario">
+<h2>Écrire ou modifier un scénario<a class="headerlink" href="#ecrire-ou-modifier-un-scenario" title="Lien vers cette rubrique"></a></h2>
+<p>Un scénario est un fichier texte, dans <code class="docutils literal notranslate"><span class="pre">sim/scenarios/</span></code>, avec une commande par ligne. <code class="docutils literal notranslate"><span class="pre">#</span></code> commence un commentaire. Un nouveau fichier de ce dossier devient tout seul une cible <code class="docutils literal notranslate"><span class="pre">make</span></code> (<code class="docutils literal notranslate"><span class="pre">check-&lt;nom&gt;</span></code>) et fait partie de <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">check</span></code> ; la CI le prend aussi, sans changement des workflows.</p>
+<p>Chaque scénario commence par <code class="docutils literal notranslate"><span class="pre">include</span> <span class="pre">common.scn</span></code> : ce fichier décrit le matériel du <code class="docutils literal notranslate"><span class="pre">config.h</span></code> de la simulation (les trois charges, la broche de forçage relâchée) et les attentes communes à tous les scénarios. Viennent ensuite la durée, l’excédent au fil du temps et les attentes.</p>
+<p>Voici un extrait de <code class="docutils literal notranslate"><span class="pre">scenarios/surplus_step.scn</span></code> en triphasé, commentaires traduits (l’excédent est donné pour chaque phase) :</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>include common.scn
+duration 60
+
+# at &lt;t s&gt; &lt;excédent L1&gt; &lt;L2&gt; &lt;L3&gt;  (W, &gt; 0 = export)
+at 0   -200 -200 -200   # la maison consomme
+at 15  -200 -200 -200
+at 15   800  800  800   # 2400 W d'excédent
+at 35   800  800  800
+
+expect 14 pin 5 off
+expect 30 pin 5 on
+expect 20 35 grid_avg -30 -10
+</pre></div>
+</div>
+<p>Le même scénario en monophasé n’a qu’une valeur par ligne <code class="docutils literal notranslate"><span class="pre">at</span></code> (<code class="docutils literal notranslate"><span class="pre">at</span> <span class="pre">15</span> <span class="pre">1200</span></code>). Entre deux lignes <code class="docutils literal notranslate"><span class="pre">at</span></code>, l’excédent varie en ligne droite ; deux lignes au même instant font une marche.</p>
+<p>Les commandes les plus utiles :</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 40.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Commande</p></th>
+<th class="head"><p>Effet</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">include</span> <span class="pre">&lt;fichier&gt;</span></code></p></td>
+<td><p>lit un autre fichier de scénario (chemin relatif)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">duration</span> <span class="pre">&lt;s&gt;</span></code></p></td>
+<td><p>durée simulée</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">at</span> <span class="pre">&lt;t&gt;</span> <span class="pre">&lt;W&gt;</span></code> (monophasé), <code class="docutils literal notranslate"><span class="pre">at</span> <span class="pre">&lt;t&gt;</span> <span class="pre">&lt;L1&gt;</span> <span class="pre">&lt;L2&gt;</span> <span class="pre">&lt;L3&gt;</span></code> (triphasé)</p></td>
+<td><p>excédent en W à l’instant t (&gt; 0 : export)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">load</span> <span class="pre">&lt;broche&gt;</span> <span class="pre">&lt;W&gt;</span></code> (monophasé), <code class="docutils literal notranslate"><span class="pre">load</span> <span class="pre">&lt;broche&gt;</span> <span class="pre">&lt;phase&gt;</span> <span class="pre">&lt;W&gt;</span></code> (triphasé)</p></td>
+<td><p>une charge résistive sur une broche de sortie du firmware</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">relay</span> <span class="pre">…</span></code>, <code class="docutils literal notranslate"><span class="pre">remote</span> <span class="pre">…</span></code></p></td>
+<td><p>une charge sur un relais, une charge sur une unité distante</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">input</span> <span class="pre">&lt;broche&gt;</span> <span class="pre">&lt;0|1&gt;</span> <span class="pre">[&lt;t&gt;]</span></code></p></td>
+<td><p>niveau d’une broche d’entrée à partir de l’instant t (par exemple la broche de forçage)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rf_drop</span> <span class="pre">&lt;t0&gt;</span> <span class="pre">&lt;t1&gt;</span> <span class="pre">[&lt;nœud&gt;]</span></code>, <code class="docutils literal notranslate"><span class="pre">rf_loss</span> <span class="pre">&lt;%&gt;</span></code></p></td>
+<td><p>trames radio perdues dans une fenêtre, ou au hasard</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ds18b20</span> <span class="pre">&lt;broche&gt;</span> <span class="pre">&lt;°C&gt;</span> <span class="pre">&lt;code</span> <span class="pre">ROM&gt;</span></code></p></td>
+<td><p>une sonde de température sur le bus 1-Wire de la broche</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">expect</span> <span class="pre">&lt;t&gt;</span> <span class="pre">pin</span> <span class="pre">&lt;p&gt;</span> <span class="pre">on|off</span></code></p></td>
+<td><p>état d’une broche de sortie à l’instant t</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">expect</span> <span class="pre">&lt;t0&gt;</span> <span class="pre">&lt;t1&gt;</span> <span class="pre">grid_avg</span> <span class="pre">&lt;min&gt;</span> <span class="pre">&lt;max&gt;</span></code></p></td>
+<td><p>puissance réseau moyenne (import &gt; 0) sur une fenêtre</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">expect</span> <span class="pre">switches</span> <span class="pre">&lt;broche&gt;</span> <span class="pre">&lt;min&gt;</span> <span class="pre">&lt;max&gt;</span></code></p></td>
+<td><p>nombre de mises en marche d’une charge ou d’un relais</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">expect</span> <span class="pre">min_on</span> <span class="pre">&lt;broche&gt;</span> <span class="pre">&lt;s&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">expect</span> <span class="pre">min_off</span> <span class="pre">&lt;broche&gt;</span> <span class="pre">&lt;s&gt;</span></code></p></td>
+<td><p>plus courte période de marche, ou d’arrêt, au moins égale à cette durée</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">expect</span> <span class="pre">temperature</span> <span class="pre">&lt;n&gt;</span> <span class="pre">&lt;min&gt;</span> <span class="pre">&lt;max&gt;</span></code></p></td>
+<td><p>chaque température <code class="docutils literal notranslate"><span class="pre">T&lt;n&gt;</span></code> affichée reste dans l’intervalle</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">expect</span> <span class="pre">diverted_wh</span> <span class="pre">&lt;min&gt;</span> <span class="pre">&lt;max&gt;</span></code> (monophasé)</p></td>
+<td><p>énergie routée affichée par le firmware</p></td>
+</tr>
+</tbody>
+</table>
+<p>Il en existe d’autres, en particulier pour la radio et pour les mesures de temps de l’interruption (voir <a class="reference internal" href="../temps-reel/#temps-reel"><span class="std std-ref">Mesurer le temps réel</span></a>) ; le Readme du simulateur les liste toutes.</p>
+<p>Deux différences sont à connaître :</p>
+<ul class="simple">
+<li><p><strong>Triphasé</strong> : le scénario donne aussi le secteur (<code class="docutils literal notranslate"><span class="pre">mains</span> <span class="pre">&lt;Hz&gt;</span> <span class="pre">&lt;Vrms&gt;</span></code>) et l’étalonnage (<code class="docutils literal notranslate"><span class="pre">vcal</span></code>, <code class="docutils literal notranslate"><span class="pre">pcal</span></code>, les valeurs de <code class="docutils literal notranslate"><span class="pre">calibration.h</span></code>), dans <code class="docutils literal notranslate"><span class="pre">common.scn</span></code>. Si vous changez l’étalonnage de l’ancienne carte dans <code class="docutils literal notranslate"><span class="pre">calibration.h</span></code>, changez-le aussi là : le simulateur doit produire les tensions et puissances que le firmware relit. Les cibles de la nouvelle carte lisent son étalonnage directement dans <code class="docutils literal notranslate"><span class="pre">calibration.h</span></code>.</p></li>
+<li><p><strong>Monophasé</strong> : le secteur, les entrées, la référence et l’étalonnage viennent du fichier de carte, écrit par <code class="docutils literal notranslate"><span class="pre">sim/board_scn.sh</span></code> ; le scénario ne décrit que l’installation.</p></li>
+</ul>
+</section>
+<section id="pour-aller-plus-loin">
+<h2>Pour aller plus loin<a class="headerlink" href="#pour-aller-plus-loin" title="Lien vers cette rubrique"></a></h2>
+<p>Le Readme du simulateur de chaque dépôt détaille chaque mesure, chaque configuration et sa compilation, et l’intégration à la CI :</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://github.com/FredM67/PVRouter-3-phase/blob/dev/sim/README.md" rel="noreferrer" target="_blank">Simulateur, PVRouter-3-phase</a></p></li>
+<li><p><a class="reference external" href="https://github.com/FredM67/PVRouter-1-phase/blob/dev/sim/README.md" rel="noreferrer" target="_blank">Simulateur, PVRouter-1-phase</a></p></li>
+</ul>
+<p>Les mesures de temps de l’interruption, et ce qu’elles disent des marges du firmware, sont expliquées dans <a class="reference internal" href="../temps-reel/#temps-reel"><span class="std std-ref">Mesurer le temps réel</span></a>.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Pied de page">
+        <a href="../routeur-interieur/" class="btn btn-neutral float-left" title="Le routeur de l’intérieur" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Précédent</a>
+        <a href="../temps-reel/" class="btn btn-neutral float-right" title="Mesurer le temps réel" accesskey="n" rel="next">Suivant <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Droits d'auteur 2026, ENERGIE ROUTER &amp; F. Metrich (aka github:FredM67).
+      <span class="lastupdated">Mis à jour le 29 novembre 2026.
+      </span></p>
+  </div>
+
+  Compilé avec <a href="https://www.sphinx-doc.org/">Sphinx</a> en utilisant un
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">thème</a>
+    fourni par <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+
+<div class="rst-versions" data-current-base="/Mk2PVRouter/branch/dev/" data-toggle="rst-versions" role="note" aria-label="Versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-book"> Documentation</span>
+      v (dev)
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      <dl>
+        <dt>Versions</dt>
+        
+          <dd><a href="/Mk2PVRouter/" data-base="/Mk2PVRouter/">stable</a></dd>
+        
+          <dd><a href="/Mk2PVRouter/branch/dev/" data-base="/Mk2PVRouter/branch/dev/">dev</a></dd>
+        
+          <dd><a href="/Mk2PVRouter/branch/legacy/" data-base="/Mk2PVRouter/branch/legacy/">legacy</a></dd>
+        
+      </dl>
+      <dl>
+        <dt>Téléchargements</dt>
+        
+          <dd><a href="/Mk2PVRouter/branch/dev/_static/Mk2PVRouter.pdf">PDF</a></dd>
+        
+      </dl>
+      <dl>
+        <dt>On Github</dt>
+          <dd><a href="https://github.com/FredM67/Mk2PVRouter/blob/dev/content/experts/simulateur.rst"> View</a></dd>
+          <dd><a href="https://github.com/FredM67/Mk2PVRouter/edit/dev/content/experts/simulateur.rst"> Edit</a></dd>
+      </dl>
+      <dl>
+        <dt>Recherche</dt>
+          <dd>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search/" method="get">
+    <input type="text" name="q" placeholder="Rechercher docs" aria-label="Rechercher docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div></dd>
+      </dl>
+    </div>
+  </div><script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
