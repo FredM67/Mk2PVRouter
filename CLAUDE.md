@@ -71,7 +71,7 @@ xdg-open _build/html/index.html
 pip install -r requirements.txt
 ```
 
-Key dependencies: Sphinx 8.2.3+, sphinx_rtd_theme, sphinxcontrib-drawio (for diagram support), sphinx-copybutton, sphinx-simplepdf.
+Key dependencies: Sphinx 9.1.0+, sphinx_rtd_theme, sphinxcontrib-drawio (for diagram support), sphinx-copybutton, sphinx-simplepdf.
 
 ### VSCode Tasks
 
@@ -112,7 +112,6 @@ content/
 ├── installation-logiciel.rst  # Software installation guide
 ├── installation-finale.rst    # Final electrical installation (high voltage)
 ├── troubleshooting.rst        # Comprehensive troubleshooting guide
-├── etalonnage.rst            # Unified calibration (mono + tri)
 ├── glossary.rst              # Technical terms glossary
 ├── soldering-tutorial.rst    # Beginner soldering guide
 ├── carte-mere/               # Universal motherboard (3phaseDiverter)
@@ -121,14 +120,16 @@ content/
 │   ├── assemblage-carte-mere.rst # Through-hole assembly
 │   ├── tests-electriques.rst # Electrical tests
 │   └── cavaliers.rst         # Solder jumper configuration
-├── firmware/                  # Firmware choice, upload, test
-│   ├── test-logiciel.rst     # Unified software test + firmware choice
+├── firmware/                  # Firmware and calibration, per variant
+│   ├── logiciel-monophase.rst, logiciel-triphase.rst
+│   ├── etalonnage-monophase.rst, etalonnage-triphase.rst
+│   ├── logiciel-etalonnage-monophase.rst, logiciel-etalonnage-triphase.rst
 │   ├── firmware-monophase.inc.rst  # 1-phase firmware specifics
 │   └── firmware-triphase.inc.rst   # 3-phase firmware specifics
 ├── etage-sortie/              # Output stage boards
 │   ├── carte-sortie.rst      # Triac output board assembly
 │   └── carte-sortie-relais.rst # Relay board
-├── mk2wifi/                   # ESP32-C3 expansion module
+├── mk2wifi/                   # ESP32-C6 expansion module
 │   ├── presentation-mk2wifi.rst # Module overview
 │   └── installation-mk2wifi.rst # Install + firmware flash
 ├── boitier/                   # Case & cabling
@@ -234,7 +235,6 @@ Technical terms are defined in `content/glossary.rst` and should be linked using
 Cross-references between sections use:
 ```rst
 :ref:`safety-overview`
-:ref:`etalonnage`
 :ref:`choix-configuration`
 ```
 
@@ -270,7 +270,7 @@ Key configuration in `content/conf.py`:
   - `sphinx_last_updated_by_git` - Show last update time from git
   - `sphinx.ext.autosectionlabel` - Auto-generate section labels for cross-refs
   - `sphinx.ext.graphviz` - Graphviz diagram support
-  - `sphinx.ext.imgmath` - Math rendering as images (SVG format)
+  - `sphinx.ext.mathjax` - Math rendering
 
 - **Auto-section labeling**:
   ```python
@@ -437,17 +437,10 @@ The documentation is also built and deployed to ReadTheDocs on push to the `main
 
 Both deployments ensure diagrams (`.drawio` files) are properly rendered to PNG/SVG format.
 
-### Recent Major Improvements
+### Branches and build assets
 
-The documentation has undergone significant improvements:
-- **Universal board restructure**: Replaced separate mono/tri documentation with unified structure for the 3phaseDiverter universal board. Old mono/tri docs preserved on the `legacy` branch.
-- **New sections**: `carte-mere/`, `mk2wifi/`, `firmware/`, `etage-sortie/`, `boitier/` directories with standalone content files.
-- **Build-time asset pipeline**: Hardware renders copied from `hardware/` submodule at build time via `make copy-assets`.
-- **Version selector**: `legacy` (older mono/tri-specific boards) and `dev` (unreleased firmware) branches deployed alongside `main`.
-- Build quality improved from 73 warnings → 5 warnings (93% reduction)
-- Added 16 verification checkpoints across assembly guides
-- Created comprehensive safety chapter (684 lines)
-- Added detailed troubleshooting guide (1,159 lines)
+- Documentation for the older mono/tri-specific boards is on the `legacy` branch and documentation for unreleased firmware on `dev`; both are deployed alongside `main` through the version selector.
+- Hardware renders are copied from the `hardware/` submodule at build time by `make copy-assets`.
 
 ### Documentation Quality Goals
 
